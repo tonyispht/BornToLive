@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 1.2
+Version 1.3
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. The whole game is one file, `index.html`, with every asset embedded.
 
@@ -11,6 +11,10 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 1.3
+
+- Removed the Elf, Orc and Android presets
 
 ## What's new in 1.2
 

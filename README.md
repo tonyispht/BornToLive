@@ -1,16 +1,34 @@
 # Born To Live
 
-Version 1.4
+Version 1.5
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
 ## What it does
 
 - Name a character and shape every part of the face and body with sliders
-- Dress them in outfits, tops, bottoms, swimwear, underwear, shoes, hats, glasses and backpacks, with dyes and prints
+- Dress them in outfits, tops, bottoms, swimwear, underwear, shoes, hats, masks, glasses and backpacks, with dyes and prints
+- Add wings, tails and animal ears
+- Set their personality
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 1.5
+
+- Shirts: Hawaiian shirt, Leather jacket, Tie-dye tee, Baseball jersey, Hockey jersey, Gingham shirt
+- Pants: Bell-bottoms, Ripped jeans, Leather trousers, Pajama trousers, Motocross trousers, Leopard leggings
+- Suits: Racing suit, Mechanic coveralls, Flight suit, Tracksuit, Hero suit, Camo hunting suit
+- Hats: Beanie, Baseball cap, Cowboy hat, Bucket hat, Crown, Motocross helmet
+- Masks (new): Face mask, Bandana mask, Balaclava, Luchador mask, Masquerade mask, Fox mask, Gas mask
+- Body parts (new Parts tab): three pairs of wings, three tails and three sets of animal ears; wings and tails move
+- Personality (new Mind tab): fourteen sliders, saved with the character and in character codes
+
+## Personality in a game
+
+Each scale runs from -1 to 1, with 0 in the middle. In the page, `Mind.read()` returns all of them and `Mind.words()` describes them in a sentence. In a saved character or a decoded character code they are the `mind_` values, and a missing one means 0:
+
+`outgoing` (shy to outgoing), `warm`, `trusting`, `honest`, `funny`, `brave`, `driven`, `orderly`, `curious`, `patient`, `calm`, `hopeful`, `romantic`, `loyal`
 
 ## What's new in 1.4
 

@@ -14,6 +14,10 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 2.1.1
+
+- No more see-through hole. Leaves between you and the camera, or crowding the lens, fold back to their stems as whole leaves, so the view stays open.
+
 ## What's new in 2.1
 
 - **Real country.** The trail climbs to open lookouts over a wide river valley and comes back down to the bank, with taller waterfalls on the brook beside it. Forested mountains stand all around, with mist lying in the valley.

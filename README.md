@@ -14,6 +14,11 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.0.2
+
+- While sitting, lying down or on a yoga mat the control stick is put away. Only the Stand up, Get up or Step off the mat button gets you moving again, so a stray touch cannot.
+- The first tap on Sit by the fire always works, even while the pose is still loading.
+
 ## What's new in 3.0.1
 
 - **Matte / shiny** sliders on clothes, hats, shoes and bags now run the way they read: left is matte, right is shiny. Saved characters look the same as before.

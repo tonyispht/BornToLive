@@ -14,6 +14,15 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 2.0
+
+- **Begin adventure.** When your character is ready, press the button at the lower left of the view. If they still have a borrowed name from a starting look or the dice, you are asked to name them first (or keep the one they have).
+- **The jungle.** An endless tropical rainforest drawn entirely by this project's own code: buttressed trees, banana plants, palms, ferns, monstera, heliconias, hanging vines and mossy limbs, a stream with small cascades over boulders, mist and shafts of sun.
+- **An arrival.** The camera comes down from the canopy, past your character's face, and settles behind them on the forest floor. Tap to skip.
+- **Exploring.** The same touch stick walks and runs. Drag to look around, pinch to zoom. Leaves bend as you pass, wading is slower, and trunks and boulders are solid. Your place is remembered.
+- Sound of water, insects, birds and footsteps, made as you listen, with an on/off button.
+- Textures: `src/jungle_art.py` paints them, `src/jungle_pack.py` packs them.
+
 ## What's new in 1.9.1
 
 - Fixed thin dotted lines that appeared across clothes on some phones.

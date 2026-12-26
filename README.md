@@ -14,6 +14,11 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 1.9.1
+
+- Fixed thin dotted lines that appeared across clothes on some phones.
+- Softer speckles on the concrete floor.
+
 ## What's new in 1.9
 
 - **16 more hairstyles**: blunt, curled and inverted bobs with or without bangs, French braids, messy bun, twintails, straight bangs, cloud curls, short messy, shaggy long, two sculpted styles, a swept updo and the Viking braid. All take your hair colors, tips, streaks, grey and physics. From the community hair pack and Rehman Polanski's Viking set.

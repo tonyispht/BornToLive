@@ -222,7 +222,9 @@ class Garment{
 const GLSL_NOISE=`
 float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 vec2 h22(vec2 p){ float n=h21(p); return vec2(n,h21(p+n+17.17)); }
-float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
+// whole-number hash: every graphics chip gives the same value on both sides of a cell, so no lines appear between cells
+float ih(ivec3 c){ uvec3 u=uvec3(c); uint n=u.x*1597334677u^u.y*3812015801u^u.z*2798796415u; n^=n>>15; n*=2246822519u; n^=n>>13; n*=3266489917u; n^=n>>16; return float(n>>8)*(1./16777216.); }
+float vn(vec2 p){ vec2 c=floor(p),f=p-c; ivec3 i=ivec3(ivec2(c),0); f=f*f*(3.-2.*f); return mix(mix(ih(i),ih(i+ivec3(1,0,0)),f.x),mix(ih(i+ivec3(0,1,0)),ih(i+ivec3(1,1,0)),f.x),f.y); }
 float fbm(vec2 p){ float a=.5,s=0.; for(int i=0;i<4;i++){ s+=a*vn(p); p=p*2.03+7.1; a*=.5; } return s; }
 vec3 voro(vec2 p){ vec2 i=floor(p),f=fract(p); float a=9.,b=9.,id=0.; for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 g=vec2(x,y),o=h22(i+g); float d=length(g+o*.8+.1-f); if(d<a){b=a;a=d;id=h21(i+g+3.3);} else if(d<b) b=d; } return vec3(a,b,id); }
 `;
@@ -489,7 +491,7 @@ const Mats={
 /* prints and tailoring details, drawn in rest-pose space so they stay put on the cloth. Lengths in dm. */
 const FABRIC=`
 // soft drape: long folds that follow the limbs
-float vn3(vec3 p){ vec3 i=floor(p),f=p-i; f=f*f*(3.-2.*f); float z=i.z*37.; return mix(mix(mix(h21(i.xy+z),h21(i.xy+vec2(1.,0.)+z),f.x),mix(h21(i.xy+vec2(0.,1.)+z),h21(i.xy+1.+z),f.x),f.y),mix(mix(h21(i.xy+z+37.),h21(i.xy+vec2(1.,0.)+z+37.),f.x),mix(h21(i.xy+vec2(0.,1.)+z+37.),h21(i.xy+1.+z+37.),f.x),f.y),f.z); }
+float vn3(vec3 p){ vec3 c=floor(p),f=p-c; ivec3 i=ivec3(c); f=f*f*(3.-2.*f); return mix(mix(mix(ih(i),ih(i+ivec3(1,0,0)),f.x),mix(ih(i+ivec3(0,1,0)),ih(i+ivec3(1,1,0)),f.x),f.y),mix(mix(ih(i+ivec3(0,0,1)),ih(i+ivec3(1,0,1)),f.x),mix(ih(i+ivec3(0,1,1)),ih(i+ivec3(1,1,1)),f.x),f.y),f.z); }
 float drape(vec4 r,out float k){ float limb=smoothstep(1.2,-.6,r.y); vec3 p=r.xyz+20.; float a=vn3(p*.8), amt=mix(.35,1.,smoothstep(.2,.75,a)); vec3 b=p*vec3(.8,1.,.8)+vec3(a*1.6,a*1.1,0.); float f=vn3(b*2.1), w=vn3(b)*.62+f*.28; k=1.-abs(2.*fract(w*2.1)-1.); k=k*k*(3.-2.*k); if(limb>0.) amt*=mix(1.,.3+.8*exp(-pow((r.y+3.7)/.7,2.))+.9*smoothstep(-5.6,-6.9,r.y)+.6*exp(-pow((r.y+.5)/.5,2.)),limb); return (k*.0042+f*.0024)*amt; }
 vec2 fabUV(vec3 r){ vec3 n=abs(normalize(cross(dFdx(r),dFdy(r))+1e-9)); float ax=abs(r.x); if(r.y>2.2&&ax>1.35+max(0.,4.4-r.y)*.9){ vec2 p=vec2(ax-1.68,r.y-5.25); return vec2(n.z>.6?dot(p,vec2(.772,.636)):r.z,-dot(p,vec2(.636,-.772))+5.); } return vec2(n.z>.62?r.x:r.z+3.,r.y); }
 float bar(float x,float w){ float f=fwidth(x),d=abs(fract(x)-.5); return smoothstep(w*.5+f,w*.5-f,d); }
@@ -1246,7 +1248,7 @@ const Floor={
         if(k==1){ float i=floor(p.x/.13), y=p.y+h21(vec2(i,3.))*1.7, j=floor(y/1.7); float id=h21(vec2(i,j+9.)); flC=mix(vec3(.30,.155,.075),vec3(.50,.30,.16),mix(.5,id,mid)); float gr=vn(vec2(p.x*75.+id*40.,p.y*3.2+id*9.)); flC*=1.-.32*(gr-.5)*fine; flC*=1.-.18*(vn(vec2(p.x*16.+id*9.,p.y*1.1))-.5)*mid; float e=min(abs(fract(p.x/.13-.5)-.5)*.13,abs(fract(y/1.7-.5)-.5)*1.7); flC*=mix(1.,smoothstep(-.001,.0035+w,e)*.7+.3,mid); flR=.42+.2*gr*fine; }
         else if(k==2){ vec2 q=p*1.1; q+=1.1*vec2(fbm(q*1.4),fbm(q*1.4+7.)); float v=abs(fbm(q*1.5+2.)-.47), v2=abs(fbm(q*3.4+11.)-.47); flC=mix(vec3(.80,.79,.77),vec3(.70,.70,.71),fbm(q*.9)); flC=mix(flC,vec3(.33,.34,.37),(1.-smoothstep(0.,.045+w,v))*.62); flC=mix(flC,vec3(.45,.43,.42),(1.-smoothstep(0.,.03+w,v2))*.3*mid); vec2 g=abs(fract(p/1.2)-.5)*1.2; flC*=1.-.35*smoothstep(.6-.004-w,.6-.001,max(g.x,g.y))*mid; flR=.16; }
         else if(k==3){ vec2 i=floor(p/.45); float o=mod(i.x+i.y,2.); flC=mix(vec3(.72,.70,.66),vec3(.045,.045,.05),o); flC=mix(mix(vec3(.72,.70,.66),vec3(.045),.5),flC,1.-smoothstep(.12,.5,w)); flC*=.9+.2*fbm(p*6.+i*5.)*mid; vec2 g=abs(fract(p/.45)-.5); flC=mix(flC,vec3(.2),smoothstep(.489-w,.496,max(g.x,g.y))*mid); flR=.2; }
-        else if(k==4){ float n=fbm(p*1.6), m=fbm(p*7.+3.); flC=vec3(.40,.39,.375)*(.78+.32*n+.22*(m-.4)*mid); flC*=1.-.3*smoothstep(.72,.8,vn(p*30.))*fine; flR=.82; }
+        else if(k==4){ float n=fbm(p*1.6), m=fbm(p*7.+3.); flC=vec3(.40,.39,.375)*(.78+.32*n+.22*(m-.4)*mid); flC*=1.-.09*smoothstep(.6,.95,vn(p*30.))*fine; flR=.82; }
         else if(k==5){ flC=vec3(.30,.085,.075)*(.78+.5*mix(.5,vn(p*170.),fine)+.16*(fbm(p*2.5)-.5)); flR=1.; }
         else if(k==6){ float n=fbm(p*1.3), b=mix(.5,vn(vec2(p.x*85.+vn(p*9.)*6.,p.y*22.)),fine); flC=mix(vec3(.075,.135,.028),vec3(.20,.27,.065),n*.75+.3*vn(p*11.)*mid); flC=mix(flC,vec3(.30,.27,.11),smoothstep(.55,.85,fbm(p*3.1+20.))*.55); flC*=.45+1.1*b; flR=1.; }
         else if(k==7){ flC=vec3(.60,.47,.31)*(.86+.2*fbm(p*2.)+.16*(mix(.5,vn(p*190.),fine)-.5)); flR=.95; }
@@ -1981,7 +1983,7 @@ const UI={
   }
 };
 const POSES={Relaxed:{armDown:.82,armFwd:-.08,elbow:-.24,twistArm:.3,fingers:.16,stance:-.28},'Hero':{armDown:.42,armFwd:-.05,elbow:.34,twistArm:.4,fingers:.85,stance:.55},'A-pose':{armDown:0,armFwd:0,elbow:0,twistArm:0,fingers:0,stance:0},'T-pose':{armDown:-1,armFwd:0,elbow:0,twistArm:0,fingers:0,stance:0},'Offering':{armDown:.62,armFwd:.35,elbow:.62,twistArm:-.9,fingers:.2,stance:-.3},'Fists':{armDown:.6,armFwd:.5,elbow:.95,twistArm:.3,fingers:1,stance:.3}};
-const VERSION='1.9';
+const VERSION='1.9.1';
 const PRESETS=[
  {n:'Wanderer',who:'Mara Quill',s:{top:'T-shirt',topTint:'#2e5a4a',topAmt:.85}},
  {n:'Viking',who:'Torvald Ash',s:{gender:1,age:44,height:.72,muscle:.86,weight:.62,african:0,asian:0,caucasian:1,'chin-bones':.4,'nose-hump':.3,hair:'Viking braid',hairRoot:'#7a4e2a',hairTip:'#a0713f',beard:'Viking beard',stache:'Moustache',stubble:.6,brow:'Bold',tone:'#dba686',redness:.6,irisPhoto:'Light blue',irisIn:'#8fb3cf',irisOut:'#3f6f8f',tatType:1,tatOp:.75,top:'Mail tunic',bottom:'Leather breeches',shoes:'Viking boots',scar:.6,muscleDef:.9,lipOp:0,linerOp:0,blushOp:0,scalp:.8}},

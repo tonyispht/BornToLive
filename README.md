@@ -14,6 +14,14 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 1.8
+
+- **48 more poses (165 in all)**: ballet, figure skating, ribbon dance, surfing, sword and shield, parkour, crawling, hovering, new sitting poses, and a Reference group of A-poses and T-poses for export. From the community's model/fashion, industry standard, athletic, sitting and superhero packs, with duplicates left out.
+- **32 expressions** in the Face tab with pictures and a strength slider. The face moves into each one smoothly. They are MakeHuman's own set, baked from its face rig, and fit every face.
+- **Nine floors** in the Studio tab: wood, marble, checker, concrete, carpet, grass, sand, water and metal. They are drawn in code, stay sharp at any zoom and pass underfoot when walking.
+
+Extra pose authors: DaMaster, do_rich, mr_tawan, Neoflip, raygman, Sandy and Talavil. All CC0.
+
 ## What's new in 1.7
 
 - **The character moves into each pose.** Every joint travels there naturally: the head and hips lead, the hands follow, feet step to their new spot, and the bench slides in to be sat on. It works from any pose to any other, when leaving a pose, with undo, and even if you pick another pose halfway.

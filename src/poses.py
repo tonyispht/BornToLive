@@ -46,8 +46,13 @@ def label(k):
     if k in LAB: return LAB[k]
     t=k.split('_',1)[1] if '_' in k else k; t=re.sub(r'(\D)0*(\d+)$',r'\1 \2',t).replace('_',' ').replace('  ',' ').strip(); return t[0].upper()+t[1:]
 AIR=re.compile(r'fly0|falling|float|leap|snorkel|freestyle|fallinginverted'); SEAT=re.compile(r'anrico_sitting|sittingdefault|sittinglegscrossed|sittingnatural|milkman_|wine_glass|sweetan|sit01')
+NEW=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'new_poses.json')))
+BY={}
+for f in glob.glob(SRC+'n/*/manifest.json'):
+    for a in json.load(open(f))['assets']:
+        for x in a['files']: BY[os.path.basename(x)[:-4]]=a['author']
 out=[];tab=[];zup=0
-for f in sorted(glob.glob(SRC+'/z_*/poses/*/*.bvh')+glob.glob(SRC+'/z_*/poses/*.bvh')):
+for f in sorted(glob.glob(SRC+'/z_*/poses/*/*.bvh')+glob.glob(SRC+'/z_*/poses/*.bvh'))+sorted(f for f in glob.glob(SRC+'n/*/assets/poses/*.bvh') if os.path.basename(f)[:-4] in NEW):
     pack=re.search(r'z_([^/]+)/',f)[1]; k=os.path.basename(f)[:-4]; J=parse(f); ix={j['n']:i for i,j in enumerate(J)}
     def pos(i):
         p=np.zeros(3)
@@ -63,6 +68,8 @@ for f in sorted(glob.glob(SRC+'/z_*/poses/*/*.bvh')+glob.glob(SRC+'/z_*/poses/*.
     tab.append(row); cat=CAT.get(pack) or ('Fighting' if 'fight' in k else 'Sitting' if 'sit' in k else 'Sport' if k in('run01','gym01','benchmark') else 'Dramatic' if 'fly' in k else 'Standing')
     m=f[:-4]+'.meta'; by=k.split('_')[0] if '_' in k else 'MakeHuman'
     if os.path.exists(m): by=(re.search(r'^author\s+(.+)$',open(m,errors='replace').read(),re.M) or [0,by])[1].strip()
+    if k in NEW and SRC+'n/' in f: n=NEW[k]; out.append(dict(k=k.lower(),l=n[0],c=n[1],by=BY.get(k,by),**({n[2]:1} if len(n)>2 else {}))); continue
+    if k=='tpose': cat='Reference'
     out.append(dict(k=k,l=label(k),c=cat,by=by,**({'air':1} if AIR.search(k) else {}),**({'seat':1} if SEAT.search(k) and 'standing_holding' not in k else {})))
 def base(o): return re.sub(r' \d+$','',o['l'])
 seen={}

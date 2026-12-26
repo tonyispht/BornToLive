@@ -14,6 +14,10 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.1.2
+
+- Fixed sleeves standing out from the body after hosting or joining a game, or when a friend in the scene wore the same clothes as you.
+
 ## What's new in 3.1.1
 
 - **Better running form.** Elbows tuck in, forearms drive forward and back instead of outward, wrists stay straight and the hands close into loose fists. Muscular and heavy builds gain the most.

@@ -14,6 +14,11 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 2.5
+
+- In yoga poses the hip bandana and long hair hang the way gravity pulls them, and hands and feet rest on the mat exactly, whatever the body.
+- No more leaves through the studio walls. Buttons at the top fit narrow phones.
+
 ## What's new in 2.4
 
 - **Join the class.** Stand by an empty mat in the yoga studio and tap *Join the class*. Your own character leaves shoes and bag aside, steps onto the mat and moves through the poses, worked out for their own body. Tap *Step off the mat*, or push the stick, to get up again. Your saved character is not changed.

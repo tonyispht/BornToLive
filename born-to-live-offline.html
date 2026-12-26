@@ -62,10 +62,10 @@ textarea{width:100%;background:var(--row);border:1px solid var(--line);border-ra
 <body>
 <canvas id="view" aria-label="3D character. Drag to rotate, pinch to zoom, double tap for a close-up."></canvas>
 <div id="top"><input id="name" aria-label="Character name" placeholder="Name your character" maxlength="28" spellcheck="false" autocomplete="off"><button id="bUndo"></button><button id="bRedo"></button><button id="bDice"></button><button id="bCam"></button><button id="bSave"></button><button id="bFull"></button></div>
-<div id="stick" role="application" aria-label="Move the character. Touch anywhere along the bottom of the view, then push a little to walk or all the way to run."><i></i></div><div id="ver" aria-label="Version 1.6">v1.6</div>
+<div id="stick" role="application" aria-label="Move the character. Touch anywhere along the bottom of the view, then push a little to walk or all the way to run."><i></i></div><div id="ver" aria-label="Version 1.6.1">v1.6.1</div>
 <div id="views" role="group" aria-label="Camera views"></div>
 <div id="panel"><div id="bar0"><div id="tabs" role="tablist"></div><button id="grip" aria-label="Collapse controls" aria-expanded="true"></button></div><div id="body"></div></div>
-<div id="load"><h1>Born To Live</h1><p id="loadT">Opening the studio</p><div><i id="bar"></i></div><small class="ver">v1.6</small></div>
+<div id="load"><h1>Born To Live</h1><p id="loadT">Opening the studio</p><div><i id="bar"></i></div><small class="ver">v1.6.1</small></div>
 <dialog id="sheet" tabindex="-1"><header><h2 id="sheetT"></h2><button id="sheetX" aria-label="Close"></button></header><div id="sheetBody"></div></dialog>
 <div id="toast" role="status"></div>
 <script type="text/plain" id="pack">
@@ -5769,10 +5769,16 @@ const Char={
     // socks go under trousers, trousers go into boots
     const f=L.shoes; if(f) for(const o of [L.outfit,L.bottom]) if(o&&!o.hasSkirt){ if(/boots/i.test(f.e.l)) { if(!this.intoBoots(o,f)) go(o,f,.06,y=>y<6); } else go(f,o,.02,y=>y>1.15); } },
   /* gather trouser legs around the shin below the top of a boot */
-  intoBoots(o,f){ const H=Human, at=n=>{ const i=H.bi[n],M=H.BM[i],j=H.J[i]; return [0,1,2].map(r=>M[r*4]*j[0]+M[r*4+1]*j[1]+M[r*4+2]*j[2]+M[r*4+3]); }, V=o.V, ss=THREE.MathUtils.smoothstep; let tall=0; const cow=/Cowgirl/.test(f.e.l);
-    for(const [k,s] of [[1,'L'],[-1,'R']]){ const K=at('lowerleg01.'+s),A=at('foot.'+s); let top=-1e9; const F=f.V; for(let i=0;i<f.n;i++) if(F[i*3]*k>0) top=Math.max(top,F[i*3+1]); if(top<A[1]+.4) continue; tall++; const lo=A[1]+.35, nb=Math.max(1,Math.ceil((top-lo)/.3)), B=Array.from({length:nb},()=>[9,-9,9,-9]); for(let i=0;i<f.n;i++) if(F[i*3]*k>0&&F[i*3+1]>=lo-.15){ const b=B[clamp(Math.floor((F[i*3+1]-lo)/.3),0,nb-1)]; b[0]=Math.min(b[0],F[i*3]);b[1]=Math.max(b[1],F[i*3]);b[2]=Math.min(b[2],F[i*3+2]);b[3]=Math.max(b[3],F[i*3+2]); } const C=B.map(b=>b[1]>b[0]?[(b[0]+b[1])/2,(b[2]+b[3])/2,Math.min(b[1]-b[0],b[3]-b[2])*.36]:null); for(let q=0;q<nb;q++) if(!C[q]) C[q]=C[q-1]||C.find(x=>x); for(let q=1;q<nb;q++) if(C[q][2]<C[q-1][2]) C[q]=C[q-1];
-      for(let i=0;i<o.n;i++){ const x=V[i*3],y=V[i*3+1]; if(x*k<=0||y>top) continue; const w=ss(top-y,.0,.3); if(!w) continue; const u=clamp((y-lo)/.3-.5,0,nb-1), a=Math.floor(u), b=Math.min(nb-1,a+1), ax=C[a][0]+(C[b][0]-C[a][0])*(u-a), az=C[a][1]+(C[b][1]-C[a][1])*(u-a), dx=x-ax,dz=V[i*3+2]-az,r=Math.hypot(dx,dz)||1, R=y<lo?.2:(C[a][2]+(C[b][2]-C[a][2])*(u-a))*(cow?1.22-.32*ss(top-y,.45,.85):1)*lerp(.4,1,ss(y-lo,.1,1.3)), q=1+(Math.min(1,R/r)-1)*w; V[i*3]=ax+dx*q; V[i*3+2]=az+dz*q; } }
-    o.mesh.update(V); return tall; },
+  intoBoots(o,f){ const H=Human, cow=/Cowgirl/.test(f.e.l), at=n=>{ const i=H.bi[n],M=H.BM[i],j=H.J[i]; return [0,1,2].map(r=>M[r*4]*j[0]+M[r*4+1]*j[1]+M[r*4+2]*j[2]+M[r*4+3]); }; let tall=0;
+    if(!Poses.now) for(const [k,s] of [[1,'L'],[-1,'R']]) tall+=this.gather(o.V,o.n,f.V,f.n,k,at('foot.'+s)[1],cow);
+    // in a library pose each shin is laid back upright first, and only cloth that belongs to the lower leg takes part
+    else { const low=g=>g.lowV??=g.neutral(()=>g.V.slice()), O=low(o), F=low(f); let top=-1e9; for(let i=0;i<f.n;i++) top=Math.max(top,F[i*3+1]);
+      for(const [k,s] of [[1,'L'],[-1,'R']]){ const M=H.BM[H.bi['lowerleg02.'+s]], pick=(R,n,h)=>{ const a=[]; for(let i=0;i<n;i++) if(R[i*3]*k>0&&R[i*3+1]<h) a.push(i); return a; }, lay=(V,I)=>{ const L=new Float32Array(I.length*3); I.forEach((v,i)=>{ const x=V[v*3]-M[3],y=V[v*3+1]-M[7],z=V[v*3+2]-M[11]; for(let c=0;c<3;c++) L[i*3+c]=M[c]*x+M[c+4]*y+M[c+8]*z; }); return L; };
+        const I=pick(O,o.n,top+.5), J=pick(F,f.n,1e9), A=lay(o.V,I), B=lay(f.V,J); tall+=this.gather(A,I.length,B,J.length,k,H.J[H.bi['foot.'+s]][1],cow); I.forEach((v,i)=>{ for(let c=0;c<3;c++) o.V[v*3+c]=M[c*4]*A[i*3]+M[c*4+1]*A[i*3+1]+M[c*4+2]*A[i*3+2]+M[c*4+3]; }); } }
+    o.mesh.update(o.V); return tall; },
+  gather(V,n,F,m,k,ay,cow){ const ss=THREE.MathUtils.smoothstep; { let top=-1e9; for(let i=0;i<m;i++) if(F[i*3]*k>0) top=Math.max(top,F[i*3+1]); if(top<ay+.4) return 0; const lo=ay+.35, nb=Math.max(1,Math.ceil((top-lo)/.3)), B=Array.from({length:nb},()=>[9,-9,9,-9]); for(let i=0;i<m;i++) if(F[i*3]*k>0&&F[i*3+1]>=lo-.15){ const b=B[clamp(Math.floor((F[i*3+1]-lo)/.3),0,nb-1)]; b[0]=Math.min(b[0],F[i*3]);b[1]=Math.max(b[1],F[i*3]);b[2]=Math.min(b[2],F[i*3+2]);b[3]=Math.max(b[3],F[i*3+2]); } const C=B.map(b=>b[1]>b[0]?[(b[0]+b[1])/2,(b[2]+b[3])/2,Math.min(b[1]-b[0],b[3]-b[2])*.36]:null); for(let q=0;q<nb;q++) if(!C[q]) C[q]=C[q-1]||C.find(x=>x); for(let q=1;q<nb;q++) if(C[q][2]<C[q-1][2]) C[q]=C[q-1];
+      for(let i=0;i<n;i++){ const x=V[i*3],y=V[i*3+1]; if(x*k<=0||y>top) continue; const w=ss(top-y,.0,.3); if(!w) continue; const u=clamp((y-lo)/.3-.5,0,nb-1), a=Math.floor(u), b=Math.min(nb-1,a+1), ax=C[a][0]+(C[b][0]-C[a][0])*(u-a), az=C[a][1]+(C[b][1]-C[a][1])*(u-a), dx=x-ax,dz=V[i*3+2]-az,r=Math.hypot(dx,dz)||1, R=y<lo?.2:(C[a][2]+(C[b][2]-C[a][2])*(u-a))*(cow?1.22-.32*ss(top-y,.45,.85):1)*lerp(.4,1,ss(y-lo,.1,1.3)), q=1+(Math.min(1,R/r)-1)*w; V[i*3]=ax+dx*q; V[i*3+2]=az+dz*q; } }
+    return 1; },
   makeMats(g){ const e=g.e; if(e.hair) return Mats.hair(g.map,{curly:/Afro|Curly/.test(e.l)?1:({Cropped:.7,Tousled:.7,Ponytail:.7,'Full beard':.7,Goatee:.6,Crew:.4,'Side sweep':.3,Scruffy:.3,'Side part':.25,Braid:.3})[e.l]||0,side:e.l==='Braid'}); if(e.strand) return Mats.hair(null); if(e.c==='teeth'){ const t=new THREE.MeshPhysicalMaterial({map:g.map,roughness:.22,clearcoat:.8,clearcoatRoughness:.1,side:THREE.DoubleSide,alphaTest:.3}); return [t]; }
     if(e.c==='nails') return [new THREE.MeshPhysicalMaterial({roughness:.3,clearcoat:1,side:THREE.DoubleSide})]; if(e.sash) return [new THREE.MeshPhysicalMaterial({map:Art.paisley(this.bandCol=S.bandC),roughness:.88,sheen:.25,sheenRoughness:.6,specularIntensity:.4,side:THREE.DoubleSide})]; return [Mats.cloth(g)]; },
 
@@ -6302,7 +6308,7 @@ const UI={
   }
 };
 const POSES={Relaxed:{armDown:.82,armFwd:-.08,elbow:-.24,twistArm:.3,fingers:.16,stance:-.28},'Hero':{armDown:.42,armFwd:-.05,elbow:.34,twistArm:.4,fingers:.85,stance:.55},'A-pose':{armDown:0,armFwd:0,elbow:0,twistArm:0,fingers:0,stance:0},'T-pose':{armDown:-1,armFwd:0,elbow:0,twistArm:0,fingers:0,stance:0},'Offering':{armDown:.62,armFwd:.35,elbow:.62,twistArm:-.9,fingers:.2,stance:-.3},'Fists':{armDown:.6,armFwd:.5,elbow:.95,twistArm:.3,fingers:1,stance:.3}};
-const VERSION='1.6';
+const VERSION='1.6.1';
 const PRESETS=[
  {n:'Wanderer',who:'Mara Quill',s:{top:'T-shirt',topTint:'#2e5a4a',topAmt:.85}},
  {n:'Viking',who:'Torvald Ash',s:{gender:1,age:44,height:.72,muscle:.86,weight:.62,african:0,asian:0,caucasian:1,'chin-bones':.4,'nose-hump':.3,hair:'Top bun',hairRoot:'#7a4e2a',hairTip:'#a0713f',beard:'Viking beard',stache:'Moustache',stubble:.6,brow:'Bold',tone:'#dba686',redness:.6,irisIn:'#8fb3cf',irisOut:'#3f6f8f',tatType:1,tatOp:.75,top:'Mail tunic',bottom:'Leather breeches',shoes:'Viking boots',scar:.6,muscleDef:.9,lipOp:0,linerOp:0,blushOp:0,scalp:.8}},

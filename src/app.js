@@ -1614,7 +1614,7 @@ const Idle={
     const ax=T.clone().sub(E1).normalize(), rel=qh.clone().multiply(qf.clone().invert()), p=rel.x*ax.x+rel.y*ax.y+rel.z*ax.z; let tw=2*Math.atan2(p,rel.w); if(tw>Math.PI) tw-=2*Math.PI; if(tw<-Math.PI) tw+=2*Math.PI; const q1=new Q().setFromAxisAngle(ax,tw*.28).multiply(qf), q2=new Q().setFromAxisAngle(ax,tw*.7).multiply(qf);
     this.place(o,qu,h.S,S1); const m1=this.place(o+1,q1,h.E,E1); this.place(o+2,q2,h.W,T); const mh=this.place(o+3,qh,h.W,T);
     const c=this.curl[s], pose=w>0?[.12,-.05,.02,.32,.5]:[0,0,0,0,0], ww=THREE.MathUtils.smoothstep(w,.2,.9);
-    for(let f=0;f<5;f++){ const axs=f?h.ax:h.tx, a=(c[f].v+(.022*Math.sin(t*(.6+f*.13)+f*1.9+ph)+.014*Math.sin(t*1.37+f+ph)))*A+pose[f]*ww+Move.m*(f?lerp(.1,.62,Move.r):lerp(.05,.3,Move.r)), qa=new Q().setFromAxisAngle(axs,a), qb=new Q().setFromAxisAngle(axs,a*.8); const A0=this.place(o+4+f,qa,h.a[f],h.a[f]).premultiply(mh); this.place(o+9+f,qb,h.b[f],h.b[f]).premultiply(A0); }
+    for(let f=0;f<5;f++){ const axs=f?h.ax:h.tx, a=(c[f].v+(.022*Math.sin(t*(.6+f*.13)+f*1.9+ph)+.014*Math.sin(t*1.37+f+ph)))*A+pose[f]*ww+Move.m*(f?lerp(.1,1.12,Move.r):lerp(.05,.5,Move.r)), qa=new Q().setFromAxisAngle(axs,a), qb=new Q().setFromAxisAngle(axs,a*.8); const A0=this.place(o+4+f,qa,h.a[f],h.a[f]).premultiply(mh); this.place(o+9+f,qb,h.b[f],h.b[f]).premultiply(A0); }
     return {S:S1,E:E1,W:T,tip:h.tip.clone().sub(h.W).applyQuaternion(qh).add(T)};
   },
   /* find an elbow height and swing that keep the arm outside the chest, belly and clothes; false when there is none */
@@ -1815,9 +1815,11 @@ this.tm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{s:
   },
   arm(h,s,T0,pole,qh,S1,base){ // swing the arm from the shoulder and blend it over the idle arm
     const V=THREE.Vector3,Q4=THREE.Quaternion,D=Math.PI/180,m=this.m,r=this.r,k=h.k,f=2*Math.PI*(this.ph+(s==='L'?.5:0)), sw=(this.c('arm')*Math.cos(f)*S.stride*lerp(1,.9,S.gender)-this.c('armBias')*-1)*D, el=(this.c('elbow')+this.c('elbowSwing')*Math.cos(f-.35))*D;
-    const u0=h.E.clone().sub(h.S), dir=S.armDown>.35?u0.clone().normalize():new V(k*.24,-.97,0).normalize(), a=new Q4().setFromUnitVectors(u0.clone().normalize(),dir), inw=k*lerp(.12,.3,r)*(1-Math.min(1,S.cup*(1-S.gender)*.6)), X=new V(1,0,0), qa=new Q4().setFromAxisAngle(X,-sw).multiply(a), ax=new V(-1,inw,0).normalize();
+    const u0=h.E.clone().sub(h.S), dir=S.armDown>.35?u0.clone().normalize():new V(k*.24,-.97,0).normalize(); /* standing, broad people hold their arms well out so the hands clear the hips; running, the elbows are bent and tuck in, so only the chest needs room */ { const top=.10+.15*clamp(S.muscle-.4,0,.6)+.10*clamp(S.weight-.5,0,1.7), x=dir.x*k; if(x>top){ dir.x=k*lerp(x,top,r); dir.normalize(); } }
+    /* a runner's hands come a little toward the middle in front and pass beside the ribs behind */ const cross=lerp(.03,.02+.20*(.5+.5*Math.cos(f)),r)*(1-Math.min(.8,S.cup*(1-S.gender)*.6)), inw=-k*(Math.max(0,dir.x*k)+cross)/.92;
+    const a=new Q4().setFromUnitVectors(u0.clone().normalize(),dir), X=new V(1,0,0), qa=new Q4().setFromAxisAngle(X,-sw).multiply(a), ax=new V(-1,inw,0).normalize();
     const f0=h.W.clone().sub(h.E), str=new Q4().setFromUnitVectors(f0.clone().applyQuaternion(a).normalize(),dir), qb=new Q4().setFromAxisAngle(X,-sw).multiply(new Q4().setFromAxisAngle(ax,el)).multiply(str).multiply(a).premultiply(base); qa.premultiply(base);
-    const E=S1.clone().add(u0.clone().applyQuaternion(qa)), W=E.clone().add(f0.clone().applyQuaternion(qb)), e=m*m*(3-2*m), d=W.clone().sub(S1).normalize(), p=E.clone().sub(S1); p.addScaledVector(d,-p.dot(d)); if(p.length()>.03) pole.lerp(p.normalize(),e).normalize(); T0.lerp(W,e); qh.slerp(qb,e); },
+    const E=S1.clone().add(u0.clone().applyQuaternion(qa)), W=E.clone().add(f0.clone().applyQuaternion(qb)), e=m*m*(3-2*m), d=W.clone().sub(S1).normalize(), p=E.clone().sub(S1); p.addScaledVector(d,-p.dot(d)); if(p.length()>.03) pole.lerp(p.normalize(),e).normalize(); T0.lerp(W,e); qh.slerp(qb,e); if(r>0){ /* running: a straight wrist, the thumb side up */ const fd=W.clone().sub(E).normalize(), pn=new V(-k,-.22,-.12); pn.addScaledVector(fd,-pn.dot(fd)).normalize(); const h0=h.pn.clone().addScaledVector(h.fd,-h.pn.dot(h.fd)).normalize(), M=(a,b)=>new THREE.Matrix4().makeBasis(a,b,a.clone().cross(b)); qh.slerp(new Q4().setFromRotationMatrix(M(fd,pn).multiply(M(h.fd.clone().normalize(),h0).transpose())),e*r*.9); } },
   /* springs: soft tissue, hair, skirt, loose cloth */
   physics(dt){
     const Q=this.Q,B=Idle,V=THREE.Vector3; if(!Q) return; const wz=-this.speed*this.m-Fly.wind, n=Math.max(1,Math.ceil(dt*240)), h=dt/n, t=B.t, fem=1-S.gender, sz=clamp(S.cup/1.5,0,1)*fem+.12*S.weight, bz=clamp(.3+Math.max(0,S['buttocks-volume'])*.26+(S.weight-.5)*.5,.08,1.1), dress=Char.slots.top||Char.slots.outfit||Char.slots.utop;
@@ -1852,7 +1854,7 @@ const UI={
   },
   build(){
     $('#tabs').append(...TABS.map(t=>{ const b=el('button','tab',svg(t.icon)+`<span>${t.label}</span>`); b.dataset.t=t.id; b.setAttribute('role','tab'); b.onclick=()=>{ if(this.tab===t.id&&!document.body.classList.contains('min')) return; document.body.classList.remove('min'); this.show(t.id); this.layoutSoon(); }; return b; }));
-    const views=[['full','Full'],['bust','Bust'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back']]; $('#views').append(...views.map(([v,l])=>{ const b=el('button','',l); b.onclick=()=>{ if(v==='back'){ Cam.t.th=Math.abs(Cam.t.th-Math.PI)<.6?.35:Math.PI; Cam.move(); } else { if(Math.abs(Cam.t.th)>1.6) Cam.t.th=.35; Cam.go(v); } }; return b; })); { const b=el('button','bio','Bio'); b.setAttribute('aria-label','Show the bio of this character'); b.onclick=()=>this.bio(); $('#views').append(b); }
+    const views=[['full','Full'],['bust','Bust'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back']]; $('#views').append(...views.map(([v,l])=>{ const b=el('button','',l); b.onclick=()=>{ if(v==='back'){ Cam.t.th=Math.abs(Cam.t.th-Math.PI)<.6?.35:Math.PI; Cam.move(); } else { if(Math.abs(Cam.t.th)>1.6) Cam.t.th=.35; Cam.go(v); } }; return b; })); $('#bBio').onclick=()=>this.bio();
     this.stick();
     const btn=(id,ic,l,f)=>{ const b=$(id); b.innerHTML=svg(I[ic],20); b.setAttribute('aria-label',l); b.title=l; b.onclick=f; };
     btn('#bDice','dice','Randomize everything. Press and hold for more choices.',()=>{ if(this.held) return; randomize('all'); this.tip(); });
@@ -1998,7 +2000,7 @@ const UI={
   }
 };
 const POSES={Relaxed:{armDown:.82,armFwd:-.08,elbow:-.24,twistArm:.3,fingers:.16,stance:-.28},'Hero':{armDown:.42,armFwd:-.05,elbow:.34,twistArm:.4,fingers:.85,stance:.55},'A-pose':{armDown:0,armFwd:0,elbow:0,twistArm:0,fingers:0,stance:0},'T-pose':{armDown:-1,armFwd:0,elbow:0,twistArm:0,fingers:0,stance:0},'Offering':{armDown:.62,armFwd:.35,elbow:.62,twistArm:-.9,fingers:.2,stance:-.3},'Fists':{armDown:.6,armFwd:.5,elbow:.95,twistArm:.3,fingers:1,stance:.3}};
-const VERSION='3.1';
+const VERSION='3.1.1';
 const PRESETS=[
  {n:'Wanderer',who:'Mara Quill',s:{top:'T-shirt',topTint:'#2e5a4a',topAmt:.85}},
  {n:'Viking',who:'Torvald Ash',s:{gender:1,age:44,height:.72,muscle:.86,weight:.62,african:0,asian:0,caucasian:1,'chin-bones':.4,'nose-hump':.3,hair:'Viking braid',hairRoot:'#7a4e2a',hairTip:'#a0713f',beard:'Viking beard',stache:'Moustache',stubble:.6,brow:'Bold',tone:'#dba686',redness:.6,irisPhoto:'Light blue',irisIn:'#8fb3cf',irisOut:'#3f6f8f',tatType:1,tatOp:.75,top:'Mail tunic',bottom:'Leather breeches',shoes:'Viking boots',scar:.6,muscleDef:.9,lipOp:0,linerOp:0,blushOp:0,scalp:.8}},

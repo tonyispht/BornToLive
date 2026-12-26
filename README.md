@@ -14,6 +14,11 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.1.1
+
+- **Better running form.** Elbows tuck in, forearms drive forward and back instead of outward, wrists stay straight and the hands close into loose fists. Muscular and heavy builds gain the most.
+- Play together and Bio moved to the right side, so Begin adventure no longer covers them on phones.
+
 ## What's new in 3.1
 
 - **Play together.** One player taps Play together, then Host a game, and sends friends the code or link. Up to eight players share the jungle, each as the character they made: walking, flying, falling, doing yoga, sitting by the fire and sleeping in the tent, with one camp and one time of day for everybody. Tap a player for their bio, or open the players button to go straight to them.

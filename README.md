@@ -14,6 +14,11 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.2.7
+
+- **Hug another player.** Stand near somebody and a heart button appears. They get a friendly question first, and when they say yes you walk into each other's arms. It works in the air too. Move the stick to let go.
+- **Personal space.** Players no longer end up inside each other. A follower stops beside you, also in the air.
+
 ## What's new in 3.2.6
 
 - **Yoga in step.** When another player is on a mat too, a "Sync poses" button appears. Tap it and you move through every pose together, at the same moment. Tap it again to go back to your own flow.

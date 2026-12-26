@@ -14,6 +14,12 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 2.4
+
+- **Join the class.** Stand by an empty mat in the yoga studio and tap *Join the class*. Your own character leaves shoes and bag aside, steps onto the mat and moves through the poses, worked out for their own body. Tap *Step off the mat*, or push the stick, to get up again. Your saved character is not changed.
+- **Start over** at the top of the screen brings you back to the beginning of the trail. Camp and time of day stay as they are.
+- The trail is bare earth now and easier to follow.
+
 ## What's new in 2.3
 
 - **A yoga studio in the jungle.** Follow the trail up to the first lookout and take the dirt path to the open door. Inside: a timber room with windows from floor to ceiling on three sides, looking over the valley to the mountains, with a polished wood floor, mats, potted plants and paper lanterns that glow after dark.

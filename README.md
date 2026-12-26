@@ -14,6 +14,11 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 1.7
+
+- **The character moves into each pose.** Every joint travels there naturally: the head and hips lead, the hands follow, feet step to their new spot, and the bench slides in to be sat on. It works from any pose to any other, when leaving a pose, with undo, and even if you pick another pose halfway.
+- Wide skirts no longer split at the sides in sitting poses.
+
 ## What's new in 1.6.1
 
 - Fixed shorts and thighs being torn apart in sitting poses when boots were worn.

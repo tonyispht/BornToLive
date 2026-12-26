@@ -14,6 +14,16 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.2.5
+
+- **A welcome from the one who loves you.** A significant other at the camp gets up when you come back, hurries over with open arms and gives you a big hug, and you hug them back. Walk away to let go.
+- Friends and other players never turn see-through any more when they step in front of the camera.
+- **Progress bars** on every character tab, on the open tab and in the bio. A section is done once you have chosen anything in it; for lists like hobbies, one is enough. Tap a section's circle when it is fine as it is.
+- **Unlimited hobbies**, and 63 new ones to choose from.
+- **Life coach** is a new job. Life coach training is there for anyone who wants it, but the job does not ask for it.
+- **Age and looks can be set apart**, so someone can be 60 and look 30.
+- **Weight and body size can be set apart** too.
+
 ## What's new in 3.2.4
 
 - **Paths without end.** Dirt paths now follow both banks of the river and climb the mountains on both sides, level after level, joined by forks that all lead somewhere. They never stop in any direction. Small piles of stones mark many of the places where the way divides. In a shared game everyone has the same paths.

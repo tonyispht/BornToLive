@@ -14,6 +14,11 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.2.6
+
+- **Yoga in step.** When another player is on a mat too, a "Sync poses" button appears. Tap it and you move through every pose together, at the same moment. Tap it again to go back to your own flow.
+- **Follow a player.** In the player list, or on somebody's bio, tap Follow. You walk and run after them, take off when they fly, keep beside them in the air and land when they do. Move the stick, or tap the label, to stop.
+
 ## What's new in 3.2.5
 
 - **A welcome from the one who loves you.** A significant other at the camp gets up when you come back, hurries over with open arms and gives you a big hug, and you hug them back. Walk away to let go.

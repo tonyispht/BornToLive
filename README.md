@@ -14,6 +14,13 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 2.2
+
+- **Make camp.** The tent button at the lower left opens the camp sheet. Choose a dome tent, or a hammock with bug net and tarp, plus a campfire and a log to sit on. The game finds level, dry ground, clears it and sets everything up; a hammock is hung between two real trees when a good pair is near, and on lashed poles otherwise.
+- **Sit by the fire.** Walk up to the log and press the button. Push the stick, or press Stand up, to rise.
+- The fire lights the forest, the gear and your character, with flames, sparks, smoke and crackle. After dark a lantern glows inside the tent.
+- Change, move or pack up camp whenever you like. It is still there when you come back.
+
 ## What's new in 2.1.1
 
 - No more see-through hole. Leaves between you and the camera, or crowding the lens, fold back to their stems as whole leaves, so the view stays open.

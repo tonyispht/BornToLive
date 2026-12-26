@@ -53,7 +53,7 @@ textarea{width:100%;background:var(--row);border:1px solid var(--line);border-ra
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .row.tr{grid-template-columns:84px minmax(0,1fr) 78px}.row.tr .l,.row.tr .v,.row.tr.on .l,.row.tr.on .v{color:var(--dim);font-size:14px;text-align:left}.row.tr .l{text-align:right}.row.tr.lo .l,.row.tr.hi .v{color:var(--ink)}.mind{margin:4px 0 10px;font-size:16px;line-height:1.35}
 #views,.wide #views{left:8px;right:auto}.wide #ver{right:calc(min(390px,46vw) + 14px)}
-#stick{position:fixed;right:14px;bottom:calc(43% + 16px + env(safe-area-inset-bottom));width:116px;height:116px;border-radius:50%;background:radial-gradient(circle,#0000 0 43%,#ffffff2e 44% 45%,#0000 46%),#231c1e59;box-shadow:inset 0 0 0 1.5px #ffffff47;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:grid;place-items:center;opacity:.72;transition:opacity .2s,bottom .22s ease;z-index:1}
+#stick{position:fixed;right:14px;bottom:calc(43% + 16px + env(safe-area-inset-bottom));width:116px;height:116px;border-radius:50%;background:radial-gradient(circle,#0000 0 43%,#ffffff2e 44% 45%,#0000 46%),#231c1e59;box-shadow:inset 0 0 0 1.5px #ffffff47;pointer-events:none;display:grid;place-items:center;opacity:.45;transition:opacity .2s;z-index:1}
 #stick i{width:50px;height:50px;border-radius:50%;background:#fffffff0;box-shadow:0 2px 10px #0007;transition:transform .16s ease-out,background .15s;pointer-events:none}#stick.on{opacity:1}#stick.on i{transition:background .15s}#stick.run i{background:var(--acc)}
 .min #stick{bottom:calc(58px + 16px + env(safe-area-inset-bottom))}.wide #stick,body.wide.min #stick{bottom:calc(18px + env(safe-area-inset-bottom));right:calc(min(390px,46vw) + 18px)}body.wide.min #stick{bottom:calc(76px + env(safe-area-inset-bottom))}@media (max-height:640px) and (orientation:portrait){#stick{bottom:calc(47% + 10px);width:96px;height:96px}#stick i{width:42px;height:42px}}
 #bDice{touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
@@ -62,7 +62,7 @@ textarea{width:100%;background:var(--row);border:1px solid var(--line);border-ra
 <body>
 <canvas id="view" aria-label="3D character. Drag to rotate, pinch to zoom, double tap for a close-up."></canvas>
 <div id="top"><input id="name" aria-label="Character name" placeholder="Name your character" maxlength="28" spellcheck="false" autocomplete="off"><button id="bUndo"></button><button id="bRedo"></button><button id="bDice"></button><button id="bCam"></button><button id="bSave"></button><button id="bFull"></button></div>
-<div id="stick" role="application" aria-label="Move the character. Push a little to walk, all the way to run."><i></i></div><div id="ver" aria-label="Version {{VERSION}}">v{{VERSION}}</div>
+<div id="stick" role="application" aria-label="Move the character. Touch anywhere along the bottom of the view, then push a little to walk or all the way to run."><i></i></div><div id="ver" aria-label="Version {{VERSION}}">v{{VERSION}}</div>
 <div id="views" role="group" aria-label="Camera views"></div>
 <div id="panel"><div id="bar0"><div id="tabs" role="tablist"></div><button id="grip" aria-label="Collapse controls" aria-expanded="true"></button></div><div id="body"></div></div>
 <div id="load"><h1>Born To Live</h1><p id="loadT">Opening the studio</p><div><i id="bar"></i></div><small class="ver">v{{VERSION}}</small></div>

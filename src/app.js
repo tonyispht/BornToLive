@@ -1760,29 +1760,39 @@ const UI={
   async shot(w,h,n,free){ // render off the live canvas at any size
     const o=[Stage.w,Stage.h,Stage.full,Stage.ox,Stage.oy,Stage.scale], c=Stage.cam, asp=c.aspect, d=Cam.d, cv=Stage.r.domElement; const k=UI.H/UI.free().h; this.shooting=true; Stage.frame(1); const still=document.createElement('canvas'); still.width=cv.width; still.height=cv.height; still.getContext('2d').drawImage(cv,0,0); still.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none'; cv.after(still); /* hold the picture while the camera works */ Idle.blink.v=0; Idle.write(Idle.act*S.idleAmt); Stage.ox=Stage.oy=0; Stage.size(w,h,1); c.aspect=w/h; Cam.d=d/k*Math.max(1,(UI.free().w/UI.free().h)/(w/h)*(Cam.view==='full'?.62:1)); Cam.apply(); c.updateProjectionMatrix(); Stage.still=0; for(let i=0;i<n;i++){ Stage.frame(); if(i%4===3) await tick(); } Stage.frame(); const u=await new Promise(r=>cv.toBlob(b=>{ const f=new FileReader(); f.onload=()=>r(f.result); f.readAsDataURL(b); },w<400?'image/webp':'image/png',.8)); Cam.d=d; [Stage.ox,Stage.oy]=[o[3],o[4]]; Stage.size(o[0],o[1],o[2],o[5]); c.aspect=asp; Cam.apply(); c.updateProjectionMatrix(); Stage.frame(2); this.shooting=false; requestAnimationFrame(()=>requestAnimationFrame(()=>still.remove())); return u; },
   async photo(){ this.toast('Developing photo'); await tick(); const u=await this.shot(1080,1440,24); this.sheet(S.name||'Portrait',b=>{ const im=el('img','photo'); const bs=atob(u.split(',')[1]), bin=new Blob([Uint8Array.from(bs,q=>q.charCodeAt(0))],{type:'image/png'}); im.src=u; im.alt='Photo of '+(S.name||'your character'); const p=el('p','','Press and hold the photo to save it.'); b.append(im,p); const a=el('a','wide pri','Download PNG'); a.href=u; a.download=(S.name||'character').replace(/[^\w -]/g,'')+'.png'; if(self===top) b.append(a); else window.claude?.use?.('downloads').then(d=>{ if(!d) return; const x=el('button','wide pri','Download PNG'); x.onclick=()=>d.save({filename:a.download,data:bin}).then(()=>this.toast('Photo saved'),()=>this.toast('Photo not saved')); b.append(x); }).catch(()=>{}); }); },
-  /* One stick: a light push walks, all the way runs, and the direction is the way you see it on screen. */
-  stick(){ const b=$('#stick'), k=b.querySelector('i'), st=Move.stick; let id=null;
-    const set=e=>{ const r=b.getBoundingClientRect(), R=r.width*.36, x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2, d=Math.hypot(x,y), q=Math.min(d,R); st.x=d?x/d:0; st.y=d?y/d:0; st.mag=q/R; k.style.transform=`translate(${st.x*q}px,${st.y*q}px)`; b.classList.toggle('run',st.mag>.8); };
-    const end=e=>{ if(e.pointerId!==id) return; id=null; st.mag=0; k.style.transform=''; b.classList.remove('on','run'); };
-    b.addEventListener('pointerdown',e=>{ if(id!==null) return; e.preventDefault(); id=e.pointerId; b.setPointerCapture(id); b.classList.add('on'); Idle.hold=0; document.activeElement?.blur?.(); set(e); }); b.addEventListener('pointermove',e=>{ if(e.pointerId===id) set(e); });
-    for(const t of ['pointerup','pointercancel','lostpointercapture']) b.addEventListener(t,end); b.addEventListener('contextmenu',e=>e.preventDefault());
+  /* One stick: a light push walks, all the way runs, and the direction is the way you see it on screen.
+     It comes up under the finger wherever the lower part of the character view is touched, and rests at the right between touches. */
+  stick(){ const b=$('#stick'), k=b.querySelector('i'), st=Move.stick; let id=null,cx=0,cy=0,far=0;
+    const rest=()=>{ st.mag=0; k.style.transform=''; b.classList.remove('on','run'); b.style.left=b.style.top=b.style.right=b.style.bottom=''; id=null; };
+    this.pad={ get id(){ return id; }, get far(){ return far; },
+      /* the lower part of the visible view; a mouse uses the resting stick itself, so dragging elsewhere still turns the camera */
+      hit:e=>{ if(id!==null) return false; if(e.pointerType==='mouse'){ const r=b.getBoundingClientRect(); return e.button===0&&Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width/2; }
+        const p=$('#panel').getBoundingClientRect(), wide=this.W>this.H, bot=wide?this.H:p.top, right=wide?this.W-p.width:this.W, h=Math.min(bot*.55,Math.max(140,(bot-50)*.38)); return e.clientX<right&&e.clientY>bot-h&&e.clientY<bot; },
+      down:e=>{ id=e.pointerId; far=0; cx=e.clientX; cy=e.clientY; const r=b.offsetWidth/2; if(e.pointerType==='mouse'){ const q=b.getBoundingClientRect(); cx=q.left+r; cy=q.top+r; } b.style.right=b.style.bottom='auto'; b.style.left=cx-r+'px'; b.style.top=cy-r+'px'; b.classList.add('on'); Idle.hold=0; this.pad.move(e); },
+      move:e=>{ const R=b.offsetWidth*.36, x=e.clientX-cx,y=e.clientY-cy,d=Math.hypot(x,y),q=Math.min(d,R); far=Math.max(far,d); st.x=d?x/d:0; st.y=d?y/d:0; st.mag=q/R; k.style.transform=`translate(${st.x*q}px,${st.y*q}px)`; b.classList.toggle('run',st.mag>.8); },
+      up:rest };
     const D=new Set(), W=Move.keys, upd=()=>{ const x=D.has('KeyD')-D.has('KeyA'), y=D.has('KeyS')-D.has('KeyW'), l=Math.hypot(x,y); W.x=l?x/l:0; W.y=l?y/l:0; W.mag=l?(D.has('ShiftLeft')||D.has('ShiftRight')?1:.55):0; };
     addEventListener('keydown',e=>{ if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName)||e.ctrlKey||e.metaKey||!/^(Key[WASD]|Shift(Left|Right))$/.test(e.code)) return; D.add(e.code); upd(); }); addEventListener('keyup',e=>{ if(D.delete(e.code)) upd(); });
-    addEventListener('blur',()=>{ D.clear(); upd(); if(id!==null) end({pointerId:id}); }); },
+    addEventListener('blur',()=>{ D.clear(); upd(); if(id!==null) rest(); }); },
   gestures(){ const c=$('#view'), P=new Map(); let last=null,tap=0,moved=0;
     const mid=()=>{ const a=[...P.values()]; return {x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}; };
     const pan=(dx,dy)=>{ const k=2*Math.tan(S.fov*Math.PI/360)*Cam.d/this.H, t=Cam.t; t.x-=dx*k*Math.cos(Cam.th); t.z+=dx*k*Math.sin(Cam.th); t.y=clamp(t.y+dy*k,-.1,2.4); t.x=clamp(t.x,-1,1); t.z=clamp(t.z,-1,1); };
     const zoom=f=>{ Cam.t.d=clamp(Cam.t.d*f,.18,Math.max(9,Cam.t.d>9?9:9)); };
-    c.addEventListener('pointerdown',e=>{ c.setPointerCapture(e.pointerId); P.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=0; last=P.size===2?mid():null; document.activeElement?.blur?.(); });
-    c.addEventListener('pointermove',e=>{ const p=P.get(e.pointerId); if(!p) return; const dx=e.clientX-p.x,dy=e.clientY-p.y; p.x=e.clientX;p.y=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
+    const J=this.pad; let at=0, first=null; // when the latest single finger landed, and where the stick's finger is
+    c.addEventListener('pointerdown',e=>{ c.setPointerCapture(e.pointerId); document.activeElement?.blur?.(); const now=e.timeStamp, quick=now-at<260;
+      // two fingers landing together are a pinch, wherever they land
+      if(J.id!==null&&quick&&J.far<14&&first){ P.set(J.id,first); J.up(); }
+      else if(J.hit(e)&&!(P.size&&quick)){ at=now; first={x:e.clientX,y:e.clientY}; J.down(e); return; }
+      if(!P.size) at=now; P.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=0; last=P.size===2?mid():null; });
+    c.addEventListener('pointermove',e=>{ if(e.pointerId===J.id){ first={x:e.clientX,y:e.clientY}; J.move(e); return; } const p=P.get(e.pointerId); if(!p) return; const dx=e.clientX-p.x,dy=e.clientY-p.y; p.x=e.clientX;p.y=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
       if(P.size===1){ if(e.shiftKey||e.buttons===2) pan(dx,dy); else { Cam.t.th-=dx*.0085; Cam.t.ph=clamp(Cam.t.ph+dy*.006,-.5,1.35); } } else if(P.size===2){ const n=mid(); if(last){ zoom(last.d/Math.max(10,n.d)); pan(n.x-last.x,n.y-last.y); } last=n; } Cam.move(); });
-    const up=e=>{ if(!P.delete(e.pointerId)) return; last=null; if(moved<8){ const n=Date.now(); if(n-tap<320){ Cam.go(Cam.span>1?'face':'full'); tap=0; } else tap=n; } };
-    c.addEventListener('pointerup',up); c.addEventListener('pointercancel',up); c.addEventListener('contextmenu',e=>e.preventDefault()); c.addEventListener('wheel',e=>{ e.preventDefault(); zoom(Math.exp(e.deltaY*.0012)); Cam.move(); },{passive:false});
+    const up=e=>{ if(e.pointerId===J.id){ moved=J.far; J.up(); if(e.type!=='pointerup'||e.timeStamp-at>300) return; } else if(!P.delete(e.pointerId)) return; last=null; if(moved<8){ const n=Date.now(); if(n-tap<320){ Cam.go(Cam.span>1?'face':'full'); tap=0; } else tap=n; } };
+    c.addEventListener('pointerup',up); c.addEventListener('pointercancel',up); c.addEventListener('lostpointercapture',e=>{ if(e.pointerId===J.id) J.up(); }); c.addEventListener('contextmenu',e=>e.preventDefault()); c.addEventListener('wheel',e=>{ e.preventDefault(); zoom(Math.exp(e.deltaY*.0012)); Cam.move(); },{passive:false});
     addEventListener('keydown',e=>{ if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return; const k=e.key; if(k==='ArrowLeft') Cam.t.th-=.2; else if(k==='ArrowRight') Cam.t.th+=.2; else if(k==='+'||k==='=') zoom(.88); else if(k==='-') zoom(1.14); else if((e.ctrlKey||e.metaKey)&&k==='z'){ this.step(e.shiftKey?1:-1); return; } else return; Cam.move(); });
   }
 };
 const POSES={Relaxed:{armDown:.82,armFwd:-.08,elbow:-.24,twistArm:.3,fingers:.16,stance:-.28},'Hero':{armDown:.42,armFwd:-.05,elbow:.34,twistArm:.4,fingers:.85,stance:.55},'A-pose':{armDown:0,armFwd:0,elbow:0,twistArm:0,fingers:0,stance:0},'T-pose':{armDown:-1,armFwd:0,elbow:0,twistArm:0,fingers:0,stance:0},'Offering':{armDown:.62,armFwd:.35,elbow:.62,twistArm:-.9,fingers:.2,stance:-.3},'Fists':{armDown:.6,armFwd:.5,elbow:.95,twistArm:.3,fingers:1,stance:.3}};
-const VERSION='1.5.1';
+const VERSION='1.5.2';
 const PRESETS=[
  {n:'Wanderer',who:'Mara Quill',s:{top:'T-shirt',topTint:'#2e5a4a',topAmt:.85}},
  {n:'Viking',who:'Torvald Ash',s:{gender:1,age:44,height:.72,muscle:.86,weight:.62,african:0,asian:0,caucasian:1,'chin-bones':.4,'nose-hump':.3,hair:'Top bun',hairRoot:'#7a4e2a',hairTip:'#a0713f',beard:'Viking beard',stache:'Moustache',stubble:.6,brow:'Bold',tone:'#dba686',redness:.6,irisIn:'#8fb3cf',irisOut:'#3f6f8f',tatType:1,tatOp:.75,top:'Mail tunic',bottom:'Leather breeches',shoes:'Viking boots',scar:.6,muscleDef:.9,lipOp:0,linerOp:0,blushOp:0,scalp:.8}},

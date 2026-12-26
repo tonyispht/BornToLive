@@ -14,6 +14,16 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 2.1
+
+- **Real country.** The trail climbs to open lookouts over a wide river valley and comes back down to the bank, with taller waterfalls on the brook beside it. Forested mountains stand all around, with mist lying in the valley.
+- **A big river**, up to 35 m across. Wade in to the waist; past that you follow the bank.
+- **Day and night.** A full day takes about 16 minutes: gold morning, high sun, sunset over the mountains, then stars, a moon, fireflies and frogs. The sun button jumps ahead to the next part of the day. The hour is remembered.
+- **More natural light and leaves.** Weathered leaf textures, deeper shade inside the undergrowth, truer greens and film-like colour.
+- Plants no longer change shape or vanish as you approach. The forest stays the same when a phone slows down.
+- Whatever stands between you and the camera turns to a faint ghost around the character only.
+- The touch stick rests at the bottom centre in the jungle.
+
 ## What's new in 2.0.2
 
 - The camera stays out of tree trunks. It comes in closer and drifts round to the open side instead of looking through the bark.

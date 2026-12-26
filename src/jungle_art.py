@@ -3,7 +3,10 @@
 import numpy as np, cv2, sys, math, io
 from PIL import Image
 OUT=sys.argv[1]; SS=2; N=2048; rng=np.random.default_rng(7); U=lambda a,b:float(rng.uniform(a,b))
-def lin(h): return np.array([int(h[i:i+2],16)/255 for i in(1,3,5)])
+def lin(h):
+    c=np.array([int(h[i:i+2],16)/255 for i in(1,3,5)])
+    if c[1]>c[0]*1.05 and c[1]>c[2]: l=c@[.3,.59,.11]; c=l+(c-l)*.74; c=c*np.array([.93,.98,.98])   # foliage, not paint
+    return c
 def mix(a,b,t): return a+(b-a)*t
 def ss(a,b,x): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
 def noise(h,w,f,oct=4,tile=False,seed=0):
@@ -15,7 +18,7 @@ def noise(h,w,f,oct=4,tile=False,seed=0):
     return out/tot
 class Cell:
     def __init__(s,w,h):
-        s.w,s.h=w*SS,h*SS; s.C=np.zeros((s.h,s.w,3)); s.A=np.zeros((s.h,s.w)); s.N=np.zeros((s.h,s.w,2)); s.T=np.zeros((s.h,s.w)); s.O=np.ones((s.h,s.w)); s.nz=noise(s.h,s.w,9,5,seed=w+h)
+        s.w,s.h=w*SS,h*SS; s.C=np.zeros((s.h,s.w,3)); s.A=np.zeros((s.h,s.w)); s.N=np.zeros((s.h,s.w,2)); s.T=np.zeros((s.h,s.w)); s.O=np.ones((s.h,s.w)); s.nz=noise(s.h,s.w,9,5,seed=w+h); s.nf=noise(s.h,s.w,s.w/7,3,seed=w+h+1); s.nm=noise(s.h,s.w,s.w/60,4,seed=w+h+2)
     def leaf(s,x,y,ang,L,W,prof,c0,c1,veins=0,slant=.6,rib=.035,bend=0.,tilt=0.,lobes=0,holes=0,dome=.5,vs=.5,gloss=0,rag=0,shade=.35,vein_c=None,tr=1.,edge=None):
         """base (x,y) from the bottom-left in cell units; ang from straight up, clockwise"""
         x*=SS;y=s.h-y*SS;L*=SS;W*=SS; R=L+W; x0,x1=int(max(0,x-R)),int(min(s.w,x+R)); y0,y1=int(max(0,y-R)),int(min(s.h,y+R))
@@ -34,16 +37,17 @@ class Cell:
         if rag:
             for _ in range(rag): tt=U(.2,.9); sd=1 if U(0,1)>.5 else -1; m=m*(~((S*sd>U(.25,.7))&(np.abs(tc-tt-aS*slant*.12)<.004+.006*aS)))
         if not m.any(): return
-        base=mix(c0,c1,ss(0,1,tc)[...,None]); n=s.nz[y0:y1,x0:x1]; base=base*(1+.5*(n-.5))[...,None]
+        base=mix(c0,c1,ss(0,1,tc)[...,None]); n=s.nz[y0:y1,x0:x1]; fn=s.nf[y0:y1,x0:x1]; md=s.nm[y0:y1,x0:x1]; big=min(1,W/60); base=base*((.72+.56*fn*(.4+.6*big)+(.17*(1-big)))*(1+1.1*(md-.5)))[...,None]; base=mix(base,base*np.array([1.5,1.12,.7]),(ss(.52,.75,md)*.55)[...,None])
         ribw=rib*(1.25-tc); mid=np.exp(-(S/ np.maximum(ribw*W/np.maximum(hw*2,1),.02))**2); vn=0; dvn=0
         if veins: ph=(tc-aS*slant/ max(L/W,1)*1.)*veins; f=ph-np.floor(ph); vn=np.exp(-((f-.5)/.09)**2)*(1-mid)*ss(1.05,.8,aS); base=base*(1-.10*np.cos(2*np.pi*f)[...,None]*vs*1.5)
         vc=vein_c if vein_c is not None else mix(c1,np.array([.72,.8,.42]),.55); base=mix(base,vc,(np.clip(mid*.85+vn*vs*.35,0,1))[...,None])
         if edge is not None: base=mix(base,edge,(ss(.78,1.,aS)*.7)[...,None])
+        if tr>.5 and edge is None: wear=ss(.62,.86,md*.62+.30*ss(.55,1.,aS)*fn+.34*ss(.80,1.,tc)+.12*fn); base=mix(base,np.array([.34,.24,.11])*(.6+.7*fn)[...,None],(wear*.8)[...,None]); base=base*(1-.35*ss(.70,.80,fn)*big)[...,None]
         base=base*(1-shade*ss(.25,.0,tc))[...,None]
         # relief: a folded, quilted blade
         nx=S*dome*1.1-np.sign(S)*.28*(1-mid)+0; ny=np.zeros_like(nx)
         if veins: g=np.sin(2*np.pi*f)*.38*vs; ny=ny+g; nx=nx+np.sign(S)*g*slant*.6
-        nx=nx+tilt; X=nx*ca+ny*sa; Y=nx*sa-ny*ca   # to image axes, y down
+        nx=nx+tilt+(fn-.5)*.35*big; X=nx*ca+ny*sa; Y=nx*sa-ny*ca   # to image axes, y down
         tcks=tr*(1-.75*mid-.25*vn*vs)
         # soft contact shadow under this leaf
         sh=cv2.GaussianBlur(m.astype(np.float32),(0,0),max(1.5,W*.07)); o=int(W*.05)+1; sh=np.roll(sh,(o,o//2),(0,1)); s.O[y0:y1,x0:x1]*=1-.42*sh*(1-m)

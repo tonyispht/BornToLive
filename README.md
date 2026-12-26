@@ -14,6 +14,14 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.0
+
+- **Friends at the campfire.** Saved characters ticked "In scenes" walk in through the trees at dusk, stand warming and rubbing their hands, sit on the logs, chat, swap places now and then, and walk home at dawn. A second log appears for them.
+- **Sleep in the tent or the hammock.** Step up to it and tap Sleep. Shoes come off, the quilt goes over, eyes close and the night passes until sunrise. In the daytime it is a nap.
+- **Bio card.** The Bio button shows the character on display above a card with their story, stats, looks, education, licenses, skills, hobbies and personality. Tap a friend at the fire or a saved character in the class to read theirs.
+- **More than one profession.** A character can hold several jobs, several degrees and any number of licenses and certifications (49 to pick from), and 87 jobs, with physicians, anesthesiologists, surgeons, nurses, dentists and many more medical professions.
+- Rising straight up in flight keeps the body upright instead of tipping it backwards.
+
 ## What's new in 2.9.1
 
 - **Flying speed follows the stick**, like walking and running: a light push drifts slowly, halfway cruises, all the way is full speed. It stays steady at any push, also through turns and dives, and slows when you ease off.

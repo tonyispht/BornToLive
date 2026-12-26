@@ -14,6 +14,10 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.2.4
+
+- **Paths without end.** Dirt paths now follow both banks of the river and climb the mountains on both sides, level after level, joined by forks that all lead somewhere. They never stop in any direction. Small piles of stones mark many of the places where the way divides. In a shared game everyone has the same paths.
+
 ## What's new in 3.2.3
 
 - **Real jungle sound.** The forest is now made of field recordings: rainforest by day and by night, screaming pihas, caciques, a woodpecker, tink frogs, distant howler monkeys, a running stream, a crackling campfire. Calls come from different places and distances among the trees.

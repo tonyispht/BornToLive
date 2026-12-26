@@ -14,6 +14,11 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 2.6
+
+- **Your saved characters can join the yoga class.** Open *Characters* and tick *In scenes* next to the ones you want to meet, up to eight. They get ready the first time you begin the adventure after ticking them, and are remembered on that device afterwards. Free places are filled by the regular class.
+- Mesh simplification by meshoptimizer (Arseny Kapoulkine, MIT).
+
 ## What's new in 2.5
 
 - In yoga poses the hip bandana and long hair hang the way gravity pulls them, and hands and feet rest on the mat exactly, whatever the body.

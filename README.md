@@ -14,6 +14,15 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 1.6
+
+- **117 poses from the MakeHuman community.** The Pose tab has a library sorted into Standing, Sitting, Sport, Dramatic and Fighting, each with a picture. Sitting poses bring a bench sized to the body (it can be turned off). Walking with the stick, or moving an arm or leg slider, leaves the pose. Poses are saved with characters and codes, and the dice can pick one.
+- **Skirts, dresses and robes follow the legs** when sitting, kicking or upside down.
+- **Zoom out about five times farther.** The studio grows with the distance.
+- The Sci-fi armor no longer hides the arms and shins between its plates.
+
+The poses are CC0, from the MakeHuman system and pose packs, by Anrico, blindsaypatten, callharvey3d, culturalibre, DredNicolson, Elvaerwyn, gpedroso, gschabau, Henny, jjones, joachip, milkman, Mindfront, punkduck, sohh, spreadcore, sweetan008, wolgade and xhado84.
+
 ## What's new in 1.5.2
 
 - The control stick appears wherever you touch along the bottom of the character view

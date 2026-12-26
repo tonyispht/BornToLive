@@ -14,6 +14,13 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.1
+
+- **Play together.** One player taps Play together, then Host a game, and sends friends the code or link. Up to eight players share the jungle, each as the character they made: walking, flying, falling, doing yoga, sitting by the fire and sleeping in the tent, with one camp and one time of day for everybody. Tap a player for their bio, or open the players button to go straight to them.
+- **No game server.** Browsers connect directly to each other. The free PeerJS service only introduces them. If the host leaves, the next player takes over and the code keeps working. Some mobile networks do not allow direct connections; Wi-Fi usually does.
+- **Relationships.** Saved characters can be your girlfriend, boyfriend, partner, wife, husband, family, friend and more. A significant other is at your camp day and night; everyone else comes in the evening.
+- Friends at the campfire settle in and relax instead of changing places all the time.
+
 ## What's new in 3.0.2
 
 - While sitting, lying down or on a yoga mat the control stick is put away. Only the Stand up, Get up or Step off the mat button gets you moving again, so a stray touch cannot.

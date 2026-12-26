@@ -14,6 +14,10 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 2.0.1
+
+- Plants move naturally as you walk through them: each leaf swings aside from its own stem and eases back, instead of stretching out of shape.
+
 ## What's new in 2.0
 
 - **Begin adventure.** When your character is ready, press the button at the lower left of the view. If they still have a borrowed name from a starting look or the dice, you are asked to name them first (or keep the one they have).

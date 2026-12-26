@@ -14,6 +14,13 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.2.8
+
+- **Hug anybody.** The heart button also appears beside friends at the campfire and people in the yoga class. They never need to be asked: they simply open their arms. Only real players get the question first.
+- **A two-person tent**, under Gear. When your significant other is at the camp, they sleep right beside you in their own sleeping bag. Two players can share it too.
+- **Lifestyles**, a new section under Life: moto camping full-time, van life, living outside, a cabin in the woods, city apartment, minimalist, early riser and many more. Choose as many as fit; they show in the bio.
+- **Moto camping** is now a hobby.
+
 ## What's new in 3.2.7
 
 - **Hug another player.** Stand near somebody and a heart button appears. They get a friendly question first, and when they say yes you walk into each other's arms. It works in the air too. Move the stick to let go.

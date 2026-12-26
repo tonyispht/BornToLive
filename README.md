@@ -14,6 +14,15 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.4.0
+
+- **The lounge.** Tap **Socialize** next to Begin adventure to walk into a modern lounge at dusk: sofas and armchairs by a long fireplace, tables, bar stools, a city view, and four menu screens over the counter.
+- **Order something.** Tap Menu, or read the screens, and choose from twelve dishes and drinks. After a short wait the waiter carries it to your seat. Then tap Eat or Drink and it goes down bite by bite.
+- **Sit anywhere:** 32 places on sofas, armchairs, chairs and stools. Saved characters ticked for scenes come along and take a seat, and other guests fill the room.
+- **Tap anyone** to see their bio.
+- **Play together** in the lounge too: host a game there, or join a friend's. You see each other sit, eat and drink.
+- Soft music and the murmur of the room. The sound button turns them off.
+
 ## What's new in 3.3.0
 
 - **Four trail friends as presets:** Wingit, Walmart, Wrong Way and Trash Panda.

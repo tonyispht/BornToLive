@@ -14,6 +14,15 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 2.9
+
+- **Life tab.** Give a character schooling (no diploma to doctorate, 33 degrees), a trade or license (16), up to ten skills and six hobbies.
+- **66 jobs with requirements.** Jobs ask for the right schooling, license and skills. If something is missing, a card lists exactly what would change and asks first. Dropping something the job depends on asks too.
+- **Nine character stats** (strength, stamina, agility, intellect, wisdom, charm, creativity, handiness, courage) built from body, age, personality, education, skills, hobbies and job. Tap one to see what it is made of.
+- The dice roll a believable life too, and most starting looks come with a job. Everything is saved with the character and in character codes.
+- **Flight holds its speed** until you let go of the stick: through turns, dives and a lighter push. It also lifts over hills ahead when flying low and fast.
+- **The body bends into turns** in the air, left and right.
+
 ## What's new in 2.8
 
 - **Real speed.** Hold the stick all the way while flying and you build up to over 300 mph, with motion blur, wind streaks, vapour trails from both hands and a boom as you break through.

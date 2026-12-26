@@ -14,6 +14,10 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.2.2
+
+- Fixed the game stopping if evening came while a friend was still walking home from the campfire.
+
 ## What's new in 3.2.1
 
 - Friends set up camp themselves: each one walks to their own spot, puts up their shelter and then comes to the fire. At dawn they pack it away before heading home. This follows the Friends switch in the camp sheet.

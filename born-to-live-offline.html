@@ -70,7 +70,7 @@ textarea{width:100%;background:var(--row);border:1px solid var(--line);border-ra
 <body>
 <canvas id="view" aria-label="3D character. Drag to rotate, pinch to zoom, double tap for a close-up."></canvas>
 <div id="top"><input id="name" aria-label="Character name" placeholder="Name your character" maxlength="28" spellcheck="false" autocomplete="off"><button id="bUndo"></button><button id="bRedo"></button><button id="bDice"></button><button id="bCam"></button><button id="bSave"></button><button id="bFull"></button></div>
-<div id="stick" role="application" aria-label="Move the character. Touch anywhere along the bottom of the view, then push a little to walk or all the way to run."><i></i></div><div id="ver" aria-label="Version 3.2.1">v3.2.1</div>
+<div id="stick" role="application" aria-label="Move the character. Touch anywhere along the bottom of the view, then push a little to walk or all the way to run."><i></i></div><div id="ver" aria-label="Version 3.2.2">v3.2.2</div>
 <div id="views" role="group" aria-label="Camera views"></div>
 <div id="panel"><div id="bioBar"><b>Bio</b><button id="bioX" aria-label="Close the bio"></button></div><div id="bar0"><div id="tabs" role="tablist"></div><button id="grip" aria-label="Collapse controls" aria-expanded="true"></button></div><div id="body"></div></div>
 <button id="go"></button><button id="gNet"></button><button id="bBio" aria-label="Show the bio of this character">Bio</button><div id="tags" hidden></div><button id="aNet" aria-label="Play together"></button>
@@ -78,7 +78,7 @@ textarea{width:100%;background:var(--row);border:1px solid var(--line);border-ra
 <button id="aCamp" aria-label="Camp"></button><button id="aAct" hidden></button><button id="aFly" aria-label="Fly"></button><button id="aUp" aria-label="Climb"></button><button id="aDn" aria-label="Dive"></button><div id="aAlt" aria-hidden="true"></div><div id="faint" hidden></div>
 <div id="film" aria-hidden="true"><h2 id="filmName"></h2><small>Tap to skip</small></div>
 <div id="veil" role="status"><p id="veilT"></p><div><i></i></div></div>
-<div id="load"><h1>Born To Live</h1><p id="loadT">Opening the studio</p><div><i id="bar"></i></div><small class="ver">v3.2.1</small></div>
+<div id="load"><h1>Born To Live</h1><p id="loadT">Opening the studio</p><div><i id="bar"></i></div><small class="ver">v3.2.2</small></div>
 <dialog id="sheet" tabindex="-1"><header><h2 id="sheetT"></h2><button id="sheetX" aria-label="Close"></button></header><div id="sheetBody"></div></dialog>
 <div id="toast" role="status"></div>
 <script type="text/plain" id="pack">
@@ -6477,7 +6477,7 @@ const UI={
   }
 };
 const POSES={Relaxed:{armDown:.82,armFwd:-.08,elbow:-.24,twistArm:.3,fingers:.16,stance:-.28},'Hero':{armDown:.42,armFwd:-.05,elbow:.34,twistArm:.4,fingers:.85,stance:.55},'A-pose':{armDown:0,armFwd:0,elbow:0,twistArm:0,fingers:0,stance:0},'T-pose':{armDown:-1,armFwd:0,elbow:0,twistArm:0,fingers:0,stance:0},'Offering':{armDown:.62,armFwd:.35,elbow:.62,twistArm:-.9,fingers:.2,stance:-.3},'Fists':{armDown:.6,armFwd:.5,elbow:.95,twistArm:.3,fingers:1,stance:.3}};
-const VERSION='3.2.1';
+const VERSION='3.2.2';
 const PRESETS=[
  {n:'Wanderer',who:'Mara Quill',s:{top:'T-shirt',topTint:'#2e5a4a',topAmt:.85}},
  {n:'Viking',who:'Torvald Ash',s:{gender:1,age:44,height:.72,muscle:.86,weight:.62,african:0,asian:0,caucasian:1,'chin-bones':.4,'nose-hump':.3,hair:'Viking braid',hairRoot:'#7a4e2a',hairTip:'#a0713f',beard:'Viking beard',stache:'Moustache',stubble:.6,brow:'Bold',tone:'#dba686',redness:.6,irisPhoto:'Light blue',irisIn:'#8fb3cf',irisOut:'#3f6f8f',tatType:1,tatOp:.75,top:'Mail tunic',bottom:'Leather breeches',shoes:'Viking boots',scar:.6,muscleDef:.9,lipOp:0,linerOp:0,blushOp:0,scalp:.8}},
@@ -7373,7 +7373,7 @@ const Mates={
     if(any) this.pal.needsUpdate=true; },
   leave_(p,to){ p.path=this.route(p,to); p.up=p.st==='sit'?1.5:.25; p.st='walk'; p.n='stand'; p.spot=to; },
   act(p,dt,moving){ if(p.st==='build'){ const q=Pals.of(p), a=q?Math.atan2(Math.sin(q.f),Math.cos(q.f)):p.yaw, e=Math.atan2(Math.sin(a-p.yaw),Math.cos(a-p.yaw)); p.yaw+=e*(1-Math.exp(-dt*4)); p.w=Math.max(0,p.w-dt/.45); p.toil-=dt; if((p.next-=dt)<0){ p.next=1.1+Math.random()*1.3; p.n=p.toil<1.2?'stand':p.n==='work'?'work2':'work'; } if(!q||p.toil<0){ const to=p.home?null:p.spot; p.path=q?this.fromSite(p,to):this.route({...p,spot:null},to); p.job=''; p.st='walk'; p.up=.35; p.n='stand'; } return; }
-    if(p.st==='walk'){ if(p.up>0){ p.up-=dt; p.n='stand'; return; } const t=p.path[0]; if(!t&&p.job){ p.st='build'; p.toil=p.job==='up'?7.5:5; p.next=0; p.n='stand'; return; } if(!t){ if(p.home&&!this.stays(p)){ p.st='away'; p.home=0; p.spot=null; return; } const a=p.spot.yaw-p.yaw, e=Math.atan2(Math.sin(a),Math.cos(a)); p.w=Math.max(0,p.w-dt/.45); p.yaw+=e*(1-Math.exp(-dt*4)); p.u+=(p.spot.u-p.u)*(1-Math.exp(-dt*4)); p.v+=(p.spot.v-p.v)*(1-Math.exp(-dt*4)); p.n='stand'; if(Math.abs(e)<.06&&p.w<=0){ p.st=p.spot.sit?'sit':'stand'; p.n=p.st; p.next=2+Math.random()*3; } return; }
+    if(p.st==='walk'){ if(p.up>0){ p.up-=dt; p.n='stand'; return; } const t=p.path[0]; if(!t&&p.job){ p.st='build'; p.toil=p.job==='up'?7.5:5; p.next=0; p.n='stand'; return; } if(!t){ if(!p.spot){ /* at the end of the way home, even if a new evening has begun meanwhile */ p.st='away'; p.home=0; p.spot=null; return; } const a=p.spot.yaw-p.yaw, e=Math.atan2(Math.sin(a),Math.cos(a)); p.w=Math.max(0,p.w-dt/.45); p.yaw+=e*(1-Math.exp(-dt*4)); p.u+=(p.spot.u-p.u)*(1-Math.exp(-dt*4)); p.v+=(p.spot.v-p.v)*(1-Math.exp(-dt*4)); p.n='stand'; if(Math.abs(e)<.06&&p.w<=0){ p.st=p.spot.sit?'sit':'stand'; p.n=p.st; p.next=2+Math.random()*3; } return; }
       const dx=t[0]-p.u,dz=t[1]-p.v,l=Math.hypot(dx,dz), a=Math.atan2(dx,dz)-p.yaw, e=Math.atan2(Math.sin(a),Math.cos(a)), last=p.path.length===1&&(!p.home||!!p.job); if(l<(last?.10:.30)){ p.path.shift(); return; } p.yaw+=clamp(e,-dt*2.8,dt*2.8); const go=(last?clamp(l*2.2,.35,1):1)*clamp(1.2-Math.abs(e)*1.1,0,1); p.w+=((go>.05?1:0)-p.w)*(1-Math.exp(-dt*6)); const sp=1.0*p.s*go; p.u+=Math.sin(p.yaw)*sp*dt; p.v+=Math.cos(p.yaw)*sp*dt; p.ph=(p.ph+dt*Math.max(.35,go))%1; p.walk=1; return; }
     /* by the fire: mostly at ease, and every so often the hands go out to the flames */
     if((p.next-=dt)<0){ const sit=p.st==='sit', L=sit?[['sit',4],['swarm',2],['slean',4],['srub',.7],['stalk',.9]]:[['stand',3],['lean',4],['warm',2.6],['rub',.8],['talk',.9]], cool=!this.evening(), M=L.filter(x=>x[0]!==p.n&&!(cool&&/warm|rub/.test(x[0]))); let r=M.reduce((a,x)=>a+x[1],0)*Math.random(); for(const [k,w] of M) if((r-=w)<0){ p.n=k; break; } p.next=/talk|rub/.test(p.n)?3+Math.random()*4:/warm/.test(p.n)?9+Math.random()*12:22+Math.random()*34; const q=Math.random(); p.eye=/talk/.test(p.n)||q<.35?(Math.random()<.5&&!Fly.on?'you':this.people[Math.random()*this.people.length|0]):null; }

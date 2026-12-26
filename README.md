@@ -14,6 +14,13 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 1.9
+
+- **16 more hairstyles**: blunt, curled and inverted bobs with or without bangs, French braids, messy bun, twintails, straight bangs, cloud curls, short messy, shaggy long, two sculpted styles, a swept updo and the Viking braid. All take your hair colors, tips, streaks, grey and physics. From the community hair pack and Rehman Polanski's Viking set.
+- **13 iris photos** in the Eyes tab, from the realistic eyes pack. Pupil size and shape, iris size, rim and glow still work on them.
+- Viking brows, and the Viking starting look now wears his braid.
+- New pictures for every hairstyle.
+
 ## What's new in 1.8
 
 - **48 more poses (165 in all)**: ballet, figure skating, ribbon dance, surfing, sword and shield, parkour, crawling, hovering, new sitting poses, and a Reference group of A-poses and T-poses for export. From the community's model/fashion, industry standard, athletic, sitting and superhero packs, with duplicates left out.

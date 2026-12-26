@@ -14,6 +14,11 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.2.9
+
+- Hugs start with one smooth step instead of a little back and forth.
+- The heart button is only for your significant other. Everybody else has a hug button, and those hugs are shorter.
+
 ## What's new in 3.2.8
 
 - **Hug anybody.** The heart button also appears beside friends at the campfire and people in the yoga class. They never need to be asked: they simply open their arms. Only real players get the question first.

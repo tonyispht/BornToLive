@@ -14,6 +14,10 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.0.1
+
+- **Matte / shiny** sliders on clothes, hats, shoes and bags now run the way they read: left is matte, right is shiny. Saved characters look the same as before.
+
 ## What's new in 3.0
 
 - **Friends at the campfire.** Saved characters ticked "In scenes" walk in through the trees at dusk, stand warming and rubbing their hands, sit on the logs, chat, swap places now and then, and walk home at dawn. A second log appears for them.

@@ -14,6 +14,13 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 2.8
+
+- **Real speed.** Hold the stick all the way while flying and you build up to over 300 mph, with motion blur, wind streaks, vapour trails from both hands and a boom as you break through.
+- **Lighter to draw.** Every plant is now checked against the exact view, and left out when a wall, the studio's floor or roof, or a hill hides it. Shadows have a list of their own, and small stones are simpler. About a third fewer triangles overall, same picture.
+- Plants stand at full size and fade in through the haze; nothing grows as you walk up to it.
+- In the jungle the stick only wakes near the bottom of the screen.
+
 ## What's new in 2.7
 
 - **Fly.** Tap the wings to leave the ground. Push the stick to fly where you look, tilt the view or hold the arrows to climb and dive, and tap again to land. On a keyboard: F or Space to take off, Space to climb, C to dive.

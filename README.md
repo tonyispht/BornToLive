@@ -14,6 +14,12 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 2.3
+
+- **A yoga studio in the jungle.** Follow the trail up to the first lookout and take the dirt path to the open door. Inside: a timber room with windows from floor to ceiling on three sides, looking over the valley to the mountains, with a polished wood floor, mats, potted plants and paper lanterns that glow after dark.
+- **A class in progress.** Five people, picked at random from seven each visit, practise on the mats. They hold a pose, breathe, then move on to the next: downward dog, lunge, warrior, triangle, tree, cobra, child's pose, easy seat and more.
+- **Plants react when you touch them, not before**, and they swing less.
+
 ## What's new in 2.2
 
 - **Make camp.** The tent button at the lower left opens the camp sheet. Choose a dome tent, or a hammock with bug net and tarp, plus a campfire and a log to sit on. The game finds level, dry ground, clears it and sets everything up; a hammock is hung between two real trees when a good pair is near, and on lashed poles otherwise.

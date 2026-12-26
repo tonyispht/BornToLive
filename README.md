@@ -14,6 +14,15 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.2.3
+
+- **Real jungle sound.** The forest is now made of field recordings: rainforest by day and by night, screaming pihas, caciques, a woodpecker, tink frogs, distant howler monkeys, a running stream, a crackling campfire. Calls come from different places and distances among the trees.
+- **Real footsteps**, struck as the heel lands: earth on the path, leaves and twigs beside it, wood in the studio, splashes in water, heavier when running.
+- **Wind in flight** that grows louder, brighter and higher with speed.
+- **A slider for the time of day.** Tap the sun or moon and drag. In a shared game the host's clock sets the time for everyone.
+- **The camera keeps its distance.** Trees, big plants and walls between the camera and you fade out over a wide, soft area instead of the view jumping in close. Plants right around you stay solid.
+- **No more blur on people walking by.**
+
 ## What's new in 3.2.2
 
 - Fixed the game stopping if evening came while a friend was still walking home from the campfire.
@@ -253,3 +262,23 @@ The source is in `src/`. After changing it, run `python3 src/build.py` to rebuil
 - Rendering: three.js, MIT
 
 Keep these credits if you share or adapt the game.
+
+## Sounds
+
+All recordings are in the public domain. Most come from the radio aporee project on the Internet Archive:
+
+- jungle by day, Misiones, Argentina: [Santiago Cáceres](https://archive.org/details/aporee_55408_63311)
+- rainforest by night, El Tintal, Petén, Guatemala: [Anon6116](https://archive.org/details/aporee_31997_36745)
+- tink frogs, Costa Rica: [Matt Rogalsky](https://archive.org/details/aporee_32354_37200)
+- screaming pihas, Amazon, Brazil: [Felix BLUME](https://archive.org/details/aporee_38530_44041)
+- yellow-rumped caciques, Amazon, Brazil: [Felix BLUME](https://archive.org/details/aporee_38549_44060)
+- cacique mimicking other birds, Amacayacu, Colombia: [etnosonica](https://archive.org/details/aporee_19389_22515)
+- woodpecker, Amazon, Brazil: [Felix BLUME](https://archive.org/details/aporee_38140_43624)
+- morning birds, El Valle de Antón, Panama: [3gatti](https://archive.org/details/aporee_71426_83334)
+- mantled howler monkeys, Chiriquí, Panama: [3gatti](https://archive.org/details/aporee_74384_87053)
+- forest stream, Norway: [Frank Schulte](https://archive.org/details/aporee_14767_17225)
+- campfire, British Columbia: [speltier](https://archive.org/details/aporee_51228_58465)
+- strong wind, Dorset: [info](https://archive.org/details/aporee_21474_24981)
+- steps on leaves and twigs, Dorset: [gabrielle.fry21](https://archive.org/details/aporee_29321_33742)
+- sand and stone footsteps: [Fantozzi's Footsteps](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (CC0)
+- sand footsteps and splashes: [Water splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (CC0)

@@ -14,6 +14,12 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.2
+
+- **Gear tab.** Choose what your character sleeps in: tent, hammock, bivy tent or cowboy camping. Carry one or all four, and pick the shelter and sleeping bag colors. The camp button offers what you packed.
+- **Two new ways to sleep.** A low one-hoop bivy that unzips at the head, and a bedroll on a ground sheet under the open sky.
+- **Friends pitch their own shelters** around your camp in the evening, using the gear saved with each character, and pack up when they leave. Turn it off in the camp sheet.
+
 ## What's new in 3.1.2
 
 - Fixed sleeves standing out from the body after hosting or joining a game, or when a friend in the scene wore the same clothes as you.

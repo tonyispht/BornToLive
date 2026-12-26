@@ -14,6 +14,15 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.3.0
+
+- **Four trail friends as presets:** Wingit, Walmart, Wrong Way and Trash Panda.
+- **New to wear, for everyone:** headband, tied bandana, trail beanie, straw hat, hibiscus shirt, hiking shirt, trail jacket, crew tee, cargo shorts, striped shorts, hiking boots, socks and knee braces, and three packs (one with a hip pouch, one with bottles, a trekking pole and a yellow bandana).
+- **Big bushy beard and moustache,** built lock by lock, and a beard fullness slider. Long beards now grow from the chin instead of stretching the face.
+- **Tattoos:** full sleeves with leg pieces, and forearm scrolls.
+- **Prints:** hibiscus and diagonal stripes on any shirt or trousers. Sunglasses have a lens color.
+- **Fixed:** a hat could come out far too big or vanish when switching between characters of different heights.
+
 ## What's new in 3.2.9
 
 - Hugs start with one smooth step instead of a little back and forth.

@@ -14,10 +14,15 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.4.1
+
+- **Coffee** is on the menu: a mug of fresh black coffee, with milk and sugar on the side.
+- **Beards move.** They sway as you walk, bounce and toss as you run, follow a turn of the head and settle when you stop. Roots stay on the jaw and the tips lie on the chest rather than going into it. Longer beards swing more. A **Beard physics** slider sits next to Hair physics under Pose, Animation.
+
 ## What's new in 3.4.0
 
 - **The lounge.** Tap **Socialize** next to Begin adventure to walk into a modern lounge at dusk: sofas and armchairs by a long fireplace, tables, bar stools, a city view, and four menu screens over the counter.
-- **Order something.** Tap Menu, or read the screens, and choose from twelve dishes and drinks. After a short wait the waiter carries it to your seat. Then tap Eat or Drink and it goes down bite by bite.
+- **Order something.** Tap Menu, or read the screens, and choose from the dishes and drinks. After a short wait the waiter carries it to your seat. Then tap Eat or Drink and it goes down bite by bite.
 - **Sit anywhere:** 32 places on sofas, armchairs, chairs and stools. Saved characters ticked for scenes come along and take a seat, and other guests fill the room.
 - **Tap anyone** to see their bio.
 - **Play together** in the lounge too: host a game there, or join a friend's. You see each other sit, eat and drink.

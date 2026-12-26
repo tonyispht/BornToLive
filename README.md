@@ -14,6 +14,12 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 2.7
+
+- **Fly.** Tap the wings to leave the ground. Push the stick to fly where you look, tilt the view or hold the arrows to climb and dive, and tap again to land. On a keyboard: F or Space to take off, Space to climb, C to dive.
+- **Real clouds** drift over the valley. Fly up through them and look down on the mountains.
+- **Too high.** Far above the clouds the air gets thin. Stay up there and you pass out and fall, upside down, until you come round, always well above the trees.
+
 ## What's new in 2.6
 
 - **Your saved characters can join the yoga class.** Open *Characters* and tick *In scenes* next to the ones you want to meet, up to eight. They get ready the first time you begin the adventure after ticking them, and are remembered on that device afterwards. Free places are filled by the regular class.

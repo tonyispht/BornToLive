@@ -46,7 +46,8 @@ dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding
 .big{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wide:is(button,a){height:46px;border-radius:11px;background:var(--row);font-weight:600;display:grid;place-items:center;text-decoration:none;color:var(--ink)}.wide.pri{background:var(--acc);color:var(--on)}.tog{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}.tog small{display:block;color:var(--dim);font-size:13px}.tog input{width:24px;height:24px;accent-color:var(--acc)}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.slots p{grid-column:1/-1}.slot{position:relative}.slot .nm{width:100%;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slot img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:11px;background:var(--row);display:block;margin-bottom:4px}.del{position:absolute;right:4px;top:4px;min-width:32px;height:32px;padding:0 6px;border-radius:9px;background:#231c1ed0;display:grid;place-items:center;font-size:13px}
 textarea{width:100%;background:var(--row);border:1px solid var(--line);border-radius:11px;padding:10px;font-size:16px;resize:none;user-select:text;-webkit-user-select:text}.photo{width:100%;border-radius:12px;display:block;user-select:auto;-webkit-touch-callout:default}.cred summary{color:var(--dim);cursor:pointer;min-height:32px}.cred p{font-size:13px}
-#toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-12px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:11px;font-weight:500;opacity:0;pointer-events:none;transition:.2s;z-index:9;max-width:84vw}#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:11px;font-weight:500;opacity:0;pointer-events:none;transition:.2s;z-index:9;max-width:84vw;box-shadow:0 2px 14px #0006}#toast.on{opacity:1;transform:translate(-50%,0)}
+.min #toast,.wide #toast{left:14px;transform:translate(0,12px);max-width:calc(100vw - 168px)}.min #toast{bottom:calc(72px + env(safe-area-inset-bottom))}body.wide #toast{bottom:calc(14px + env(safe-area-inset-bottom));max-width:calc(100vw - min(390px,46vw) - 176px)}.min #toast.on,.wide #toast.on{transform:none}
 .wide #panel{left:auto;top:0;height:auto;width:min(390px,46vw);border-radius:0}.wide #top{right:min(390px,46vw)}.wide #views{right:calc(min(390px,46vw) + 10px)}body.wide.min #panel{top:auto;height:58px;border-radius:16px 0 0 0}
 @media (max-height:640px) and (orientation:portrait){#panel{height:47%}#views button,#motion button{height:30px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -61,10 +62,10 @@ textarea{width:100%;background:var(--row);border:1px solid var(--line);border-ra
 <body>
 <canvas id="view" aria-label="3D character. Drag to rotate, pinch to zoom, double tap for a close-up."></canvas>
 <div id="top"><input id="name" aria-label="Character name" placeholder="Name your character" maxlength="28" spellcheck="false" autocomplete="off"><button id="bUndo"></button><button id="bRedo"></button><button id="bDice"></button><button id="bCam"></button><button id="bSave"></button><button id="bFull"></button></div>
-<div id="stick" role="application" aria-label="Move the character. Push a little to walk, all the way to run."><i></i></div><div id="ver" aria-label="Version 1.5">v1.5</div>
+<div id="stick" role="application" aria-label="Move the character. Push a little to walk, all the way to run."><i></i></div><div id="ver" aria-label="Version 1.5.1">v1.5.1</div>
 <div id="views" role="group" aria-label="Camera views"></div>
 <div id="panel"><div id="bar0"><div id="tabs" role="tablist"></div><button id="grip" aria-label="Collapse controls" aria-expanded="true"></button></div><div id="body"></div></div>
-<div id="load"><h1>Born To Live</h1><p id="loadT">Opening the studio</p><div><i id="bar"></i></div><small class="ver">v1.5</small></div>
+<div id="load"><h1>Born To Live</h1><p id="loadT">Opening the studio</p><div><i id="bar"></i></div><small class="ver">v1.5.1</small></div>
 <dialog id="sheet" tabindex="-1"><header><h2 id="sheetT"></h2><button id="sheetX" aria-label="Close"></button></header><div id="sheetBody"></div></dialog>
 <div id="toast" role="status"></div>
 <script type="text/plain" id="pack">
@@ -6243,7 +6244,7 @@ const UI={
   }
 };
 const POSES={Relaxed:{armDown:.82,armFwd:-.08,elbow:-.24,twistArm:.3,fingers:.16,stance:-.28},'Hero':{armDown:.42,armFwd:-.05,elbow:.34,twistArm:.4,fingers:.85,stance:.55},'A-pose':{armDown:0,armFwd:0,elbow:0,twistArm:0,fingers:0,stance:0},'T-pose':{armDown:-1,armFwd:0,elbow:0,twistArm:0,fingers:0,stance:0},'Offering':{armDown:.62,armFwd:.35,elbow:.62,twistArm:-.9,fingers:.2,stance:-.3},'Fists':{armDown:.6,armFwd:.5,elbow:.95,twistArm:.3,fingers:1,stance:.3}};
-const VERSION='1.5';
+const VERSION='1.5.1';
 const PRESETS=[
  {n:'Wanderer',who:'Mara Quill',s:{top:'T-shirt',topTint:'#2e5a4a',topAmt:.85}},
  {n:'Viking',who:'Torvald Ash',s:{gender:1,age:44,height:.72,muscle:.86,weight:.62,african:0,asian:0,caucasian:1,'chin-bones':.4,'nose-hump':.3,hair:'Top bun',hairRoot:'#7a4e2a',hairTip:'#a0713f',beard:'Viking beard',stache:'Moustache',stubble:.6,brow:'Bold',tone:'#dba686',redness:.6,irisIn:'#8fb3cf',irisOut:'#3f6f8f',tatType:1,tatOp:.75,top:'Mail tunic',bottom:'Leather breeches',shoes:'Viking boots',scar:.6,muscleDef:.9,lipOp:0,linerOp:0,blushOp:0,scalp:.8}},

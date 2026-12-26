@@ -14,6 +14,11 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 2.9.1
+
+- **Flying speed follows the stick**, like walking and running: a light push drifts slowly, halfway cruises, all the way is full speed. It stays steady at any push, also through turns and dives, and slows when you ease off.
+- **The lean into a turn is quicker** and only lasts while the turn begins; the body straightens out once it is going the new way.
+
 ## What's new in 2.9
 
 - **Life tab.** Give a character schooling (no diploma to doctorate, 33 degrees), a trade or license (16), up to ten skills and six hobbies.

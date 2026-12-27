@@ -14,6 +14,19 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 5.1
+
+**A beach below the yoga studio.** The valley opens to the sea now, and the studio looks out over it.
+
+- A path leads round the studio to a long wooden stair, down the hillside to the sand. White beach, palms, loungers and umbrellas, surfboards, a rowing boat, a volleyball net.
+- Lie in the sun on a lounger or a towel. Walk into the water and swim.
+- The Low Tide Bar: a thatched tiki bar with cocktails, beer, fresh coconuts and snacks, and fairy lights after dark. A drink too many and the horizon sways.
+- Guests of the lounge come down to the beach too, and one of them stands behind the bar.
+
+**Sky Rings.** Two optional courses of glowing rings, one down the valley and one over the sea, with medals for time.
+
+**Achievements.** Sixteen small honours, under My life.
+
 ## What's new in 5.0
 
 **A life underground.** The lounge has a lift now, and it goes down nine floors.

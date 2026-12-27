@@ -14,6 +14,18 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 4.1.0
+
+**Flying, rebuilt from the ground up.**
+
+- **You fly forward by yourself and the stick only steers.** Left and right turn, up and down climb and dive. Let go and you level out instead of stopping dead.
+- **The camera stays right behind you**, looks up when you climb and down when you dive, and leans into turns. Drag the view to look around; it comes back by itself.
+- **Boost** (right thumb): hold it for speed, or tap it to keep it on. Diving gathers speed too.
+- **Hover** stops you in the air for careful moves, with arrows for up and down. **Go**, or a full push on the stick, sends you off again.
+- Taking off under the trees climbs out over the canopy by itself, and you skim over the ground instead of hitting it.
+- Prefer it like a plane? The two arrows at the top right swap climb and dive.
+- On a keyboard: W A S D steer, Shift is speed, H hovers, Space and C go up and down while hovering.
+
 ## What's new in 4.0.0
 
 - **A whole new look for the creator.** Charcoal glass cards, a coral glow on everything that is switched on, a dark studio with a bright edge light, and corner brackets around the character, who now always fits above the start button.

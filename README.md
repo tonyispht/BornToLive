@@ -14,6 +14,14 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.9.0
+
+- **Lighter on the phone.** In the jungle the scene is drawn with 28% fewer pixels, brought back to full size and sharpened, so it looks the same for less work. Photos and the studio still draw at full size.
+- **Shadows cost less.** Bodies cast them from a simpler shape, and they are redrawn half as often while you stand still.
+- **Fewer hitches while running.** Plants ahead of you are prepared a little at a time instead of all at once.
+- **Steadier on fast screens.** 120 Hz phones aim for an even 60, or an even 40 when a scene is heavy, which also keeps the phone cooler.
+- **Speed meter.** Open Saves and tap the version line at the bottom to see the frame rate. Tap it again to hide it.
+
 ## What's new in 3.8.1
 
 - **Match a photo works on phones.** The button that shapes the face was pushed off the bottom of the screen, and the dots had no names. Now you tap both eyes, a mask lands on the face close up, each dot says where it belongs as you drag it, and the button is always in view. Skin, hair and eye colors are picked from the photo by themselves. Slightly turned faces work too.

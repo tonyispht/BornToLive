@@ -14,6 +14,14 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.8.0
+
+- **Jewelry** has its own tab: eight kinds of earrings, more ear piercings, nose, eyebrow, lip and navel piercings, eight necklaces, dress, sport and smart watches, bracelets, rings and anklets, in four metals with stones and straps in any color. Everything is fitted to the body and saved with outfits.
+- **Hearing aids and cochlear implants** in any color.
+- **Bionic arms and legs** in carbon, metal, white shell or black and gold, with an accent color (Parts tab).
+- **Wheelchair** (Parts tab): sit in it in the studio and roll through the jungle, hands pushing the rims. Other players see it too.
+- **Match a photo** (Build tab): mark the eyes, nose, mouth and chin on a front-facing picture and the face is shaped to the same proportions, with skin, hair and eye color. The picture never leaves the device.
+
 ## What's new in 3.7.0
 
 - **Playing together holds on.** Putting a phone away, switching apps or losing the signal no longer ends the game. The player's place is kept, shown as "away", and they are put back automatically when they return. If the host is gone for good a friend takes over the same code, and the old host rejoins them. A character that was only half received is asked for again, so nobody is stuck on "arriving".

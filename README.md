@@ -14,6 +14,14 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.5.0
+
+- The lounge now stands in the jungle, in the same game as everything else. From the start of the trail, take the footpath on the right at the signpost, a short walk in, and go in through the front door. It opens by itself.
+- It has a porch, lanterns and a lit sign for after dark, a garden around it, and real windows: inside you see the jungle at whatever hour it is.
+- The Socialize button starts the same jungle, on the path in front of the lounge door.
+- Playing together is one place too. Some players can eat while others explore, camp or fly, and you can see each other through the glass.
+- Music drifts out through the door and the jungle goes quiet when you step in.
+
 ## What's new in 3.4.1
 
 - **Coffee** is on the menu: a mug of fresh black coffee, with milk and sugar on the side.

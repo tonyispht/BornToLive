@@ -14,6 +14,15 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 4.0.0
+
+- **A whole new look for the creator.** Charcoal glass cards, a coral glow on everything that is switched on, a dark studio with a bright edge light, and corner brackets around the character, who now always fits above the start button.
+- **Five sections instead of nineteen tabs:** Body, Face, Style, Person and Scene. Everything inside a section is in view at once, and each section remembers where you were.
+- **Find anything.** The magnifying glass finds more than 1,300 things by name: sliders, clothes, colors, skills, hobbies, jobs. Tap one and you are taken straight to it.
+- **Starting looks have portraits** instead of only names.
+- **Pull the panel** up for more room or down to put it away. Sliders are longer, on and off choices are switches, and rows that go on past the edge fade there.
+- **Walk and Run switches** beside the character replace the control stick in the creator. The stick is still there in the jungle.
+
 ## What's new in 3.9.0
 
 - **Lighter on the phone.** In the jungle the scene is drawn with 28% fewer pixels, brought back to full size and sharpened, so it looks the same for less work. Photos and the studio still draw at full size.

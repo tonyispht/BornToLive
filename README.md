@@ -14,6 +14,19 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 5.0
+
+**A life underground.** The lounge has a lift now, and it goes down nine floors.
+
+- Nine halls, each its own place: a brick market, a cheap green corridor with pipes, an orange works, a white clinic with a living wall, a garden with a waterfall, a night-sky hall, a neon studio row, a marble exchange, and a corridor of glass under the sea.
+- 57 businesses, every one with its own room, and a job for all 88 professions. Each has two skills of its own, its own order of work and its own situations to judge, played as short hands-on tasks. Ten ranks, better pay, and days that differ.
+- You start in a tiny rented room with $45 and rent due. Pay it, find something bigger, buy a home, or lose the room and camp in the jungle for free.
+- Two floors of large apartments, some free to rent or buy. 47 things for your home, in many colors, put where you like. Walls and floors can be painted.
+- Food, water and rest matter. The lounge now charges what its menu says.
+- Courier jobs between the businesses, against the clock. People in the halls who have lost something.
+- In the jungle: forage, fish, hunt, filter river water, cook at the fire, sleep at camp.
+- Thread & Bone sells twelve new fabrics and five new metals. Everything the creator already had stays free.
+
 ## What's new in 4.1.0
 
 **Flying, rebuilt from the ground up.**

@@ -14,6 +14,13 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.5.1
+
+- Friends' skin no longer comes through their trousers when they sit or bend: skin that is always covered is left out of their figures.
+- Trousers and shorts rise higher at the back, so they still cover everything when their wearer sits down.
+- Wingit, Walmart and Wrong Way are there from the start: at the campfire, in the yoga class and in the lounge. As soon as you tick "In scenes" on a character of your own, your people come instead.
+- You can sit anywhere there is room on either campfire log, next to whoever is already there.
+
 ## What's new in 3.5.0
 
 - The lounge now stands in the jungle, in the same game as everything else. From the start of the trail, take the footpath on the right at the signpost, a short walk in, and go in through the front door. It opens by itself.

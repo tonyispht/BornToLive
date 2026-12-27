@@ -14,6 +14,15 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.6.0
+
+- **Hugs work everywhere.** People at the lounge tables stand up, step beside the chair, hug you and sit down again. Hugs in the yoga class no longer end the moment they start when no camp is set up.
+- **About**, a new tab: pronouns, birthday with its star sign, where they are from, languages, favorites, a dream, and something they always say.
+- **Voice**: kind, pitch, speed and variation, spoken by the voices of the device. Hear it from any bio, your friends' too.
+- **Way of walking**: Natural, Confident, Relaxed, Catwalk, Bouncy, Heavy, Shy, March, Elderly and Limp, and a slider from slouched to upright (Pose, Animation).
+- **Saved outfits** at the top of the Outfit tab: keep whole looks and put them on any of your characters.
+- **Bio card**: a picture of the character with their story, stats and favorites, to share or download from the bio.
+
 ## What's new in 3.5.2
 
 - The first time somebody opens the game it asks their name and explains the start: create a character, save them with the bookmark, begin the adventure. The bookmark glows until the first save.

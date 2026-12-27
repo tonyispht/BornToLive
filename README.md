@@ -14,6 +14,10 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.8.1
+
+- **Match a photo works on phones.** The button that shapes the face was pushed off the bottom of the screen, and the dots had no names. Now you tap both eyes, a mask lands on the face close up, each dot says where it belongs as you drag it, and the button is always in view. Skin, hair and eye colors are picked from the photo by themselves. Slightly turned faces work too.
+
 ## What's new in 3.8.0
 
 - **Jewelry** has its own tab: eight kinds of earrings, more ear piercings, nose, eyebrow, lip and navel piercings, eight necklaces, dress, sport and smart watches, bracelets, rings and anklets, in four metals with stones and straps in any color. Everything is fitted to the body and saved with outfits.

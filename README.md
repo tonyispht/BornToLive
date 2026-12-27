@@ -14,6 +14,17 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 3.7.0
+
+- **Playing together holds on.** Putting a phone away, switching apps or losing the signal no longer ends the game. The player's place is kept, shown as "away", and they are put back automatically when they return. If the host is gone for good a friend takes over the same code, and the old host rejoins them. A character that was only half received is asked for again, so nobody is stuck on "arriving".
+- **Chat.** Words to everyone in your game, see-through over the picture. Tap the bubble to fold it away; a number shows how many you missed. What people say also appears over their heads.
+- **Tattoos, words, pictures, scars and birthmarks** you place yourself: Skin tab, add one, then drag it anywhere on the body. Twenty designs, five letterings, your own pictures, eight scars, seven birthmarks; size, turn, strength, color, flip and copy.
+- **Body hair** for chest, back, underarms, arms and legs, with its length. **Hairline** that recedes, and thinning on top.
+- **Teeth and smile**: gap, crooked, chipped, missing, fangs, gold tooth, grills and braces, and six ready smiles.
+- **Nails**: five shapes and ten kinds of nail art. Veins on hands and arms.
+
+Everyone playing together needs this version: reload the page.
+
 ## What's new in 3.6.0
 
 - **Hugs work everywhere.** People at the lounge tables stand up, step beside the chair, hug you and sit down again. Hugs in the yoga class no longer end the moment they start when no camp is set up.

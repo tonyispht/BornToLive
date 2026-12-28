@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 6.0.0
+Version 6.1.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,12 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 6.1
+
+- **Courses that teach you something.** Night School now has real lessons for all 91 professions: three short ones from the trade itself, a question after each, practice with your own hands, and a diploma. Your notes stay in the menu, with a link to read more.
+- Free lessons for the work you can already do. What you learn gives you a head start.
+- Stop in the middle of a course and go on later, at school, at work or on your computer.
 
 ## What's new in 6.0
 

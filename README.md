@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 6.4.0
+Version 6.4.1
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -18,6 +18,8 @@ A photorealistic character creator that runs in the browser, built for touchscre
 
 - **Real sounds.** 126 recordings take over from the synthetic ones: steps on wood and tiles, lift doors and bell, coins and the till, barks, meows and purring, axe and falling trees, rain, thunder and surf, a murmuring lounge, coffee being poured and milk being steamed, saws, scissors, keyboards, a hug, a zip, a shower. The lounge band plays a real vibraphone and bass, and the club has real drums. All CC0; see `sound-credits.json`.
 - **Boost is much faster**, two to three times as fast near the ground and about twice as fast high up.
+- **Hugs go round the body.** Both people are measured, and the arms are laid around the ribs with the hands flat on the back, instead of through the body.
+- The fishing line no longer stays in the air.
 - **Everybody exists once.** Whoever walks with you is no longer at the camp, in the yoga class or in the lounge at the same time.
 
 ## What's new in 6.3

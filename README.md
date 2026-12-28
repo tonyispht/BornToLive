@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 5.5.0
+Version 5.5.1
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -17,6 +17,7 @@ A photorealistic character creator that runs in the browser, built for touchscre
 ## What's new in 5.5
 
 - **Work you can see.** Chopping, picking and fishing happen in the world now, on your own character. Stand by a tree with an axe and tap **Swing** when the ring closes on the button. Pick things up and your character crouches and reaches for them. With a rod, tap **Fish** at the water, wait until the float goes under, then tap **Pull!** Food on the campfire is stirred by hand.
+- **Easier to find.** Stones, herbs, mushrooms, sticks and flowers are larger, glow softly and have a small spark twinkling above them.
 - **Weather.** Clouds build up, tropical rain falls, the ground gets wet and rings spread on the river. Some showers grow into a storm with lightning and thunder. When the sun comes back there is a rainbow, opposite the sun. Roofs keep the rain off, and it sounds duller from inside.
 - **Choose it yourself.** The time-of-day panel now also has Changing, Sunny, Rain and Storm. When playing together, everybody has the host's weather.
 - **The opening shot** glides down from the canopy and settles behind your character, without swinging round to the front.

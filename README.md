@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 5.7.1
+Version 5.9.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,20 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 5.9
+
+- **Undertow, a dance club.** On Studio Row, at the end of the hall: a floor that glows with the beat, a mirror ball, moving lights, a DJ, two podium dancers and a full floor. Your friends from the lounge come along.
+- **Dance.** Eight moves. Tap a new one on the beat to win the crowd over.
+- **A bar.** Cocktails, beer, soft drinks and snacks.
+- **Its own music.** Three original tracks, made live by the game, muffled when you hear them from the hall.
+
+## What's new in 5.8
+
+- **A clear hold bar.** Guiding the breath now has a ring that fills while you hold and empties while you let go, a Hold / Let go bar below it, a countdown and a breath counter.
+- **Clients you have to know.** Each hypnosis client tells you where they feel calm, how they notice things, how they like to be spoken to, and what to leave out. You use it in later sessions, from memory or from your notes. You also choose how to take them under: breath, watch, staircase or a heavy arm.
+- **No more giveaways.** The wrong answers in every job are now believable and about as long as the right one.
+- **Less repetition.** There are 68 new workplace situations, more routines and client worries, and questions that came up lately stay away for a while. Shifts also borrow tasks from the other jobs in the same place.
 
 ## What's new in 5.7.1
 

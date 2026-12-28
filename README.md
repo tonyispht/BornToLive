@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 6.7.0
+Version 6.8.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -18,6 +18,9 @@ A photorealistic character creator that runs in the browser, built for touchscre
 
 - **Real sounds.** 126 recordings take over from the synthetic ones: steps on wood and tiles, lift doors and bell, coins and the till, barks, meows and purring, axe and falling trees, rain, thunder and surf, a murmuring lounge, coffee being poured and milk being steamed, saws, scissors, keyboards, a hug, a zip, a shower. The lounge band plays a real vibraphone and bass, and the club has real drums. All CC0; see `sound-credits.json`.
 - **Boost is much faster**, two to three times as fast near the ground and about twice as fast high up.
+- **Extreme weather.** Blizzards that bury the jungle in snow, with wind that carries every flake, and cold that creeps in until you find a fire, a tent or a roof. Severe lightning storms with bolts you can see strike. Pick them in the time panel, or let them come by themselves, rarely.
+- **A real night sky.** Thousands of stars in their own colours, the Milky Way, a falling star now and then, and on some nights the northern lights, mirrored in the sea.
+- **Friends set up camp first.** Guests walk straight from the trees to the place for their tent, and come to the fire when it stands.
 - **DJ at the club.** A new job at Undertow, or just for fun: read the floor, pick the next record, match the tempo and drop it on the one. Eight tracks, a filter, claps and risers.
 - **A film, starring you two.** A new date: an open-air cinema shows a romantic comedy, and you and your partner are the stars. Three films, and your lines decide how funny they are.
 - **Less text over the picture.** What you are carrying or looking for folds into a small round sign after a few seconds; tap it to read it again. The top buttons are signs only, and when you sit down to look around, everything steps back until you touch the screen.

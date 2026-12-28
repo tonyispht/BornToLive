@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 6.5.0
+Version 6.6.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -18,6 +18,10 @@ A photorealistic character creator that runs in the browser, built for touchscre
 
 - **Real sounds.** 126 recordings take over from the synthetic ones: steps on wood and tiles, lift doors and bell, coins and the till, barks, meows and purring, axe and falling trees, rain, thunder and surf, a murmuring lounge, coffee being poured and milk being steamed, saws, scissors, keyboards, a hug, a zip, a shower. The lounge band plays a real vibraphone and bass, and the club has real drums. All CC0; see `sound-credits.json`.
 - **Boost is much faster**, two to three times as fast near the ground and about twice as fast high up.
+- **Link with your real partner.** In My life or under Friends. Link once with a code, and from then on your two games find each other whenever both are open. When your partner is playing, they are there for real; when they leave, the game plays them, with their newest look.
+- **Backup.** Under the bookmark or in Settings: one file with every character, their homes, money, jobs, pets and friends. Restore it on this phone or another. The game also keeps a copy a day by itself, the last seven.
+- **Import and share characters.** Choose a file or paste a code, and the character joins the starting looks. Any saved character can be shared as a file.
+- New: a leaf circlet with a stone, and a cherry blossom tattoo in color. The septum ring sits under the nose on every face.
 - **Cabins in the jungle.** Every few hundred steps a log cabin or an A-frame stands beside the trail. Rent one for three days ($90 or $140) or buy it ($9,500 or $16,000). Inside: a bed, a kitchen corner, a fireplace or an iron stove. Outside: a porch with rocking chairs, and a cedar hot tub for owners.
 - **A dirt bike.** $3,800, six colors. Push up for go, sideways to steer, down to brake. It fords brooks, leans into turns, stays where you leave it and comes when you call it from My life.
 - **Big dreams.** A list in My life of things worth working for, with a bar that shows how far you are: the bike, both cabins, the hot tub, a racing simulator, a DJ booth, a grand piano, a marble fountain and a golden statue.

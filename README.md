@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 5.10.0
+Version 5.10.1
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -16,6 +16,8 @@ A photorealistic character creator that runs in the browser, built for touchscre
 
 ## What's new in 5.10
 
+- **New version? The game tells you.** A game left open shows a small notice with a Refresh button, and saves first.
+- The lift shaft is closed all round: no more looking through it into the rooms.
 - **Pole artists at Undertow.** Vesper and Dante perform on the two stages by the DJ booth, always in their stage outfits. Their show runs 16 bars, in time with the music: a walk round the pole, leg hook, fireman spin, pirouette, a climb to the ceiling, superman, hangman and a long slide down.
 - **Two new jobs at the club.** *Bartender*: mix what the guests ask for. Some know the name, some only the taste, and some have had enough. *Club dancer*: lead the floor yourself, with a warm-up, a routine to remember and a fast finish on the beat.
 - **12 more poses (177 in all)**: five from the pole, three ways of waiting, two mid-step, front crawl and sitting with the arms up. From the CC0 packs of the MakeHuman community.

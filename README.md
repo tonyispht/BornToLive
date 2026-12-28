@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 6.1.0
+Version 6.2.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,17 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 6.2
+
+- **Coffee, properly.** Work as a barista and pour it yourself, in the spirit of the author's own game *Hold to Pour*: hold to pour, watch the milk fold into the coffee, the foam settle and the steam rise. Sixteen drinks, and the liquid is a small fluid simulation.
+- **Hopper**, a sweet and laid-back Chihuahua who trots like royalty, in her blue harness.
+- **Pets have a personality.** Six sliders, from laid back to full of energy, from walks along to trots like royalty. Each breed starts with its own.
+- **People stop to stroke your pet**, unless it is a shy one.
+- You can find your pet a new home and adopt another.
+- **The one you love is at home and at camp.** Anyone saved as your wife, husband or partner lives with you from the start.
+- **Easier hands.** Stirring a pot has a dial of its own, and tracing and aiming follow your finger from wherever it is, so nothing hides under your thumb.
+- **Settings.** Volume, mute, menu sounds, graphics, frame rate, frames per second, camera speed, stick size and side, distances and more, behind the gear at the top.
 
 ## What's new in 6.1
 

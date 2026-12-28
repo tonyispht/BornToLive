@@ -285,10 +285,10 @@
    "url": "https://freesound.org/s/333579/"
   },
   "click": {
-   "id": 333575,
-   "title": "Mouse Click",
-   "by": "Sillyslimeball",
-   "url": "https://freesound.org/s/333575/"
+   "id": 94122,
+   "title": "SingleBullet1.wav",
+   "by": "BMacZero",
+   "url": "https://freesound.org/s/94122/"
   },
   "camera": {
    "id": 270872,
@@ -453,10 +453,10 @@
    "url": "https://freesound.org/s/341178/"
   },
   "whinny": {
-   "id": 149024,
-   "title": "Horse_Whinny.wav",
-   "by": "foxen10",
-   "url": "https://freesound.org/s/149024/"
+   "id": 347036,
+   "title": "horse's whinny",
+   "by": "Kubuzz",
+   "url": "https://freesound.org/s/347036/"
   },
   "snort": {
    "id": 275388,
@@ -712,7 +712,7 @@
   },
   "shower": {
    "id": 210390,
-   "title": "Shower_Studio21M\u00e4vers.wav",
+   "title": "Shower_Studio21Mävers.wav",
    "by": "Soundscape_Leuphana",
    "url": "https://freesound.org/s/210390/"
   },
@@ -775,6 +775,114 @@
    "title": "Bike tire on dirt road.wav",
    "by": "SpliceSound",
    "url": "https://freesound.org/s/218301/"
+  },
+  "catgrowl": {
+   "id": 270383,
+   "title": "lion_growls.wav",
+   "by": "stratcat322",
+   "url": "https://freesound.org/s/270383/"
+  },
+  "catroar": {
+   "id": 270383,
+   "title": "lion_growls.wav",
+   "by": "stratcat322",
+   "url": "https://freesound.org/s/270383/"
+  },
+  "bearroar": {
+   "id": 223978,
+   "title": "Lion lament",
+   "by": "roman_cgr",
+   "url": "https://freesound.org/s/223978/"
+  },
+  "beargrowl": {
+   "id": 223978,
+   "title": "Lion lament",
+   "by": "roman_cgr",
+   "url": "https://freesound.org/s/223978/"
+  },
+  "horsesnort": {
+   "id": 397236,
+   "title": "Horse Snort.wav",
+   "by": "black_trillium",
+   "url": "https://freesound.org/s/397236/"
+  },
+  "boar0": {
+   "id": 233147,
+   "title": "Pig - Snort 1 - 96kHz.wav",
+   "by": "JarredGibb",
+   "url": "https://freesound.org/s/233147/"
+  },
+  "boar1": {
+   "id": 233171,
+   "title": "Pig - Grunt 3 - 96kHz.wav",
+   "by": "JarredGibb",
+   "url": "https://freesound.org/s/233171/"
+  },
+  "hiss": {
+   "id": 269111,
+   "title": "Hissing",
+   "by": "VisualPony",
+   "url": "https://freesound.org/s/269111/"
+  },
+  "flapbig": {
+   "id": 330963,
+   "title": "Bird Flap B 04.wav",
+   "by": "Adam_N",
+   "url": "https://freesound.org/s/330963/"
+  },
+  "eaglecry": {
+   "id": 39338,
+   "title": "baldeagle-flap_and_cry.ogg",
+   "by": "stackpool",
+   "url": "https://freesound.org/s/39338/"
+  },
+  "twig0": {
+   "id": 354102,
+   "title": "single small branch snapping, close up, high frequency, H6.wav",
+   "by": "Bini_trns",
+   "url": "https://freesound.org/s/354102/"
+  },
+  "twig1": {
+   "id": 319231,
+   "title": "Stick Snap 1.wav",
+   "by": "worthahep88",
+   "url": "https://freesound.org/s/319231/"
+  },
+  "twig2": {
+   "id": 144890,
+   "title": "Crack_of_branch.wav",
+   "by": "Adam_N",
+   "url": "https://freesound.org/s/144890/"
+  },
+  "shotpistol": {
+   "id": 392229,
+   "title": "Single Pistol Gunshot 3.3.wav",
+   "by": "morganpurkis",
+   "url": "https://freesound.org/s/392229/"
+  },
+  "shotlight": {
+   "id": 396316,
+   "title": "Meaty Gunshot.wav",
+   "by": "morganpurkis",
+   "url": "https://freesound.org/s/396316/"
+  },
+  "shotrifle": {
+   "id": 388054,
+   "title": "Single Gunshot 6.wav",
+   "by": "morganpurkis",
+   "url": "https://freesound.org/s/388054/"
+  },
+  "shotgun": {
+   "id": 253734,
+   "title": "Shotgun Fire and Cock Sound for Gaming",
+   "by": "Kodack",
+   "url": "https://freesound.org/s/253734/"
+  },
+  "pump": {
+   "id": 253734,
+   "title": "Shotgun Fire and Cock Sound for Gaming",
+   "by": "Kodack",
+   "url": "https://freesound.org/s/253734/"
   }
  }
 }

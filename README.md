@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 6.8.0
+Version 7.0.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,20 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 7.0
+
+- **Skyline, the mountain house.** A modern house on a summit. The whole front wall of the living room rolls up under the ceiling like a garage door. A loft looks down into the living room, the bedroom has a balcony on the second level, and there is a pool, a hot tub and a fire bowl on the terrace. Open to visit, to rent or to buy.
+- **The caverns.** A crack in the rock beside the trail leads to eight chambers: crystals as long as a bus, glowworms, a black lake with a waterfall, a hot spring and an old painted wall. Ten gems to find.
+- **Old dirt roads.** Ruts, stones, puddles and dust, all along the valley. Buy a truck or a jeep, or drive the ones that were left beside the road.
+- **Life outdoors.** Nights in a tent, miles, wood, fishing and weather raise your outdoor skill. It decides which animals trust you.
+- **Little ones.** Every kind of animal has young, and they grow day by day. Raise a foal, a tapir calf, a jaguar cub or an eaglet, and ride it when it has grown up. With enough skill, grown animals can be won over too.
+- **Far out it gets dangerous.** Bears, great jaguars and very large anacondas, only beyond 1,500 feet, with a warning at the line.
+- **Hiking gear.** Trekking poles, boots, frame pack, headlamp, stove, sleeping pad, first aid, bear spray, and a book to sign at every lookout.
+- **Bushcraft.** Build a lean-to, a leaf hut, a raised platform, a snow cave or a tree house, stage by stage.
+- **Iron & Echo.** A shooting range with paper, plates and gongs, six guns, a job, and hunting for the pot.
+- **Music.** Seven instruments to buy and play, freely or along with old tunes.
+- **Better ground everywhere.** Forest floor, trails, sand and roads were rebuilt.
 
 ## What's new in 6.4
 

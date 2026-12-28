@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 6.2.0
+Version 6.3.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,17 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 6.3
+
+- **Choose your pet with your character.** Person, then Pet: ten dogs and cats, with a name, coat, collar, harness, size and personality of your choice. It stands beside you while you decide and comes along from the first day.
+- **A big hug at home.** Your partner comes over and puts their arms round you when you walk in.
+- **Bra or no bra** under a top for women, in Outfit, Bras. It changes the lift and the movement, and shows where the neckline is low.
+- **Your pet can stay.** Follow you, stay at home, stay at the camp or wait right there. At home it comes to the door when you are back.
+- Birds and jungle no longer play in the halls and rooms underground.
+- Fixed: starting underground could draw the lounge on top of your home and the halls, with flickering floors, stray tables and black panels.
+- **Visitor counter** for the author, as in the trail games: visits, players online, and what people create, on a dashboard page that needs the author's key. It sends a random number for the browser, the kind of device, the graphics level, where in the game you are, the character's name and a few plain choices. No address and no account.
+- Notices and messages no longer lie on top of each other or in front of your character.
 
 ## What's new in 6.2
 

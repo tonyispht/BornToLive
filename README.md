@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 5.2.0
+Version 5.3.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,22 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 5.3
+
+**A life for everybody you save.** Every saved character has a life of their own: money, home, furniture, ranks, clients, camp and the place where they last stood. Tap somebody in Characters to become them and go on where they left off. The list shows how each of them is doing. The first character you save takes the life that is already going on.
+
+**A tutorial.** Four short chapters that wait for you to try things yourself: creating a character, moving around, life underground, and out in the jungle. New players see each one the first time it matters. Play any of them again from Characters or My life.
+
+**Hints.** When you have been idle for a while a line tells you what would be a good idea now, and tapping it shows the way: an orange mark on the compass, and one over the door underground. The three best ideas are at the top of My life. They can be switched off there.
+
+**Lights.** A switch by the door of your home and of every business, floor lamps and studio lights you can tap, and all lights together under Your home.
+
+**More to use.** Water the plants, feed the fish, read, spin the globe, look through the telescope or into the mirror, put on music, and use the bathroom: wash, take a bath, or the other thing.
+
+**A picture while it loads,** made in the game itself.
+
+**Fixed.** Counters, tables, chairs and the plate in front of you no longer turn see-through. Only walls and tall things that stand between you and the camera do.
 
 ## What's new in 5.2
 

@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 5.6.0
+Version 5.7.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,14 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 5.7
+
+- **Almost there.** When you get close to something, a slim bar shows how close: two more pieces of firewood, one more shift to the next rank. My life lists the three nearest goals. The numbers are always the real ones.
+- **Goals in steps.** Chopping, picking, fishing, making, helping, courier runs, lost things and shifts each have three steps, and every achievement now pays money.
+- **Curiosities.** Twelve small treasures turn up now and then while you pick, chop and fish. Each try without luck makes the next more likely. There are rewards at four, eight and all twelve.
+- **Tomorrow's gift.** Daily gifts tell you what comes next. A missed day still costs nothing.
+- **Two-person hammock.** Under Gear in the character builder. Your partner lies beside you.
 
 ## What's new in 5.6
 

@@ -2201,7 +2201,7 @@ const UI={
   }
 };
 const POSES={Relaxed:{armDown:.82,armFwd:-.08,elbow:-.24,twistArm:.3,fingers:.16,stance:-.28},'Hero':{armDown:.42,armFwd:-.05,elbow:.34,twistArm:.4,fingers:.85,stance:.55},'A-pose':{armDown:0,armFwd:0,elbow:0,twistArm:0,fingers:0,stance:0},'T-pose':{armDown:-1,armFwd:0,elbow:0,twistArm:0,fingers:0,stance:0},'Offering':{armDown:.62,armFwd:.35,elbow:.62,twistArm:-.9,fingers:.2,stance:-.3},'Fists':{armDown:.6,armFwd:.5,elbow:.95,twistArm:.3,fingers:1,stance:.3}};
-const VERSION='5.10.1';
+const VERSION='5.10.2';
 const PRESETS=[
  {n:'Wanderer',who:'Mara Quill',s:{top:'T-shirt',topTint:'#2e5a4a',topAmt:.85}},
  {n:'Viking',who:'Torvald Ash',s:{gender:1,age:44,height:.72,muscle:.86,weight:.62,african:0,asian:0,caucasian:1,'chin-bones':.4,'nose-hump':.3,hair:'Viking braid',hairRoot:'#7a4e2a',hairTip:'#a0713f',beard:'Viking beard',stache:'Moustache',stubble:.6,brow:'Bold',tone:'#dba686',redness:.6,irisPhoto:'Light blue',irisIn:'#8fb3cf',irisOut:'#3f6f8f',tatType:1,tatOp:.75,top:'Mail tunic',bottom:'Leather breeches',shoes:'Viking boots',scar:.6,muscleDef:.9,lipOp:0,linerOp:0,blushOp:0,scalp:.8}},

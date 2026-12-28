@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 5.10.1
+Version 5.10.2
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 

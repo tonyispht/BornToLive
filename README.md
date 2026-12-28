@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 5.10.2
+Version 6.0.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,23 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 6.0
+
+- **Work happens in the room.** A customer walks up, you do the job with your own hands, and they tell you what they think of it. The task sits in a small panel beside you.
+- **Be the customer.** Every business serves you too: lunch, a massage, hypnosis, a haircut, a tattoo, a dive with the rays, a film, a painting for your wall.
+- **People remember you.** Friendships grow, regulars greet you by name, and somebody you know can walk beside you.
+- **Dates.** Dinner in the lounge, dancing at Undertow, a sunset on the beach. Then being together, and moving in.
+- **Messages.** Friends and places write to you: the club is filling up, somewhere is a third cheaper, there is a sunset worth seeing. One tap shows you the way.
+- **A bank.** Cash machines next to every lift, one percent interest a day, and you choose which of your other saved characters may use your account.
+- **Own a business.** Ten to buy. Hire, set prices, improve, collect the money.
+- **Pets.** Dogs and cats who follow you everywhere and sleep at home.
+- **Computers and televisions.** Laptops, a gaming computer and big LED screens you can use: search jobs and shops in town, Wikipedia and the web, work from home, stream, watch channels or a video link of your own.
+- **Growing older.** Birthdays, grey hair, a pension, the story of how it began. Choose how fast, or not at all.
+- **A better home does something.** Upgrades for bed, kitchen, bathroom, study and closet. Rent or buy any home straight from My life.
+- **Better walking controls.** The stick only comes up low on the screen, everything above it turns the camera, two thumbs work at once, and buttons work while you walk.
+- **Nicer menus.** Two columns on a phone held sideways, icons, soft sounds. Tap Food, Water or Rest to jump to what helps.
+- The club gets lighter by itself when a phone falls behind.
 
 ## What's new in 5.10
 

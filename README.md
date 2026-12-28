@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 5.7.0
+Version 5.7.1
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,12 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 5.7.1
+
+- The action button goes away after you pick something up, and a stray tap no longer sends you to the camp log.
+- "Your home" shows anywhere in your home, and every business shows its button anywhere in the room.
+- Nest Home Goods opens the furniture shop again.
 
 ## What's new in 5.7
 

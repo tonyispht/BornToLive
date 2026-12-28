@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 5.3.0
+Version 5.4.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,18 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 5.4
+
+**Wild animals and birds.** Capybaras by the river, brocket deer, peccaries, tortoises, a jaguar if you are lucky, red crabs on the beach, herons in the shallows, macaws on the trail that burst into the air, toucans, gulls and blue morpho butterflies. Walk slowly and they let you come close. Running scares them away. Everything you see up close goes into your field notes.
+
+**People on the trail.** Amara, Marco, Yuki and Henrik are out here and could use a hand: a lost bag, firewood, plants for a book, animals to look for. They pay, and a day later there is something new.
+
+**Foraging.** Berries, mushrooms, herbs, flowers, sticks, stones and coconuts lie and grow along the trail. Walk up and pick them. They come back after a day.
+
+**Chopping wood.** With an axe, stand next to a big tree or a fallen log. A campfire now needs one piece of firewood or two sticks to cook on.
+
+**Making things.** Tools from stone and vine, tea, jam and stew over the fire, flowers to sell, and furniture for your home. Under My life, or the leaf button.
 
 ## What's new in 5.3
 

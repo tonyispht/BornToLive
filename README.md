@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 1.5.2
+Version 5.2.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,30 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 5.2
+
+**The stage hypnotist.** A new profession at The Little Stage, floor B7, with a show of its own: test the room and choose who responds, take them under with a slowing breath, keep them there, pick routines that suit the people and the evening, and wake everybody feeling good.
+
+**Private parties.** After three good shows the phone rings: birthdays, weddings, company and pool parties, in the big apartments, at Head Office, in the record shop or on the beach. The usual fee is $1,500 for an hour, with tips on top. One or two bookings a day, under My life.
+
+**Clinical hypnosis.** The hypnotist at The Velvet Room, floor B6, now has clients of their own: stop smoking, sleep better, fly without fear, stop biting nails, speak without nerves and more. Each comes back over several sessions, a day apart, and you see how far they have come. There is a bonus when they make it.
+
+**Start a new life.** "Start over" now asks: back to the start of the trail, or a new life from nothing. The second lists what you would lose and wants a clear yes. Your character, professions and saved people always stay.
+
+**Sprint.** Pull the stick well past its edge, or tap Shift twice and hold it, or press the left stick or right trigger of a gamepad. It has a stride of its own: high knees, a forward lean and pumping arms. It tires you a little. In the creator there is a Sprint switch below Run.
+
+**Daily gifts.** Something for every day you come by: money, food, fabrics, furniture, and a big gift every seventh day. It never starts over. Miss a day, or a month, and the count simply waits for you. It also survives a new life. Under My life at any time.
+
+**Continue adventure.** The start button says so once you have been out there.
+
+**A compass.** It turns with the view and marks the way to your home and your camp, with the distance. Underground it points to your door or to the lift.
+
+**Beachwear.** Everybody on the beach is in a bikini, a swimsuit or trunks, your own saved people included.
+
+**Dusk and dawn.** Evening fades slowly into night, the stars come out one after another, and the moon climbs from the horizon. Morning does the same the other way round.
+
+**Fixed.** Apartment doors were missing, room numbers could not be read, the surf could be heard underground, the picture stayed coarse after going down from the jungle, a pale line ran down the back of shaved heads, and in rooms with several jobs you could end up in somebody else's: your own profession comes first now. Turning and walking no longer smear the picture, underground most of all. The bathrooms in the apartments have real walls and a doorway, and white kitchens lost their streaks. A hand now closes around a glass or a cup, fingers on one side and thumb on the other.
 
 ## What's new in 5.1
 

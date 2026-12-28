@@ -1,0 +1,762 @@
+{
+ "license": "CC0 1.0",
+ "source": "freesound.org, by way of the FSD50K dataset",
+ "sounds": {
+  "barks0": {
+   "id": 372521,
+   "title": "Dog Shih Tzu Bark Single 04.wav",
+   "by": "Glitchedtones",
+   "url": "https://freesound.org/s/372521/"
+  },
+  "barks1": {
+   "id": 351876,
+   "title": "Small dog.wav",
+   "by": "apolloaiello",
+   "url": "https://freesound.org/s/351876/"
+  },
+  "barks2": {
+   "id": 270586,
+   "title": "Small Dog Barking",
+   "by": "michorvath",
+   "url": "https://freesound.org/s/270586/"
+  },
+  "barkl0": {
+   "id": 277058,
+   "title": "Single Dog Bark",
+   "by": "kwahmah_02",
+   "url": "https://freesound.org/s/277058/"
+  },
+  "barkl1": {
+   "id": 170015,
+   "title": "one bark of a poodle dog",
+   "by": "fabiopx",
+   "url": "https://freesound.org/s/170015/"
+  },
+  "meow0": {
+   "id": 97892,
+   "title": "meow_cat.wav",
+   "by": "sagetyrtle",
+   "url": "https://freesound.org/s/97892/"
+  },
+  "meow1": {
+   "id": 97892,
+   "title": "meow_cat.wav",
+   "by": "sagetyrtle",
+   "url": "https://freesound.org/s/97892/"
+  },
+  "meow2": {
+   "id": 222749,
+   "title": "video-3.mp3",
+   "by": "jenpisco",
+   "url": "https://freesound.org/s/222749/"
+  },
+  "tile0": {
+   "id": 371015,
+   "title": "Footsteps on tile.wav",
+   "by": "theshuggie",
+   "url": "https://freesound.org/s/371015/"
+  },
+  "tile1": {
+   "id": 371015,
+   "title": "Footsteps on tile.wav",
+   "by": "theshuggie",
+   "url": "https://freesound.org/s/371015/"
+  },
+  "tile2": {
+   "id": 371015,
+   "title": "Footsteps on tile.wav",
+   "by": "theshuggie",
+   "url": "https://freesound.org/s/371015/"
+  },
+  "tile3": {
+   "id": 371015,
+   "title": "Footsteps on tile.wav",
+   "by": "theshuggie",
+   "url": "https://freesound.org/s/371015/"
+  },
+  "wood0": {
+   "id": 119914,
+   "title": "Footsteps on Wooden Floor.aif",
+   "by": "ftpalad",
+   "url": "https://freesound.org/s/119914/"
+  },
+  "wood1": {
+   "id": 119914,
+   "title": "Footsteps on Wooden Floor.aif",
+   "by": "ftpalad",
+   "url": "https://freesound.org/s/119914/"
+  },
+  "wood2": {
+   "id": 119914,
+   "title": "Footsteps on Wooden Floor.aif",
+   "by": "ftpalad",
+   "url": "https://freesound.org/s/119914/"
+  },
+  "wood3": {
+   "id": 119914,
+   "title": "Footsteps on Wooden Floor.aif",
+   "by": "ftpalad",
+   "url": "https://freesound.org/s/119914/"
+  },
+  "wood4": {
+   "id": 119914,
+   "title": "Footsteps on Wooden Floor.aif",
+   "by": "ftpalad",
+   "url": "https://freesound.org/s/119914/"
+  },
+  "liftopen": {
+   "id": 185879,
+   "title": "elevator-door-open.wav",
+   "by": "Eirikr",
+   "url": "https://freesound.org/s/185879/"
+  },
+  "liftshut": {
+   "id": 257898,
+   "title": "elevator door close 2",
+   "by": "Yoyodaman234",
+   "url": "https://freesound.org/s/257898/"
+  },
+  "bell": {
+   "id": 221515,
+   "title": "service bell ring",
+   "by": "AlaskaRobotics",
+   "url": "https://freesound.org/s/221515/"
+  },
+  "dooropen": {
+   "id": 93771,
+   "title": "Door Open and Close 1.wav",
+   "by": "rdneubauer",
+   "url": "https://freesound.org/s/93771/"
+  },
+  "doorshut": {
+   "id": 93771,
+   "title": "Door Open and Close 1.wav",
+   "by": "rdneubauer",
+   "url": "https://freesound.org/s/93771/"
+  },
+  "cash": {
+   "id": 209578,
+   "title": "Cash Register Purchase",
+   "by": "Zott820",
+   "url": "https://freesound.org/s/209578/"
+  },
+  "coin": {
+   "id": 349274,
+   "title": "Coin on coins_04.wav",
+   "by": "Adam_N",
+   "url": "https://freesound.org/s/349274/"
+  },
+  "coins": {
+   "id": 418860,
+   "title": "Coins.mp3",
+   "by": "LittleRainySeasons",
+   "url": "https://freesound.org/s/418860/"
+  },
+  "receipt": {
+   "id": 378331,
+   "title": "receipt printing.wav",
+   "by": "13F_Panska_Tlolkova_Matilda",
+   "url": "https://freesound.org/s/378331/"
+  },
+  "bite": {
+   "id": 333825,
+   "title": "apple bite",
+   "by": "sonicmariobrotha",
+   "url": "https://freesound.org/s/333825/"
+  },
+  "chew0": {
+   "id": 333825,
+   "title": "apple bite",
+   "by": "sonicmariobrotha",
+   "url": "https://freesound.org/s/333825/"
+  },
+  "chew1": {
+   "id": 244243,
+   "title": "Prawn Cracker Crunch.wav",
+   "by": "chewiesmissus",
+   "url": "https://freesound.org/s/244243/"
+  },
+  "crunch": {
+   "id": 244243,
+   "title": "Prawn Cracker Crunch.wav",
+   "by": "chewiesmissus",
+   "url": "https://freesound.org/s/244243/"
+  },
+  "pour": {
+   "id": 316686,
+   "title": "water pour into glass_near_nm.wav",
+   "by": "theneedle.tv",
+   "url": "https://freesound.org/s/316686/"
+  },
+  "ice": {
+   "id": 380273,
+   "title": "Ice Cubes Drop Glass 04.wav",
+   "by": "Glitchedtones",
+   "url": "https://freesound.org/s/380273/"
+  },
+  "stir": {
+   "id": 376862,
+   "title": "Mixing coffee",
+   "by": "13GPanska_Kovanda_Milan",
+   "url": "https://freesound.org/s/376862/"
+  },
+  "plate": {
+   "id": 377044,
+   "title": "Placing plate on plates",
+   "by": "13GPanska_Kovanda_Milan",
+   "url": "https://freesound.org/s/377044/"
+  },
+  "chop0": {
+   "id": 360794,
+   "title": "snijden_winterpeen.wav",
+   "by": "dutchlady",
+   "url": "https://freesound.org/s/360794/"
+  },
+  "chop1": {
+   "id": 360794,
+   "title": "snijden_winterpeen.wav",
+   "by": "dutchlady",
+   "url": "https://freesound.org/s/360794/"
+  },
+  "chop2": {
+   "id": 360794,
+   "title": "snijden_winterpeen.wav",
+   "by": "dutchlady",
+   "url": "https://freesound.org/s/360794/"
+  },
+  "chop3": {
+   "id": 360794,
+   "title": "snijden_winterpeen.wav",
+   "by": "dutchlady",
+   "url": "https://freesound.org/s/360794/"
+  },
+  "steam": {
+   "id": 153290,
+   "title": "Coffee machine steam",
+   "by": "gerardcatala",
+   "url": "https://freesound.org/s/153290/"
+  },
+  "grind": {
+   "id": 347682,
+   "title": "Little blender.mp3",
+   "by": "DimitrisM",
+   "url": "https://freesound.org/s/347682/"
+  },
+  "clap0": {
+   "id": 391326,
+   "title": "Light Applause",
+   "by": "ojosdedurazno",
+   "url": "https://freesound.org/s/391326/"
+  },
+  "clap1": {
+   "id": 432327,
+   "title": "Medium Crowd Clapping 4",
+   "by": "jentlemen",
+   "url": "https://freesound.org/s/432327/"
+  },
+  "cheer": {
+   "id": 346685,
+   "title": "Crowd Cheer.wav",
+   "by": "Adam_N",
+   "url": "https://freesound.org/s/346685/"
+  },
+  "woo": {
+   "id": 333420,
+   "title": "Woo 3.wav",
+   "by": "jayfrosting",
+   "url": "https://freesound.org/s/333420/"
+  },
+  "giggle": {
+   "id": 242905,
+   "title": "giggle.wav",
+   "by": "Reitanna",
+   "url": "https://freesound.org/s/242905/"
+  },
+  "chuckle": {
+   "id": 166141,
+   "title": "Laugh_male_quiet.wav",
+   "by": "Adam_N",
+   "url": "https://freesound.org/s/166141/"
+  },
+  "keys": {
+   "id": 333579,
+   "title": "Keyboard Fast",
+   "by": "Lioo159",
+   "url": "https://freesound.org/s/333579/"
+  },
+  "click": {
+   "id": 333575,
+   "title": "Mouse Click",
+   "by": "Sillyslimeball",
+   "url": "https://freesound.org/s/333575/"
+  },
+  "camera": {
+   "id": 270872,
+   "title": "Nikon D800 Shutter 1_10 Sec with Lens.mp3",
+   "by": "spy15",
+   "url": "https://freesound.org/s/270872/"
+  },
+  "buzz": {
+   "id": 326252,
+   "title": "phone-vibration",
+   "by": "Purified123",
+   "url": "https://freesound.org/s/326252/"
+  },
+  "switch": {
+   "id": 249931,
+   "title": "pressing a light toggle switch",
+   "by": "hintringer",
+   "url": "https://freesound.org/s/249931/"
+  },
+  "paper": {
+   "id": 211003,
+   "title": "Paper Crumple.mp3",
+   "by": "MrOmNomNom3",
+   "url": "https://freesound.org/s/211003/"
+  },
+  "flush": {
+   "id": 185908,
+   "title": "Toilet Flush",
+   "by": "cocaine",
+   "url": "https://freesound.org/s/185908/"
+  },
+  "splash0": {
+   "id": 398038,
+   "title": "water splash 1",
+   "by": "swordofkings128",
+   "url": "https://freesound.org/s/398038/"
+  },
+  "splash1": {
+   "id": 398039,
+   "title": "water splash 2",
+   "by": "swordofkings128",
+   "url": "https://freesound.org/s/398039/"
+  },
+  "stroke": {
+   "id": 316585,
+   "title": "Water_Paddle_med_019.wav",
+   "by": "EpicWizard",
+   "url": "https://freesound.org/s/316585/"
+  },
+  "thunder0": {
+   "id": 253953,
+   "title": "Thunder 1",
+   "by": "Yoyodaman234",
+   "url": "https://freesound.org/s/253953/"
+  },
+  "thunder1": {
+   "id": 243778,
+   "title": "peal of thunder close",
+   "by": "bastipictures",
+   "url": "https://freesound.org/s/243778/"
+  },
+  "gull0": {
+   "id": 174896,
+   "title": "110728_01 (10) seagull.wav",
+   "by": "toiletrolltube",
+   "url": "https://freesound.org/s/174896/"
+  },
+  "gull1": {
+   "id": 174896,
+   "title": "110728_01 (10) seagull.wav",
+   "by": "toiletrolltube",
+   "url": "https://freesound.org/s/174896/"
+  },
+  "axe0": {
+   "id": 386223,
+   "title": "Wood - Chopping 1",
+   "by": "ldezem",
+   "url": "https://freesound.org/s/386223/"
+  },
+  "axe1": {
+   "id": 386224,
+   "title": "Wood - Chopping 1 snappy",
+   "by": "ldezem",
+   "url": "https://freesound.org/s/386224/"
+  },
+  "axe2": {
+   "id": 386222,
+   "title": "Wood - Chopping 4",
+   "by": "ldezem",
+   "url": "https://freesound.org/s/386222/"
+  },
+  "snap0": {
+   "id": 354102,
+   "title": "single small branch snapping, close up, high frequency, H6.wav",
+   "by": "Bini_trns",
+   "url": "https://freesound.org/s/354102/"
+  },
+  "snap1": {
+   "id": 354103,
+   "title": "few small branches snapping, close up, high frequency,H6.wav",
+   "by": "Bini_trns",
+   "url": "https://freesound.org/s/354103/"
+  },
+  "crash": {
+   "id": 354103,
+   "title": "few small branches snapping, close up, high frequency,H6.wav",
+   "by": "Bini_trns",
+   "url": "https://freesound.org/s/354103/"
+  },
+  "thud": {
+   "id": 346695,
+   "title": "Body fall_01.wav",
+   "by": "Adam_N",
+   "url": "https://freesound.org/s/346695/"
+  },
+  "rustle": {
+   "id": 106130,
+   "title": "leafpilehit.wav",
+   "by": "j1987",
+   "url": "https://freesound.org/s/106130/"
+  },
+  "flap0": {
+   "id": 164476,
+   "title": "Birds_flapping 2.wav",
+   "by": "Adam_N",
+   "url": "https://freesound.org/s/164476/"
+  },
+  "flap1": {
+   "id": 164475,
+   "title": "Birds_flapping 3.wav",
+   "by": "Adam_N",
+   "url": "https://freesound.org/s/164475/"
+  },
+  "eagle0": {
+   "id": 319619,
+   "title": "Hawk,Cry,Bird,Ext.wav",
+   "by": "Framing_Noise",
+   "url": "https://freesound.org/s/319619/"
+  },
+  "eagle1": {
+   "id": 319619,
+   "title": "Hawk,Cry,Bird,Ext.wav",
+   "by": "Framing_Noise",
+   "url": "https://freesound.org/s/319619/"
+  },
+  "growl0": {
+   "id": 270383,
+   "title": "lion_growls.wav",
+   "by": "stratcat322",
+   "url": "https://freesound.org/s/270383/"
+  },
+  "growl1": {
+   "id": 270383,
+   "title": "lion_growls.wav",
+   "by": "stratcat322",
+   "url": "https://freesound.org/s/270383/"
+  },
+  "roar": {
+   "id": 341178,
+   "title": "Growling Beast",
+   "by": "pnthr",
+   "url": "https://freesound.org/s/341178/"
+  },
+  "whinny": {
+   "id": 149024,
+   "title": "Horse_Whinny.wav",
+   "by": "foxen10",
+   "url": "https://freesound.org/s/149024/"
+  },
+  "snort": {
+   "id": 275388,
+   "title": "Horse Breathing.wav",
+   "by": "metaepitome",
+   "url": "https://freesound.org/s/275388/"
+  },
+  "grunt0": {
+   "id": 233169,
+   "title": "Pig - Grunt 1 - 96kHz.wav",
+   "by": "JarredGibb",
+   "url": "https://freesound.org/s/233169/"
+  },
+  "grunt1": {
+   "id": 233170,
+   "title": "Pig - Grunt 2 - 96kHz.wav",
+   "by": "JarredGibb",
+   "url": "https://freesound.org/s/233170/"
+  },
+  "grunt2": {
+   "id": 233165,
+   "title": "Pig - Snort 6 - 96kHz.wav",
+   "by": "JarredGibb",
+   "url": "https://freesound.org/s/233165/"
+  },
+  "knock": {
+   "id": 360481,
+   "title": "Knock on office door",
+   "by": "chrillz3r",
+   "url": "https://freesound.org/s/360481/"
+  },
+  "doorbell": {
+   "id": 110165,
+   "title": "DINGDONG.wav",
+   "by": "2887679652",
+   "url": "https://freesound.org/s/110165/"
+  },
+  "zip": {
+   "id": 63515,
+   "title": "zipper1.wav",
+   "by": "florian_reinke",
+   "url": "https://freesound.org/s/63515/"
+  },
+  "cloth": {
+   "id": 13849,
+   "title": "8.wav",
+   "by": "adcbicycle",
+   "url": "https://freesound.org/s/13849/"
+  },
+  "snip": {
+   "id": 424988,
+   "title": "scissors_close_open.wav",
+   "by": "StarTowerStudio",
+   "url": "https://freesound.org/s/424988/"
+  },
+  "saw": {
+   "id": 9886,
+   "title": "WoodSaw1.wav",
+   "by": "Pingel",
+   "url": "https://freesound.org/s/9886/"
+  },
+  "ham0": {
+   "id": 419927,
+   "title": "Hammering Nails.wav",
+   "by": "14FPanskaSilovsky_Petr",
+   "url": "https://freesound.org/s/419927/"
+  },
+  "ham1": {
+   "id": 419927,
+   "title": "Hammering Nails.wav",
+   "by": "14FPanskaSilovsky_Petr",
+   "url": "https://freesound.org/s/419927/"
+  },
+  "ham2": {
+   "id": 419927,
+   "title": "Hammering Nails.wav",
+   "by": "14FPanskaSilovsky_Petr",
+   "url": "https://freesound.org/s/419927/"
+  },
+  "drill": {
+   "id": 127538,
+   "title": "Drill.wav",
+   "by": "romulofs",
+   "url": "https://freesound.org/s/127538/"
+  },
+  "spray": {
+   "id": 344664,
+   "title": "Spray Bottle.mp3",
+   "by": "daymonjlong",
+   "url": "https://freesound.org/s/344664/"
+  },
+  "brush": {
+   "id": 409608,
+   "title": "Pincel en lienzo",
+   "by": "Pipe98x",
+   "url": "https://freesound.org/s/409608/"
+  },
+  "print": {
+   "id": 145265,
+   "title": "printerFax_Print1page.wav",
+   "by": "Zabuhailo",
+   "url": "https://freesound.org/s/145265/"
+  },
+  "chimes": {
+   "id": 424249,
+   "title": "Wind Chimes Raw",
+   "by": "mogalini",
+   "url": "https://freesound.org/s/424249/"
+  },
+  "swish0": {
+   "id": 372899,
+   "title": "Quick Swhooshing Noise",
+   "by": "FairhavenCollection",
+   "url": "https://freesound.org/s/372899/"
+  },
+  "swish1": {
+   "id": 395264,
+   "title": "Sword Movement Single 3",
+   "by": "deleted_user_6479820",
+   "url": "https://freesound.org/s/395264/"
+  },
+  "punch": {
+   "id": 348243,
+   "title": "PUNCH-BOXING-02.wav",
+   "by": "newagesoup",
+   "url": "https://freesound.org/s/348243/"
+  },
+  "match": {
+   "id": 365037,
+   "title": "Match Strike",
+   "by": "dpusetic",
+   "url": "https://freesound.org/s/365037/"
+  },
+  "msg": {
+   "id": 98950,
+   "title": "text_message.ogg",
+   "by": "pj123pj",
+   "url": "https://freesound.org/s/98950/"
+  },
+  "mar": {
+   "id": 373583,
+   "title": "Marimba - E#4 (Marimba_hit_Outrigger_F3_loud_01.wav)",
+   "by": "Samulis",
+   "url": "https://freesound.org/s/373583/"
+  },
+  "glo": {
+   "id": 348924,
+   "title": "Glockenspiel_46_f4_04",
+   "by": "cabled_mess",
+   "url": "https://freesound.org/s/348924/"
+  },
+  "kick": {
+   "id": 347536,
+   "title": "EDM-Kick.wav",
+   "by": "tarane468",
+   "url": "https://freesound.org/s/347536/"
+  },
+  "hat": {
+   "id": 45056,
+   "title": "hihat_closed2.wav",
+   "by": "Matias.Reccius",
+   "url": "https://freesound.org/s/45056/"
+  },
+  "hato": {
+   "id": 45062,
+   "title": "hihat_open1.wav",
+   "by": "Matias.Reccius",
+   "url": "https://freesound.org/s/45062/"
+  },
+  "dclap": {
+   "id": 239906,
+   "title": "Fat clap",
+   "by": "jamesabdulrahman",
+   "url": "https://freesound.org/s/239906/"
+  },
+  "brushd": {
+   "id": 44865,
+   "title": "snarebrush1.wav",
+   "by": "stomachache",
+   "url": "https://freesound.org/s/44865/"
+  },
+  "bass": {
+   "id": 353476,
+   "title": "2_E_f.wav",
+   "by": "j_e_f_f_g",
+   "url": "https://freesound.org/s/353476/"
+  },
+  "vibe": {
+   "id": 116355,
+   "title": "60.wav",
+   "by": "atonia",
+   "url": "https://freesound.org/s/116355/"
+  },
+  "hoof0": {
+   "id": 345656,
+   "title": "Horse walk with shoes",
+   "by": "saeho90",
+   "url": "https://freesound.org/s/345656/"
+  },
+  "hoof1": {
+   "id": 345656,
+   "title": "Horse walk with shoes",
+   "by": "saeho90",
+   "url": "https://freesound.org/s/345656/"
+  },
+  "hoof2": {
+   "id": 345656,
+   "title": "Horse walk with shoes",
+   "by": "saeho90",
+   "url": "https://freesound.org/s/345656/"
+  },
+  "hoof3": {
+   "id": 345656,
+   "title": "Horse walk with shoes",
+   "by": "saeho90",
+   "url": "https://freesound.org/s/345656/"
+  },
+  "purr": {
+   "id": 64004,
+   "title": "Buddha Purr.WAV",
+   "by": "Department64",
+   "url": "https://freesound.org/s/64004/"
+  },
+  "boil": {
+   "id": 137229,
+   "title": "Boiling water.wav",
+   "by": "xenognosis",
+   "url": "https://freesound.org/s/137229/"
+  },
+  "fry": {
+   "id": 137258,
+   "title": "Oil sizzle.wav",
+   "by": "xenognosis",
+   "url": "https://freesound.org/s/137258/"
+  },
+  "chat": {
+   "id": 260122,
+   "title": "Indoor adult murmur, medium group.wav",
+   "by": "SpliceSound",
+   "url": "https://freesound.org/s/260122/"
+  },
+  "crowd": {
+   "id": 340358,
+   "title": "Medium-Sized Crowd Background Noise",
+   "by": "daehedon",
+   "url": "https://freesound.org/s/340358/"
+  },
+  "tap": {
+   "id": 171076,
+   "title": "waterflow.aif",
+   "by": "ate m hes",
+   "url": "https://freesound.org/s/171076/"
+  },
+  "shower": {
+   "id": 210390,
+   "title": "Shower_Studio21Mävers.wav",
+   "by": "Soundscape_Leuphana",
+   "url": "https://freesound.org/s/210390/"
+  },
+  "surf": {
+   "id": 164911,
+   "title": "Sea Wave.wav",
+   "by": "metaepitome",
+   "url": "https://freesound.org/s/164911/"
+  },
+  "rain": {
+   "id": 380153,
+   "title": "Heavy rain.wav",
+   "by": "BonnyOrbit",
+   "url": "https://freesound.org/s/380153/"
+  },
+  "fan": {
+   "id": 330265,
+   "title": "Fan med far.wav",
+   "by": "Adam_N",
+   "url": "https://freesound.org/s/330265/"
+  },
+  "gallop": {
+   "id": 392236,
+   "title": "Horse Galopp horse-racing Pferderennen 03 .mp3",
+   "by": "taddeo67",
+   "url": "https://freesound.org/s/392236/"
+  },
+  "bubbles": {
+   "id": 395280,
+   "title": "water bubbles",
+   "by": "Sejebel",
+   "url": "https://freesound.org/s/395280/"
+  },
+  "clipper": {
+   "id": 184411,
+   "title": "Clipper 1.wav",
+   "by": "keltar",
+   "url": "https://freesound.org/s/184411/"
+  },
+  "pourl": {
+   "id": 316686,
+   "title": "water pour into glass_near_nm.wav",
+   "by": "theneedle.tv",
+   "url": "https://freesound.org/s/316686/"
+  }
+ }
+}

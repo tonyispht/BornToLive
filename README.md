@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 5.5.1
+Version 5.6.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -14,10 +14,15 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
 
+## What's new in 5.6
+
+- **Falling trees.** A tree shivers and drops leaves with every stroke, and the cut gets deeper. After the last one it creaks, leans and comes down with a crash, and you step back to watch. It falls clear of houses, camps and people where it can. A stump stays, and the tree grows back after a day or so.
+- **Smaller hints.** Hints such as "Buy something to eat" are now a slim line at the left edge, and shrink to a small lamp after a few seconds. Tap the lamp to read it again.
+
 ## What's new in 5.5
 
 - **Work you can see.** Chopping, picking and fishing happen in the world now, on your own character. Stand by a tree with an axe and tap **Swing** when the ring closes on the button. Pick things up and your character crouches and reaches for them. With a rod, tap **Fish** at the water, wait until the float goes under, then tap **Pull!** Food on the campfire is stirred by hand.
-- **Easier to find.** Stones, herbs, mushrooms, sticks and flowers are larger, glow softly and have a small spark twinkling above them.
+- **Easier to find.** Stones, herbs, mushrooms, sticks and flowers are larger, have a small, faint glint above them when you are near.
 - **Weather.** Clouds build up, tropical rain falls, the ground gets wet and rings spread on the river. Some showers grow into a storm with lightning and thunder. When the sun comes back there is a rainbow, opposite the sun. Roofs keep the rain off, and it sounds duller from inside.
 - **Choose it yourself.** The time-of-day panel now also has Changing, Sunny, Rain and Storm. When playing together, everybody has the host's weather.
 - **The opening shot** glides down from the canopy and settles behind your character, without swinging round to the front.

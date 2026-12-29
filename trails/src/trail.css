@@ -1,0 +1,5 @@
+/* what does not belong on a trail inside Born To Live: other trails, a second character maker, ready-made hikers */
+[data-trails],#trailsBtn,#wearBtn,label:has(#su_pre),#devTag{display:none!important}
+.btlHome{background:#ff7a5c!important;color:#2a120b!important;border-color:transparent!important;font-weight:700;min-height:44px}
+#title>.btlHome{align-self:flex-start;margin:0 0 10px}
+#sheet [data-s=look],#sheet [data-s=look]+p{display:none!important}

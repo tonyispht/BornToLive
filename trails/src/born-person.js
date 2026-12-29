@@ -1,0 +1,125 @@
+// The player on the trail: Born To Live's own character, walking the way the trail games walk.
+// The trail's hiker (Person) is still built, but its skin, hair and clothes are never drawn. It gives the movement (walking, poles, sitting, swimming,
+// cooking), the backpack, the poles and the headlamp. Born To Live's body then follows it, joint by joint, with its own skin, clothes, hair and physics.
+// Both bodies come from MakeHuman and share its rest pose, so a joint turned on one is the same turn on the other.
+import * as THREE from 'three';
+import { Person } from '@at/people/person.js';
+import { ATM, atmo } from '@at/sky.js';
+
+const H = globalThis.__btl, A = H.app, { Idle, Move, Char, Stage, Human, Poses, S } = A;
+const Q4 = THREE.Quaternion, V3 = THREE.Vector3, M4 = THREE.Matrix4, SIDES = ['L', 'R'], ONE = new Q4();
+let now = null;                                  // whoever is wearing the body at the moment
+export const wearer = () => now;
+
+/* ---------- the materials join the trail's weather, haze and shade ---------- */
+const ENV = []; let envK = -1;
+function join(m) {
+  if (!m || m.userData.trail || !m.isMeshStandardMaterial) return; m.userData.trail = 1; m.fog = false;
+  const inner = m.onBeforeCompile, key = m.customProgramCacheKey.call(m), air = {}; atmo(air, 'person-btl');
+  m.onBeforeCompile = function (s, r) {
+    inner.call(m, s, r);
+    // both games have a uWet and a uGlow of their own: the character's get another name
+    for (const k of Object.keys(ATM)) if (s.uniforms[k]) { const re = new RegExp('\\b' + k + '\\b', 'g'); s.uniforms['b_' + k] = s.uniforms[k]; delete s.uniforms[k]; s.vertexShader = s.vertexShader.replace(re, 'b_' + k); s.fragmentShader = s.fragmentShader.replace(re, 'b_' + k); }
+    air.onBeforeCompile(s);
+  };
+  m.customProgramCacheKey = () => key + '|trail'; m.needsUpdate = true;
+  if (!m.transparent) m.shadowSide = m.side === THREE.DoubleSide ? null : THREE.BackSide;
+  if (H.env) { m.envMap = H.env; ENV.push([m, m.envMapIntensity ?? 1]); }
+}
+// the sky's own light on skin and cloth: strong at noon, nearly gone at night
+function light() { const k = Math.round(H.envK * (1 - 0.93 * ATM.uNight.value) * (0.55 + 0.45 * Math.min(1, Math.max(0, ATM.uSunDir.value.y * 3))) * 50) / 50; if (k === envK) return; envK = k; for (const [m, i] of ENV) m.envMapIntensity = i * k; }
+
+/* ---------- one skeleton follows the other ---------- */
+const W = {}, REST = {}, T = new V3(), D = new V3(), B = new M4(), pq = new Q4(), qq = new Q4(), ax = new V3();
+// how far Born To Live's resting pose is from the shared one, undone
+function rests() { const m = new M4(); Human.bones.forEach((b, i) => { const e = Human.BM[i]; m.set(e[0], e[1], e[2], 0, e[4], e[5], e[6], 0, e[8], e[9], e[10], 0, 0, 0, 0, 1); REST[b[0]] = new Q4().setFromRotationMatrix(m).invert(); }); }
+const turned = (P) => { const walk = (b, q) => { const w = (W[b.name] ||= new Q4()).multiplyQuaternions(q, b.quaternion); for (const c of b.children) if (c.isBone) walk(c, w); }; const r = P.skeleton.bones[0]; walk(r, ONE); return W; };
+const rel = (their, ours) => new Q4().multiplyQuaternions(W[their] || ONE, REST[ours] || ONE);
+// matrix k turns by q about the point a (in Born To Live's standing pose), which travels with matrix `on`
+const hinge = (M, k, q, a, on) => { T.copy(a); if (on !== null) T.applyMatrix4(M[on]); return Idle.place(k, q, a, T); };
+const asV = (a) => (a.isVector3 ? a : D.set(a[0], a[1], a[2]).clone());
+
+function follow(P, M, st) {
+  const Q = Move.Q, I = Idle.P; if (!Q || !I) return; turned(P); const k = Char.k, h = P.bones.hips, dy = P.piv.hips;
+  // hips: turned and moved as the hiker's are, measured in this body's own size
+  const size = Q.leg * k / Math.max(0.3, P.gait.legLen); T.subVectors(h.position, dy).multiplyScalar(size / k); const pc = Q.pc; Idle.place(31, rel('hips', 'spine05'), pc, T.add(pc).clone());
+  hinge(M, 0, rel('chest', 'spine01'), asV(I.chest), 31); hinge(M, 1, rel('neck', 'neck02'), asV(I.neck), 0); hinge(M, 2, rel('head', 'head'), asV(I.head), 1);
+  for (const s of SIDES) {
+    const a = Idle.hand[s], o = Idle.off[s], q = Q[s];
+    hinge(M, o, rel('upperarm.' + s, 'upperarm01.' + s), a.S, 0); const qf = rel('forearm.' + s, 'lowerarm01.' + s), qh = rel('hand.' + s, 'wrist.' + s), E = a.E.clone().applyMatrix4(M[o]);
+    const w = a.W.clone().sub(a.E).applyQuaternion(qf).add(E); ax.subVectors(w, E).normalize();
+    // the forearm shares the twist of the hand along its length, as the two bones in it do
+    pq.copy(qf).invert(); qq.multiplyQuaternions(qh, pq); let tw = 2 * Math.atan2(qq.x * ax.x + qq.y * ax.y + qq.z * ax.z, qq.w); if (tw > Math.PI) tw -= 2 * Math.PI; if (tw < -Math.PI) tw += 2 * Math.PI;
+    Idle.place(o + 1, new Q4().setFromAxisAngle(ax, tw * 0.28).multiply(qf), a.E, E); Idle.place(o + 2, new Q4().setFromAxisAngle(ax, tw * 0.7).multiply(qf), a.W, w); Idle.place(o + 3, qh, a.W, w);
+    for (let f = 0; f < 5; f++) { const n = f + 1, i = f ? 1 : 2, x = `finger${n}-${i}.${s}`, y = `finger${n}-${i + 1}.${s}`; hinge(M, o + 4 + f, rel(x, x), a.a[f], o + 3); hinge(M, o + 9 + f, rel(y, y), a.b[f], o + 4 + f); }
+    hinge(M, Move.TH[s], rel('thigh.' + s, 'upperleg01.' + s), q.h, 31); hinge(M, Move.SH[s], rel('shin.' + s, 'lowerleg01.' + s), q.kn, Move.TH[s]);
+    hinge(M, Move.FT[s], rel('foot.' + s, 'foot.' + s), q.a, Move.SH[s]); hinge(M, Move.TO[s], rel('toes.' + s, 'foot.' + s), q.b, Move.FT[s]);
+  }
+  // the lower foot stands exactly as high as the hiker's does
+  if (!st.swim && !st.air) {
+    let theirs = 1e9, ours = 1e9;
+    for (const s of SIDES) {
+      const f = P.bones['foot.' + s], t = P.bones['toes.' + s]; for (const [b, n] of [[f, 'foot.'], [t, 'toes.']]) { b.updateWorldMatrix(true, false); T.setFromMatrixPosition(b.matrixWorld); P.rig.worldToLocal(T); const d = P.solePts[n + s]; theirs = Math.min(theirs, ...d.map((v) => D.copy(v).applyQuaternion(W[n + s]).y + T.y)); }
+      const q = Q[s]; for (const [v, m] of [[q.sole[0], Move.FT], [q.sole[1], Move.FT], [q.tip, Move.TO]]) ours = Math.min(ours, T.copy(v).applyMatrix4(M[m[s]]).y);
+    }
+    const off = (theirs - P.footY) * size / k - (ours - Move.gy); if (Math.abs(off) < 12) for (let i = 0; i < M.length; i++) M[i].elements[13] += off;
+  }
+  // skirts and long coats keep clear of the legs where they are now
+  const U = Idle.U, gown = Char.slots.outfit?.hasSkirt || Char.slots.bottom?.hasSkirt; U.uHang.value.set(0, 0, 0, gown ? 2 : 0); U.uKn.value.z = Math.min(1, (st.speed || 0) + (st.sit || 0)); SIDES.forEach((s, i) => { const q = Q[s]; [[q.h, Move.TH], [q.kn, Move.SH], [q.a, Move.FT]].forEach(([v, m], j) => { T.copy(v).applyMatrix4(M[m[s]]); U.uLg.value[i * 3 + j].set(T.x, T.y, T.z, q.rad[j]); }); });
+}
+
+// one frame of Born To Live's body on the hiker P: joints first, then hair, cloth, eyes and breath
+export function wear(P, dt, st = {}) {
+  light(); const v = st.speed || 0; Move.m = 0; Move.p = null; Move.face = Move.to = 0; S.idle = 1;
+  H.wear = (M) => {
+    follow(P, M, st);
+    // hair, beard, skirts and soft parts feel how fast the hiker goes
+    Move.speed = Math.min(v, 6) / Char.k; Move.m = Math.min(1, v / 1.2); Move.r = st.run ? 1 : 0; Move.ph = P.gait.phase;
+  };
+  if (dt > 0) Idle.step(Math.min(dt, 0.05)); else Idle.write(1, 0); H.wear = null; Move.m = 0;
+}
+
+export class BornPerson extends Person {
+  constructor(look, opts = {}) {
+    super(look, { ...opts, res: 128, skinRes: 128, div: 2, skinDiv: 8, once: true });
+    this.born = true; this.take();
+  }
+  build() { super.build(); this.hush(); this.soles(); if (now === this) { this.height = Char.H; this.fitGear(); } }
+  // everything of the old hiker but the gear stays out of the picture
+  hush() {
+    const keep = new Set(); for (const g of [this.pack, this.straps, this.lampOn]) g?.traverse((o) => keep.add(o));
+    this.rig.traverse((o) => { if (o.isMesh && !keep.has(o)) { o.visible = false; o.castShadow = false; } });
+    if (this.phys) this.phys = null;
+  }
+  soles() { this.solePts = {}; for (const s of SIDES) { const f = this.piv['foot.' + s], t = this.piv['toes.' + s]; this.solePts['foot.' + s] = [new V3(0, this.footY - f.y, -0.05), new V3(t.x - f.x, this.footY - f.y, t.z - f.z)]; this.solePts['toes.' + s] = [new V3(0, this.footY - t.y, 0.07)]; } }
+  take() {
+    if (now?.lent) { this.lent = now.lent; now.lent = null; } now = this; if (!Object.keys(REST).length) { if (Poses.now) Poses.leave(); rests(); }
+    if (!this.lent) this.group.add(Stage.char); Stage.char.visible = true; Stage.char.traverse((o) => { if (o.isMesh) { for (const m of [].concat(o.material)) join(m); if (o === Char.slots.pack?.group[0]) o.visible = !this.pack; } });
+    for (const o of Char.slots.pack?.group || []) o.visible = !this.pack;
+    this.height = Char.H; this.fitGear(); this.update(0, {});
+  }
+  update(dt, st = {}) { super.update(dt, st); if (now === this && !this.lent) wear(this, dt, st); }
+  // The pack and its straps were cut for the hiker's body and clothes. Here they are moved to where this body's own back, chest and clothes are
+  fitGear() {
+    if (!this.pack || !this.lay || !Human.P) return; const k = Char.k, y0 = Char.off - this.rig.position.y, L = [], part = Char.part, add = (V, N, n, ref) => { for (let i = 0; i < n; i++) { if (part && (ref ? part[ref[i * 3]] || part[ref[i * 3 + 1]] || part[ref[i * 3 + 2]] : part[i])) continue; const y = V[i * 3 + 1] * k + y0; if (y < this.piv.hips.y - 0.12 || y > this.piv.neck.y + 0.12) continue; L.push([V[i * 3] * k, y, V[i * 3 + 2] * k, N[i * 3], N[i * 3 + 1], N[i * 3 + 2], ref ? 0 : 1]); } };
+    add(Human.P, Char.body.N, 13380); for (const c of ['utop', 'bottom', 'top', 'outfit', 'sash']) { const g = Char.slots[c]; if (g?.V && g.mesh?.N) add(g.V, g.mesh.N, g.n, g.ref); }
+    let back = 9; for (const q of L) if (Math.abs(q[0]) < 0.09 && q[1] > this.piv.hips.y + 0.17 * this.lay.k && q[1] < this.piv.chest.y + 0.05) back = Math.min(back, q[2]);
+    if (back < 9) { const z = back + 0.014 - this.lay.front; this.shift = z; if (Math.abs(z) < 0.2) this.pack.position.z += z; }
+    const s = this.straps; if (!s) return; const G = s.geometry.attributes.position, n = G.count, R = new Map(), C = 0.03, id = (x, y, z) => Math.round(x / C) + ',' + Math.round(y / C) + ',' + Math.round(z / C);
+    for (const q of L) { const i = id(q[0], q[1], q[2]); (R.get(i) || R.set(i, []).get(i)).push(q); }
+    const D3 = new Float32Array(n * 3), mag = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      // straight out from the body under the strap, until it lies on whatever is worn there
+      const x = G.getX(i), y = G.getY(i), z = G.getZ(i), N = []; let best = 1e9, q0 = null;
+      for (let a = -3; a <= 3; a++) for (let b = -1; b <= 1; b++) for (let c = -3; c <= 3; c++) for (const q of R.get(id(x + a * C, y + b * C, z + c * C)) || []) { const d = (q[0] - x) ** 2 + (q[1] - y) ** 2 + (q[2] - z) ** 2; if (d > 0.0081) continue; N.push(q); if (q[6] && d < best) { best = d; q0 = q; } }
+      if (!q0) continue; const nx = q0[3], nz = q0[5], l = Math.hypot(nx, nz); if (l < 0.35) continue; const ux = nx / l, uz = nz / l; let top = -1;
+      for (const q of N) { if (q[3] * ux + q[5] * uz < 0.45) continue; const dx = q[0] - q0[0], dz = q[2] - q0[2], out = dx * ux + dz * uz; if (out < 0.075 && Math.abs(dx * uz - dz * ux) < 0.018 && Math.abs(q[1] - y) < 0.018) top = Math.max(top, out); }
+      const e = (x - q0[0]) * ux + (z - q0[2]) * uz, push = top < 0 ? 0 : e < top + 0.007 ? Math.min(0.07, top + 0.007 - e) : e > top + 0.035 ? -(e - top - 0.02) : 0;
+      D3.set([ux * push, 0, uz * push], i * 3); mag[i] = push;
+    }
+    // a strap moves as one piece, so its edges and its thickness stay as they are
+    const P0 = G.array.slice(); for (let i = 0; i < n; i++) { let m = i, w = 0, ax = 0, ay = 0, az = 0; for (let j = 0; j < n; j++) { const d = (P0[i * 3] - P0[j * 3]) ** 2 + (P0[i * 3 + 1] - P0[j * 3 + 1]) ** 2 + (P0[i * 3 + 2] - P0[j * 3 + 2]) ** 2; if (d < 0.0009) { if (mag[j] > mag[m]) m = j; } if (d < 0.0016) { w++; ax += D3[j * 3]; ay += D3[j * 3 + 1]; az += D3[j * 3 + 2]; } } const u = 0.7; G.setXYZ(i, P0[i * 3] + D3[m * 3] * u + ax / w * (1 - u), P0[i * 3 + 1] + D3[m * 3 + 1] * u + ay / w * (1 - u), P0[i * 3 + 2] + D3[m * 3 + 2] * u + az / w * (1 - u)); }
+    G.needsUpdate = true; s.geometry.computeVertexNormals();
+  }
+  dispose(all) { if (Stage.char.parent === this.group) Stage.char.removeFromParent(); super.dispose(all); }
+}

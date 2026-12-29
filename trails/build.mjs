@@ -1,0 +1,55 @@
+// Builds the preview of Born To Live with the long trails inside: node trails/build.mjs [path to the AppalachianTrail repo]
+// The live game (index.html in the repo root) is only read, never written. The trail's code and pictures stay in their own repo.
+import { createRequire } from 'node:module';
+import { readFileSync as rd, writeFileSync as wr, mkdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { resolve, dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const here = dirname(fileURLToPath(import.meta.url)), root = resolve(here, '..'), at = resolve(process.argv[2] || join(root, '../AppalachianTrail')), out = join(root, 'preview');
+const { build } = createRequire(join(at, 'package.json'))('esbuild'); mkdirSync(out, { recursive: true });
+const swap = (t, a, b) => { if (!(a instanceof RegExp ? a.test(t) : t.includes(a))) throw Error('The trail or the game changed, this is no longer there: ' + String(a).slice(0, 90)); return t.replace(a, typeof b === 'string' ? () => b : b); };
+
+/* ---------- the trail engine, made to run inside the game ---------- */
+const b64 = (f) => rd(join(at, 'data', f)).toString('base64');
+const blobs = 'export default ' + JSON.stringify({ path: b64('path.dat'), nearHead: b64('near.bin'), near: b64('near.dat'), farHead: b64('far.bin'), far: b64('far.dat'), people: b64('people.bin') });
+const { readdirSync } = await import('node:fs'), tiles = ['vista', 'hz'].map((d) => readdirSync(join(at, 'data', d)).map((f) => f.slice(0, -4)).join(' ')).join('|'), assets = JSON.parse(rd(join(at, 'offline.json'), 'utf8')).v;
+const EDIT = {
+  'main.js': (t) => {
+    t = swap(t, "new THREE.WebGLRenderer({ canvas: $('view'), antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: TEST })", 'window.__btl.renderer');
+    t = swap(t, "import { Person } from './people/person.js';", "import { BornPerson as Person } from '@btl/born-person.js';\nimport { bornLook, bornStart } from '@btl/born-hike.js';\nimport '@btl/born-fly.js';");
+    t = swap(t, "|| (PREVIEW && localStorage.getItem('at-hike-v1')) || 'null');", "|| 'null');");                 // a hike of its own, not a copy of the one in the trail game
+    t = swap(t, "if (!S.look) S.look = defaultLook();\n  const spec", 'S.look = bornLook(S.look);\n  const spec');
+    t = swap(t, "if (!TRAILER) wearHiker(S, HERE); S.look = modernise(S.look || defaultLook());", 'bornStart(S); S.look = bornLook(S.look);');
+    t = swap(t, 'function creator(after, tab) {', 'function creator(after, tab) { return window.__btl.home();');                                                                       // the character is made in Born To Live
+    t = swap(t, 'window.__booted = true;\n  requestAnimationFrame((n) => { last = n; frame(n); });', 'window.__booted = true; window.__btl.done(); window.__btl.save = save;\n  requestAnimationFrame((n) => { last = n; frame(n); });');
+    return t;
+  },
+  'util.js': (t) => swap(t, "BASE = PREVIEW ? '../' : ''", 'BASE = window.__btl.base'),
+  'myhiker.js': (t) => swap(t, 'export function wearHiker(S, here) {', 'export function wearHiker(S, here) { return false;'),
+  'flight.js': (t) => swap(t, 'const FLY = {', 'const FLY = { person: { v: 15, top: 92, turn: 1.15, glide: 0.95 },'),
+  'hikers.js': (t) => {
+    t = swap(t, "(isDonor() && KINDS[k].g === 'bird')", "(isDonor() && KINDS[k].g === 'bird' && !KINDS[k].me)");                                // flying as yourself is the developer's; donors keep every bird
+    t = swap(t, "Object.entries(KINDS).filter(([, q]) => q.g === 'bird').map(([k, q])", "Object.entries(KINDS).filter(([, q]) => q.g === 'bird' && !q.me).map(([k, q])");
+    return swap(t, '{ b: S().visit.beast,', "{ b: S().visit.beast === 'person' ? 'eagle' : S().visit.beast,");                                               // the live trail games do not know a flying person: they see an eagle
+  }
+};
+const plug = { name: 'born-to-live', setup(b) {
+  b.onResolve({ filter: /^three$/ }, () => ({ path: join(here, 'src/three-shim.cjs') }));
+  b.onResolve({ filter: /^@at\// }, (a) => ({ path: join(at, 'src', a.path.slice(4)) })); b.onResolve({ filter: /^@btl\// }, (a) => ({ path: join(here, 'src', a.path.slice(5)) }));
+  b.onLoad({ filter: /data[\\/]blobs\.js$/ }, () => ({ contents: blobs, loader: 'js' })); b.onResolve({ filter: /data\/blobs\.js$/ }, () => ({ path: join(at, 'data/blobs.js') }));
+  b.onLoad({ filter: /AppalachianTrail[\\/]src[\\/][a-z]+\.js$/ }, (a) => { const f = EDIT[a.path.split(/[\\/]/).pop()]; return f ? { contents: f(rd(a.path, 'utf8')), loader: 'js' } : undefined; });
+} };
+const made = await build({ entryPoints: [join(at, 'src/main.js')], bundle: true, minify: !process.env.DEV, format: 'iife', write: false, loader: { '.json': 'json' }, legalComments: 'none', plugins: [plug], define: { __PREVIEW__: '"btl"', __OWN__: '[]', __ASSETS__: JSON.stringify(assets), __TILES__: JSON.stringify(tiles) } });
+const js = made.outputFiles[0].text; wr(join(out, 'at.js'), js);
+let page = rd(join(at, 'src/page.html'), 'utf8').replaceAll('%ICONS%', '').replaceAll('%VERSION%', 'preview').replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<link[^>]*>/g, '');
+page = page.replace('</body>', `<style>${rd(join(here, 'src/trail.css'), 'utf8')}</style></body>`); wr(join(out, 'at.html'), page);
+
+/* ---------- the game's own page, with a way in ---------- */
+let game = rd(join(root, 'index.html'), 'utf8');
+game = swap(game, 'if(Act.w>0) Act.wear(this.M,dt);', 'if(Act.w>0) Act.wear(this.M,dt); if(window.__btl?.wear) __btl.wear(this.M,dt);');
+game = swap(game, "const pub=location.hostname==='tonyispht.github.io'||window.__visits; if(!pub) return;", 'return;');       // a preview is nobody's visit
+game = swap(game, '<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">\n<meta name="robots" content="noindex">\n<script>' + rd(join(here, 'src/early.js'), 'utf8') + '</script>');
+game = swap(game, '<title>Born To Live</title>', '<title>Born To Live (trails preview)</title>');
+const stamp = createHash('sha256').update(js).update(page).digest('hex').slice(0, 10), i = game.lastIndexOf('</body>');
+game = game.slice(0, i) + `<script>window.__trailV='${stamp}'; window.__trailDir='preview/'; window.__trailBase='../AppalachianTrail/';</script>\n<script>${rd(join(here, 'src/host.js'), 'utf8')}</script>\n` + game.slice(i);
+wr(join(out, 'index.html'), game); console.log('preview', stamp, (js.length / 1e6).toFixed(1) + ' MB trail', (game.length / 1e6).toFixed(1) + ' MB game', existsSync(join(root, 'preview/at.html')));

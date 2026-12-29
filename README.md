@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 7.4.0
+Version 7.5.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,13 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 7.5
+
+- **A new sky.** Cloud towers on the horizon, heaps overhead that catch the sun and hold blue shade, high combed ice clouds, deeper blue by day and richer color at dusk.
+- **A new beach.** Pale rippled sand with grain and glitter, a wet edge that mirrors the sky, weed left by the tide, softer shade, more palms.
+- **Clearer sea.** Turquoise shallows, deeper blue further out, sun that breaks into sparkles.
+- **A brighter jungle.** Evenings no longer sink into black, colors are fuller and the picture is less dark at its edges.
 
 ## What's new in 7.4
 

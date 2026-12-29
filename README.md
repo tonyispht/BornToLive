@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 7.1.0
+Version 7.2.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,17 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 7.2
+
+- **Characters load without a pause.** Presets that used to lock the screen for up to ten seconds in tests now take well under one or two. Slow phones get relief a little earlier.
+- **The blue lamps.** A mystery to follow: seven old lamps between the trail, the far forest, the cave and the summit, each with its own puzzle and a page of a notebook. How it ends is up to you.
+- **An album, just for fun.** 44 butterflies, moths, shells, stones, records (you can play them) and postcards.
+- **Deeper courses.** After the diploma an advanced course with two new lessons for each of the 91 professions, then a master class with an exam and a masterpiece.
+- **More in every job.** Choose how you work, decide when something comes up in the middle of a shift, win clients who come back, take on commissions.
+- **Businesses that grow.** Moods, pay and training for your people, managers, new offers, second branches, decisions.
+- **Money that comes by itself.** Flats to let, snack machines, things you make once, shares in invented companies. Some of it waits for you when you come back.
+- **Nicer to touch.** Coins fly to your purse, finds sparkle, big moments get confetti. Quiet if your phone asks for less motion.
 
 ## What's new in 7.1
 

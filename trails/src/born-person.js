@@ -8,7 +8,7 @@ import { ATM, atmo } from '@at/sky.js';
 import { Fall } from './born-fall.js';
 
 const H = globalThis.__btl, A = H.app, { Idle, Move, Char, Stage, Human, Poses, S } = A;
-const Q4 = THREE.Quaternion, V3 = THREE.Vector3, M4 = THREE.Matrix4, SIDES = ['L', 'R'], ONE = new Q4();
+const Q4 = THREE.Quaternion, V3 = THREE.Vector3, M4 = THREE.Matrix4, SIDES = ['L', 'R'], ONE = new Q4(), m2 = new M4(), UP = new V3(0, 1, 0);
 let now = null;                                  // whoever is wearing the body at the moment
 export const wearer = () => now;
 
@@ -100,20 +100,39 @@ export class BornPerson extends Person {
     this.height = Char.H; this.fitGear(); this.update(0, {});
   }
   update(dt, st = {}) {
-    super.update(dt, st); if (now !== this || this.lent) return; wear(this, dt, st);
-    // in a fall the poles fly off and the pack goes with the body
-    const F = this.tumble, off = F.on && (F.air > 0.05 || F.lie > 0.05); if (off || this.wasOff) this.ride(off); this.wasOff = off;
+    super.update(dt, st); if (now !== this || this.lent) return; wear(this, dt, st); this.carry(st);
   }
-  ride(on) {
-    for (const m of this.poles?.meshes || []) m.visible = !on && !this.stowed; if (this.straps) this.straps.visible = !on && !this.stowed; const p = this.pack; if (!p) return;
-    if (!on) { if (this.home) { p.matrixAutoUpdate = true; p.position.copy(this.home); p.updateMatrix(); this.home = null; } return; }
-    if (!this.home) this.home = p.position.clone(); p.matrixAutoUpdate = false; const k = Char.k, S1 = B.copy(Idle.M[0]), e = S1.elements, y0 = Stage.char.position.y - this.rig.position.y; e[12] = e[12] * k; e[13] = e[13] * k; e[14] = e[14] * k;
-    // from standing to where the chest is now, in the hiker's own space, as seen from the bone the pack hangs on
-    const up = new M4().makeTranslation(0, y0, 0), dn = new M4().makeTranslation(0, -y0, 0), at = this.piv.spine3, b = this.bones.spine3; b.updateWorldMatrix(true, false); this.rig.updateWorldMatrix(true, false);
-    p.updateMatrix(); p.matrix.compose(this.home, p.quaternion, p.scale).premultiply(new M4().makeTranslation(at.x, at.y, at.z)).premultiply(up.multiply(S1).multiply(dn));
-    // once the hiker lies on the ground the pack has come off and lies beside them
-    const F = this.tumble, w = F.flat * F.flat * (3 - 2 * F.flat); if (w > 0) { p.matrix.decompose(T, pq, D); T.lerp(ax.set(0.72, this.footY + 0.04, -0.35), w); pq.slerp(qq.setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0.35)), w); p.matrix.compose(T, pq, D); }
-    p.matrix.premultiply(this.rig.matrixWorld).premultiply(new M4().copy(b.matrixWorld).invert());
+  // How a part of this body has moved since it stood still, in the hiker's own space (metres, his ground). Everything carried goes by this, never by the
+  // hidden hiker's bones: the body you see rises and sinks a little differently with each step to keep its feet on the ground.
+  moved(k, out = new M4()) { const s = Char.k, y0 = Stage.char.position.y - this.rig.position.y; out.copy(Idle.M[k]); const e = out.elements; e[12] *= s; e[14] *= s; e[13] = e[13] * s + y0 - (e[5] * y0); e[12] -= e[4] * y0; e[14] -= e[6] * y0; return out; }
+  // hang o (which sits on one of the hiker's bones) on part k of the body instead
+  hangOn(o, bone, k, home) { const p = this.piv[bone], b = this.bones[bone]; o.matrixAutoUpdate = false; b.updateWorldMatrix(true, false); o.matrix.compose(home, o.quaternion, o.scale).premultiply(B.makeTranslation(p.x, p.y, p.z)).premultiply(this.moved(k, m2)); return b; }
+  settle(o, b) { o.matrix.premultiply(this.rig.matrixWorld).premultiply(B.copy(b.matrixWorld).invert()); o.matrixWorldNeedsUpdate = true; }
+  carry(st) {
+    const F = this.tumble, off = F.on && (F.air > 0.05 || F.lie > 0.05), p = this.pack; this.rig.updateWorldMatrix(true, false);
+    // in a fall the poles fly off, and once the hiker lies on the ground the pack has come off and lies beside them
+    if (off || this.wasOff) { for (const m of this.poles?.meshes || []) m.visible = !off && !this.stowed; if (this.straps) this.straps.visible = !off && !this.stowed; } this.wasOff = off;
+    if (p && p.parent === this.bones.spine3) { const b = this.hangOn(p, 'spine3', 0, p.position), w = off ? F.flat * F.flat * (3 - 2 * F.flat) : 0; if (w > 0) { p.matrix.decompose(T, pq, D); T.lerp(ax.set(0.72, this.footY + 0.04, -0.35), w); pq.slerp(qq.setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0.35)), w); p.matrix.compose(T, pq, D); } this.settle(p, b); }
+    else if (p && p.parent === this.bones.hips) this.settle(p, this.hangOn(p, 'hips', 31, p.position));
+    if (this.lampOn) this.settle(this.lampOn, this.hangOn(this.lampOn, 'head', 2, this.lampOn.position));
+    this.buckle(); if (!off && !(st.sit || st.squat || st.swim || st.selfie)) this.grip();
+  }
+  // the straps bend with this chest, waist and shoulders
+  buckle() {
+    const s = this.straps; if (!s) return; if (s.userData.own !== this.skeleton) { const L = this.skeleton.bones.map((b) => { const q = new THREE.Bone(); q.name = b.name; q.matrixAutoUpdate = q.matrixWorldAutoUpdate = false; return q; }); s.skeleton = new THREE.Skeleton(L, this.skeleton.boneInverses.map((m) => m.clone())); s.userData.own = this.skeleton; }
+    const C = {}, get = (k) => (C[k] ||= this.moved(k)); for (const q of s.skeleton.bones) {
+      const n = q.name, d = n.slice(-1), v = this.piv[n], w = n === 'spine1' ? 0.35 : n === 'spine2' ? 0.7 : 0, k = /^(spine3|chest|clavicle|neck|head)/.test(n) ? 0 : /^(upperarm|forearm|hand|finger)/.test(n) ? Idle.off[d] : /^(thigh|shin|foot|toes)/.test(n) ? Move.TH[d] : 31;
+      if (w) { const a = get(31).elements, b = get(0).elements, e = q.matrixWorld.elements; for (let i = 0; i < 16; i++) e[i] = a[i] * (1 - w) + b[i] * w; } else q.matrixWorld.copy(get(k));
+      q.matrixWorld.multiply(B.makeTranslation(v.x, v.y, v.z)).premultiply(this.rig.matrixWorld);
+    }
+  }
+  // both hands hold the poles where these hands are; the tips stay where they were planted
+  grip() {
+    const L = this.poles; if (!L || this.stowed) return; SIDES.forEach((s, i) => {
+      const m = L.meshes[i], o = Idle.off[s] + 3; if (!m.visible) return; T.set(0, -L.len, 0).applyQuaternion(m.quaternion).add(m.position);
+      D.copy(Idle.hand[s].W).applyMatrix4(Idle.M[o]).multiplyScalar(Char.k); D.y += Stage.char.position.y; D.add(ax.copy(this.gait.arm[s].grip).applyQuaternion(W['hand.' + s]));
+      m.position.copy(D); m.quaternion.setFromUnitVectors(UP, D.sub(T).normalize());
+    });
   }
   // The pack and its straps were cut for the hiker's body and clothes. Here they are moved to where this body's own back, chest and clothes are
   fitGear() {

@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 7.0.0
+Version 7.1.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,14 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 7.1
+
+- **Rare finds.** Eleven new materials that nobody sells. Six lie only in the deep chambers of the cave, five only in the dangerous part of the forest.
+- **More to make.** A pickaxe, an obsidian knife, an iron axe and spear, a crystal lantern, a snakeskin vest, a storm charm, flares, salve, tea and things to sell.
+- **Traps.** A snare, a box trap, an iron cage and a fish trap. Bait them, go away, and come back when they have sprung. Eat what you catch, or let it go.
+- **Counters.** Crafting and building show what you have and what it takes. Shops show your money, what is missing, and how many you already own.
+- **Fixed.** The creation screen no longer freezes (7.0 only). The bag opens again when you own hiking gear, and the bear spray works.
 
 ## What's new in 7.0
 

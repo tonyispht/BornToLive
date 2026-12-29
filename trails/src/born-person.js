@@ -43,7 +43,7 @@ const asV = (a) => (a.isVector3 ? a : D.set(a[0], a[1], a[2]).clone());
 function follow(P, M, st) {
   const Q = Move.Q, I = Idle.P; if (!Q || !I) return; turned(P); const k = Char.k, h = P.bones.hips, dy = P.piv.hips;
   // hips: turned and moved as the hiker's are, measured in this body's own size
-  const size = Q.leg * k / Math.max(0.3, P.gait.legLen); T.subVectors(h.position, dy).multiplyScalar(size / k); const pc = Q.pc; Idle.place(31, rel('hips', 'spine05'), pc, T.add(pc).clone());
+  const v = P.piv, legs = (P.legs ??= v['thigh.L'].distanceTo(v['shin.L']) + v['shin.L'].distanceTo(v['foot.L'])), size = Math.max(0.8, Math.min(1.25, (Q.L.h.distanceTo(Q.L.kn) + Q.L.kn.distanceTo(Q.L.a)) * k / legs)); T.subVectors(h.position, dy).multiplyScalar(size / k); const pc = Q.pc; Idle.place(31, rel('hips', 'spine05'), pc, T.add(pc).clone());
   hinge(M, 0, rel('chest', 'spine01'), asV(I.chest), 31); hinge(M, 1, rel('neck', 'neck02'), asV(I.neck), 0); hinge(M, 2, rel('head', 'head'), asV(I.head), 1);
   for (const s of SIDES) {
     const a = Idle.hand[s], o = Idle.off[s], q = Q[s];
@@ -56,14 +56,16 @@ function follow(P, M, st) {
     hinge(M, Move.TH[s], rel('thigh.' + s, 'upperleg01.' + s), q.h, 31); hinge(M, Move.SH[s], rel('shin.' + s, 'lowerleg01.' + s), q.kn, Move.TH[s]);
     hinge(M, Move.FT[s], rel('foot.' + s, 'foot.' + s), q.a, Move.SH[s]); hinge(M, Move.TO[s], rel('toes.' + s, 'foot.' + s), q.b, Move.FT[s]);
   }
-  // the lower foot stands exactly as high as the hiker's does
+  // The lower foot stands exactly as high as the hiker's does. Both are measured with the same soles, hung on each one's own ankles, so all that is
+  // corrected is a difference in the length of the legs, and no bounce is added to the walk
   if (!st.swim && !st.air) {
     let theirs = 1e9, ours = 1e9;
     for (const s of SIDES) {
-      const f = P.bones['foot.' + s], t = P.bones['toes.' + s]; for (const [b, n] of [[f, 'foot.'], [t, 'toes.']]) { b.updateWorldMatrix(true, false); T.setFromMatrixPosition(b.matrixWorld); P.rig.worldToLocal(T); const d = P.solePts[n + s]; theirs = Math.min(theirs, ...d.map((v) => D.copy(v).applyQuaternion(W[n + s]).y + T.y)); }
-      const q = Q[s]; for (const [v, m] of [[q.sole[0], Move.FT], [q.sole[1], Move.FT], [q.tip, Move.TO]]) ours = Math.min(ours, T.copy(v).applyMatrix4(M[m[s]]).y);
+      const q = Q[s], f = M[Move.FT[s]].elements, o = M[Move.TO[s]].elements, turn = (e, u, v) => e[1] * (u.x - v.x) + e[5] * (u.y - v.y) + e[9] * (u.z - v.z), ankle = D.copy(q.a).applyMatrix4(M[Move.FT[s]]).y;
+      const low = Math.min(turn(f, q.sole[0], q.a), turn(f, q.sole[1], q.a), turn(f, q.b, q.a) + turn(o, q.tip, q.b)), b = P.bones['foot.' + s]; b.updateWorldMatrix(true, false); T.setFromMatrixPosition(b.matrixWorld); P.rig.worldToLocal(T);
+      theirs = Math.min(theirs, T.y - P.piv['foot.' + s].y + (q.a.y - Move.gy + low) * k); ours = Math.min(ours, ankle + low);
     }
-    const off = (theirs - P.footY) * size / k - (ours - Move.gy); if (Math.abs(off) < 12) for (let i = 0; i < M.length; i++) M[i].elements[13] += off;
+    const off = theirs / k - (ours - Move.gy); if (Math.abs(off) < 12) for (let i = 0; i < M.length; i++) M[i].elements[13] += off;
   }
   // skirts and long coats keep clear of the legs where they are now
   const U = Idle.U, gown = Char.slots.outfit?.hasSkirt || Char.slots.bottom?.hasSkirt; U.uHang.value.set(0, 0, 0, gown ? 2 : 0); U.uKn.value.z = Math.min(1, (st.speed || 0) + (st.sit || 0)); SIDES.forEach((s, i) => { const q = Q[s]; [[q.h, Move.TH], [q.kn, Move.SH], [q.a, Move.FT]].forEach(([v, m], j) => { T.copy(v).applyMatrix4(M[m[s]]); U.uLg.value[i * 3 + j].set(T.x, T.y, T.z, q.rad[j]); }); });
@@ -77,7 +79,10 @@ export function wear(P, dt, st = {}) {
     // hair, beard, skirts and soft parts feel how fast the hiker goes
     Move.speed = Math.min(v, 6) / Char.k; Move.m = Math.min(1, v / 1.2); Move.r = st.run ? 1 : 0; Move.ph = P.gait.phase;
   };
-  if (dt > 0) Idle.step(Math.min(dt, 0.05)); else Idle.write(1, 0); H.wear = null; Move.m = 0; F.after(); F.level(P);
+  if (dt > 0) Idle.step(Math.min(dt, 0.05)); else Idle.write(1, 0); H.wear = null; Move.m = 0;
+  // a hike is long and slow: the beard only sways (the owner's wish, 2026-12-29). In a fall it may fly
+  const calm = F.air > 0.05 ? 1 : st.run ? 0.55 : 0.45; for (const o of Idle.U.uBd.value) o.multiplyScalar(calm);
+  F.after(); F.level(P);
 }
 
 export class BornPerson extends Person {
@@ -85,14 +90,13 @@ export class BornPerson extends Person {
     super(look, { ...opts, res: 128, skinRes: 128, div: 2, skinDiv: 8, once: true });
     this.born = true; this.take();
   }
-  build() { super.build(); this.hush(); this.soles(); if (now === this) { this.height = Char.H; this.fitGear(); } }
+  build() { super.build(); this.hush(); if (now === this) { this.height = Char.H; this.fitGear(); } }
   // everything of the old hiker but the gear stays out of the picture
   hush() {
     const keep = new Set(); for (const g of [this.pack, this.straps, this.lampOn]) g?.traverse((o) => keep.add(o));
     this.rig.traverse((o) => { if (o.isMesh && !keep.has(o)) { o.visible = false; o.castShadow = false; } });
     if (this.phys) this.phys = null;
   }
-  soles() { this.solePts = {}; for (const s of SIDES) { const f = this.piv['foot.' + s], t = this.piv['toes.' + s]; this.solePts['foot.' + s] = [new V3(0, this.footY - f.y, -0.05), new V3(t.x - f.x, this.footY - f.y, t.z - f.z)]; this.solePts['toes.' + s] = [new V3(0, this.footY - t.y, 0.07)]; } }
   take() {
     if (now?.lent) { this.lent = now.lent; now.lent = null; } now = this; if (!Object.keys(REST).length) { if (Poses.now) Poses.leave(); rests(); }
     if (!this.lent) this.group.add(Stage.char); Stage.char.visible = true; Stage.char.traverse((o) => { if (o.isMesh) { for (const m of [].concat(o.material)) join(m); if (o === Char.slots.pack?.group[0]) o.visible = !this.pack; } });

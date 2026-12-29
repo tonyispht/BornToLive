@@ -19,6 +19,7 @@ Owner's wish (2026-12-29): the Appalachian, Pacific Crest, Continental Divide an
 - The trail's pictures and land are loaded from the trail game's own address, so nothing is stored twice. **After every change to the trail game's `assets/` or `data/`, build the preview again.**
 - `src/host.js`: the Trails button, the trailhead, clearing the creator away, and the way home (the page starts afresh, so a phone never holds both worlds).
 - `src/born-person.js`: the trail's hiker gives the movement, pack, poles and lamp and is not drawn; Born To Live's body follows it joint by joint, with its own hair and cloth physics. The pack and straps are moved onto this body and its clothes.
+- `src/born-fall.js`: falls and passing out as in Born To Live (owner's wish), in place of the trail game's stiff roll. The trail still decides when, where and at what cost.
 - `src/born-fly.js`: flying as yourself. Other players see an eagle, since the live games know no flying person.
 - Saves: `at-hike-v1-btl`. The trail games' own saves and shared hiker are not read or changed. The preview counts no visits, sends no stats and posts to no leaderboard.
 

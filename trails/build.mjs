@@ -20,6 +20,8 @@ const EDIT = {
     t = swap(t, "|| (PREVIEW && localStorage.getItem('at-hike-v1')) || 'null');", "|| 'null');");                 // a hike of its own, not a copy of the one in the trail game
     t = swap(t, "if (!S.look) S.look = defaultLook();\n  const spec", 'S.look = bornLook(S.look);\n  const spec');
     t = swap(t, "if (!TRAILER) wearHiker(S, HERE); S.look = modernise(S.look || defaultLook());", 'bornStart(S); S.look = bornLook(S.look);');
+    t = swap(t, 'player.group.rotation.x = fall ? fall.roll : 0;', '');
+    t = swap(t, 'if (third) player.update(dt, { swim:', 'if (third) player.update(dt, { fall, ko: collapsing ? 1 : 0, swim:');                                     // falls as in Born To Live
     t = swap(t, 'function creator(after, tab) {', 'function creator(after, tab) { return window.__btl.home();');                                                                       // the character is made in Born To Live
     t = swap(t, 'window.__booted = true;\n  requestAnimationFrame((n) => { last = n; frame(n); });', 'window.__booted = true; window.__btl.done(); window.__btl.save = save;\n  requestAnimationFrame((n) => { last = n; frame(n); });');
     return t;

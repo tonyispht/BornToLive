@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { Person } from '@at/people/person.js';
 import { ATM, atmo } from '@at/sky.js';
+import { Fall } from './born-fall.js';
 
 const H = globalThis.__btl, A = H.app, { Idle, Move, Char, Stage, Human, Poses, S } = A;
 const Q4 = THREE.Quaternion, V3 = THREE.Vector3, M4 = THREE.Matrix4, SIDES = ['L', 'R'], ONE = new Q4();
@@ -70,13 +71,13 @@ function follow(P, M, st) {
 
 // one frame of Born To Live's body on the hiker P: joints first, then hair, cloth, eyes and breath
 export function wear(P, dt, st = {}) {
-  light(); const v = st.speed || 0; Move.m = 0; Move.p = null; Move.face = Move.to = 0; S.idle = 1;
+  light(); const v = st.speed || 0, F = (P.tumble ??= new Fall()); F.tick(P, dt, st); Move.m = 0; Move.p = null; Move.face = Move.to = 0; S.idle = 1;
   H.wear = (M) => {
-    follow(P, M, st);
+    follow(P, M, st); if (F.on) F.wear(M);
     // hair, beard, skirts and soft parts feel how fast the hiker goes
     Move.speed = Math.min(v, 6) / Char.k; Move.m = Math.min(1, v / 1.2); Move.r = st.run ? 1 : 0; Move.ph = P.gait.phase;
   };
-  if (dt > 0) Idle.step(Math.min(dt, 0.05)); else Idle.write(1, 0); H.wear = null; Move.m = 0;
+  if (dt > 0) Idle.step(Math.min(dt, 0.05)); else Idle.write(1, 0); H.wear = null; Move.m = 0; F.after(); F.level(P);
 }
 
 export class BornPerson extends Person {
@@ -98,7 +99,22 @@ export class BornPerson extends Person {
     for (const o of Char.slots.pack?.group || []) o.visible = !this.pack;
     this.height = Char.H; this.fitGear(); this.update(0, {});
   }
-  update(dt, st = {}) { super.update(dt, st); if (now === this && !this.lent) wear(this, dt, st); }
+  update(dt, st = {}) {
+    super.update(dt, st); if (now !== this || this.lent) return; wear(this, dt, st);
+    // in a fall the poles fly off and the pack goes with the body
+    const F = this.tumble, off = F.on && (F.air > 0.05 || F.lie > 0.05); if (off || this.wasOff) this.ride(off); this.wasOff = off;
+  }
+  ride(on) {
+    for (const m of this.poles?.meshes || []) m.visible = !on && !this.stowed; if (this.straps) this.straps.visible = !on && !this.stowed; const p = this.pack; if (!p) return;
+    if (!on) { if (this.home) { p.matrixAutoUpdate = true; p.position.copy(this.home); p.updateMatrix(); this.home = null; } return; }
+    if (!this.home) this.home = p.position.clone(); p.matrixAutoUpdate = false; const k = Char.k, S1 = B.copy(Idle.M[0]), e = S1.elements, y0 = Stage.char.position.y - this.rig.position.y; e[12] = e[12] * k; e[13] = e[13] * k; e[14] = e[14] * k;
+    // from standing to where the chest is now, in the hiker's own space, as seen from the bone the pack hangs on
+    const up = new M4().makeTranslation(0, y0, 0), dn = new M4().makeTranslation(0, -y0, 0), at = this.piv.spine3, b = this.bones.spine3; b.updateWorldMatrix(true, false); this.rig.updateWorldMatrix(true, false);
+    p.updateMatrix(); p.matrix.compose(this.home, p.quaternion, p.scale).premultiply(new M4().makeTranslation(at.x, at.y, at.z)).premultiply(up.multiply(S1).multiply(dn));
+    // once the hiker lies on the ground the pack has come off and lies beside them
+    const F = this.tumble, w = F.flat * F.flat * (3 - 2 * F.flat); if (w > 0) { p.matrix.decompose(T, pq, D); T.lerp(ax.set(0.72, this.footY + 0.04, -0.35), w); pq.slerp(qq.setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0.35)), w); p.matrix.compose(T, pq, D); }
+    p.matrix.premultiply(this.rig.matrixWorld).premultiply(new M4().copy(b.matrixWorld).invert());
+  }
   // The pack and its straps were cut for the hiker's body and clothes. Here they are moved to where this body's own back, chest and clothes are
   fitGear() {
     if (!this.pack || !this.lay || !Human.P) return; const k = Char.k, y0 = Char.off - this.rig.position.y, L = [], part = Char.part, add = (V, N, n, ref) => { for (let i = 0; i < n; i++) { if (part && (ref ? part[ref[i * 3]] || part[ref[i * 3 + 1]] || part[ref[i * 3 + 2]] : part[i])) continue; const y = V[i * 3 + 1] * k + y0; if (y < this.piv.hips.y - 0.12 || y > this.piv.neck.y + 0.12) continue; L.push([V[i * 3] * k, y, V[i * 3 + 2] * k, N[i * 3], N[i * 3 + 1], N[i * 3 + 2], ref ? 0 : 1]); } };

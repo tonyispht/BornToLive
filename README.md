@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 7.3.0
+Version 7.4.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,16 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 7.4
+
+- **Everything together.** The reef and the deep cave are open in shared games. Players see each other's boats, cars, bikes, animals, diving gear and torches, and can ride along.
+- **Things for two.** One dives while the other watches the depth and breath from above and can bring them up. One holds the light while the other digs out a vein. Blue lamps open for both. Share a meal, or own a business together.
+- **Boats and islands.** Mend the old canoe on the beach or save for a motor boat. Fish further out, set crab pots in deep water, dive over the side, visit Palm Key and light the lamp on Lantern Rock.
+- **An easier start.** New players get one goal at a time, and buttons appear as they are needed. My life now has tabs for everybody.
+- **Chop at your own pace.** Every tap is a swing, as fast or slow as you like. The same goes for building and breaking stone.
+- **Daily missions.** Three a day for those who want them, with a bonus for all three.
+- **Pass out.** Go too long without food and water and you collapse, then wake up drowsy and slow until you eat and drink.
 
 ## What's new in 7.3
 

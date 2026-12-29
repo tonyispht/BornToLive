@@ -1,6 +1,6 @@
 # Born To Live
 
-Version 7.2.0
+Version 7.3.0
 
 A photorealistic character creator that runs in the browser, built for touchscreens in portrait. `index.html` is the game. It fetches the clothes, hair and textures a character needs from `data/`, so it opens quickly. `born-to-live-offline.html` is the same game with everything in one file.
 
@@ -13,6 +13,14 @@ A photorealistic character creator that runs in the browser, built for touchscre
 - Change hair, skin, makeup, tattoos, pose, lighting and backdrop
 - Idle, walk and run animations, with physics for hair, clothing and body
 - Zoom and rotate to see every angle, save characters, and take photos
+
+## What's new in 7.3
+
+- **Under the sea.** Swim out from the beach and snorkel, or hold your breath and dive: seagrass, a coral garden, a wreck with a chest, and the edge of the blue at more than fifty feet. Twelve kinds of fish and larger animals, light nets on the sand, a sea that glows at night.
+- **Freediving.** A breath that grows with practice, ears to equalize, depth and time records.
+- **Spearfishing.** Pole spear or speargun, four kinds to catch. Everything bright and everything big is protected.
+- **Crabs and lobster.** By hand if you move slowly, or with a crab pot in the shallows. Small ones and mothers with eggs go back. Seafood boil, crab cakes and ceviche to cook.
+- **New water.** The sea has real waves, clear shallows, light on the sand and surf that leaves lace behind. Rivers and streams are clearer too.
 
 ## What's new in 7.2
 

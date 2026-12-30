@@ -72,7 +72,12 @@ function footBack(s) {
   delete S.offS; delete S.offT; delete S.offD;
 }
 /* what cannot be walked through, and the floor of a lean-to */
-const OPEN_SHELTERS = { lean: 0.87, smokies: 0.90, shenandoah: 0.87, newengland: 0.62, quarry: 0 };
+const OPEN_SHELTERS = { lean: 0.87, smokies: 0.90, shenandoah: 0.87, newengland: 0.62, quarry: 0, ski: 0.86 };
+// open campsites, and roofs on posts (Florida and the western trails): nothing to bump into but the fire, the tables, the toilet and your own tent
+const BARE = new Set(['camp', 'own', 'box', 'back', 'cg', 'ranch', 'prim', 'rec', 'pavilion']), western = () => !!active.mine && !active.wild;
+const fireAt = () => (active.fire?.parent === active.G ? [active.fire.position.x, active.fire.position.z] : [0.3, active.dims.Dp / 2 + 2.6]);
+const tablesAt = () => (western() ? (active.style === 'cg' ? [[-2.5, 1.5], [4.6, -1.6]] : active.style === 'ranch' ? [[-1.7, -0.3]] : []) : [[-active.dims.W2 / 2 - 1.9, 2.4], ...(/^(rec|pavilion)$/.test(active.style) ? [[-1.4, -0.3], [1.5, -0.3]] : [])]);
+const privyAt = () => { if (!active.privy) return null; const b = active.privy().box; if (!b) return [active.dims.W2 / 2 + 1.6, -2.6]; const v = active.G.worldToLocal(b.clone()); return [v.x, v.z]; };
 function footSolid(x, z) {
   if (Math.hypot(x - foot.lx, z - foot.lz) > 2.5) { foot.lx = x; foot.lz = z; foot.L = world.standing(x, z, 5); }
   for (const q of foot.L) { const r = Math.min(q.r, 0.9) + 0.24, dx = x - q.x, dz = z - q.z, d = Math.hypot(dx, dz); if (d < r && d > 1e-4) { x = q.x + dx / d * r; z = q.z + dz / d * r; } }
@@ -80,9 +85,9 @@ function footSolid(x, z) {
   else if (active?.dims && Math.hypot(x - active.G.position.x, z - active.G.position.z) < 18) {
     const G = active.G, c = Math.cos(G.rotation.y), s = Math.sin(G.rotation.y), wx = x - G.position.x, wz = z - G.position.z; let lx = wx * c - wz * s, lz = wx * s + wz * c; const { W2, Dp } = active.dims, open = OPEN_SHELTERS[active.style], R = 0.3;
     const box = (x0, x1, z0, z1) => { if (lx <= x0 - R || lx >= x1 + R || lz <= z0 - R || lz >= z1 + R) return; const a = lx - x0 + R, b = x1 + R - lx, d = lz - z0 + R, e = z1 + R - lz, m = Math.min(a, b, d, e); if (m === a) lx = x0 - R; else if (m === b) lx = x1 + R; else if (m === d) lz = z0 - R; else lz = z1 + R; };
-    if (open === undefined) box(-W2 / 2, W2 / 2, -Dp / 2, Dp / 2); else { box(-W2 / 2 - 0.1, W2 / 2 + 0.1, -Dp / 2 - 0.12, -Dp / 2 + 0.12); for (const q of [-1, 1]) box(q * W2 / 2 - 0.12, q * W2 / 2 + 0.12, -Dp / 2, Dp / 2); if (active.style === 'quarry') for (const q of [-1.7, 1.7]) box(q - 0.1, q + 0.1, -Dp / 2, Dp / 2); }
-    box(-W2 / 2 - 1.9 - 0.75, -W2 / 2 - 1.9 + 0.75, 2.4 - 0.9, 2.4 + 0.9); box(-W2 / 2 - 2.1, -W2 / 2 - 1.7, -2.1, -1.3); if (active.privy) box(W2 / 2 + 0.9, W2 / 2 + 2.3, -3.3, -1.9);
-    { const fz = Dp / 2 + 2.6, dx = lx - 0.3, dz = lz - fz, d = Math.hypot(dx, dz); if (d < 0.75 && d > 1e-4) { lx = 0.3 + dx / d * 0.75; lz = fz + dz / d * 0.75; } }
+    if (BARE.has(active.style)) { if (western() && active.mine.visible) { const m = active.mine.position, dx = lx - m.x, dz = lz - m.z, d = Math.hypot(dx, dz); if (d < 1.35 && d > 1e-4) { lx = m.x + dx / d * 1.35; lz = m.z + dz / d * 1.35; } } } else if (open === undefined) box(-W2 / 2, W2 / 2, -Dp / 2, Dp / 2); else { box(-W2 / 2 - 0.1, W2 / 2 + 0.1, -Dp / 2 - 0.12, -Dp / 2 + 0.12); for (const q of [-1, 1]) box(q * W2 / 2 - 0.12, q * W2 / 2 + 0.12, -Dp / 2, Dp / 2); if (active.style === 'quarry') for (const q of [-1.7, 1.7]) box(q - 0.1, q + 0.1, -Dp / 2, Dp / 2); }
+    for (const [x, z] of tablesAt()) box(x - 0.75, x + 0.75, z - 0.9, z + 0.9); if (!western()) box(-W2 / 2 - 2.1, -W2 / 2 - 1.7, -2.1, -1.3); { const p = privyAt(), q = active.style === 'cg' ? 1.25 : 0.7; if (p) box(p[0] - q, p[0] + q, p[1] - q, p[1] + q); }
+    { const [fx, fz] = fireAt(), dx = lx - fx, dz = lz - fz, d = Math.hypot(dx, dz); if (d < 0.75 && d > 1e-4) { lx = fx + dx / d * 0.75; lz = fz + dz / d * 0.75; } }
     x = G.position.x + lx * c + lz * s; z = G.position.z - lx * s + lz * c;
   }
   return [x, z];
@@ -97,7 +102,7 @@ function footFloor() {
 }
 /* the way back to the camp or shelter panel */
 const pill = document.createElement('button'); pill.id = 'campPill'; pill.type = 'button'; pill.innerHTML = '🏕️<small>Camp</small>'; pill.hidden = true; $('stBack').innerHTML = '↩<small>Trail</small>'; $('stBack').title = 'Back to the trail'; { const col = $('stBack').parentElement.querySelector('.stcol'); col.prepend(pill, $('stBack')); }
-function campPill(ok) { let on = ok && active && !trail.townHere() && (active.wild || active.s !== undefined); if (on) { const c = campAt(); on = Math.hypot(P.x - c.x, P.z - c.z) < (active.wild ? 20 : 22) && (active.wild || !walking || foot.mine); } if (pill.hidden === !on) { if (on && pill.of !== active) { pill.of = active; pill.innerHTML = '🏕️<small>' + (active.wild ? 'Camp' : 'Shelter') + '</small>'; pill.title = active.wild ? 'Your camp' : active.data.n; } return; } pill.hidden = !on; if (on) { pill.of = active; pill.innerHTML = '🏕️<small>' + (active.wild ? 'Camp' : 'Shelter') + '</small>'; pill.title = active.wild ? 'Your camp' : active.data.n; } }
+function campPill(ok) { let on = ok && active && !trail.townHere() && (active.wild || active.s !== undefined); if (on) { const c = campAt(); on = Math.hypot(P.x - c.x, P.z - c.z) < (active.wild ? 20 : 22) && (active.wild || !walking || foot.mine); } if (pill.hidden === !on) { if (on && pill.of !== active) { pill.of = active; pill.innerHTML = '🏕️<small>' + (active.wild || BARE.has(active.style) ? 'Camp' : 'Shelter') + '</small>'; pill.title = active.wild ? 'Your camp' : active.data.n; } return; } pill.hidden = !on; if (on) { pill.of = active; pill.innerHTML = '🏕️<small>' + (active.wild || BARE.has(active.style) ? 'Camp' : 'Shelter') + '</small>'; pill.title = active.wild ? 'Your camp' : active.data.n; } }
 pill.onclick = () => { if (mode !== 'hike' || !active) return; setWalking(false); foot.off(); if (foot.mine) running = !!foot.keepRun; foot.mine = false; foot.camp = active; mode = 'arrive'; $('bottom').style.visibility = 'hidden'; if (!active.wild && !S.visited.includes(active.data.m)) { S.visited.push(active.data.m); trail.note('Reached ' + active.data.n + '.'); } arrivePanel(); show('arrive'); };
 /* tap what stands there: the shelter, the privy, the fire, the picnic table, your own bed */
 const TAPS = {
@@ -112,7 +117,7 @@ function footTap() {
   if (!active) return false; const c = campAt(); if (Math.hypot(c.x - P.x, c.z - P.z) > 40) return false;
   const B = (x0, y0, z0, x1, y1, z1) => new THREE.Box3(new THREE.Vector3(x0, y0, z0), new THREE.Vector3(x1, y1, z1)), L = []; let q = R;
   if (active.wild) { const y = groundH(c.x, c.z), f = active.fire.position; L.push(['bed', B(c.x - 1.3, y, c.z - 1.3, c.x + 1.3, y + 1.6, c.z + 1.3)], ['fire', B(f.x - 0.8, f.y - 0.2, f.z - 0.8, f.x + 0.8, f.y + 1, f.z + 0.8)]); }
-  else if (active.dims) { const { W2, Dp } = active.dims, tx = -W2 / 2 - 1.9; active.G.updateMatrixWorld(true); q = R.clone().applyMatrix4(new THREE.Matrix4().copy(active.G.matrixWorld).invert()); L.push(['bed', B(-W2 / 2 - 0.3, 0, -Dp / 2 - 0.3, W2 / 2 + 0.3, 3.2, Dp / 2 + 0.3)], ['fire', B(-0.5, -0.2, Dp / 2 + 1.8, 1.1, 1, Dp / 2 + 3.4)], ['table', B(tx - 0.9, 0, 1.4, tx + 0.9, 1, 3.4)]); if (active.privy) L.push(['privy', B(W2 / 2 + 0.7, 0, -3.5, W2 / 2 + 2.5, 2.8, -1.7)]); }
+  else if (active.dims) { const { W2, Dp } = active.dims, [fx, fz] = fireAt(), pv = privyAt(); active.G.updateMatrixWorld(true); q = R.clone().applyMatrix4(new THREE.Matrix4().copy(active.G.matrixWorld).invert()); if (!BARE.has(active.style)) L.push(['bed', B(-W2 / 2 - 0.3, 0, -Dp / 2 - 0.3, W2 / 2 + 0.3, 3.2, Dp / 2 + 0.3)]); else if (western() && active.mine.visible) { const m = active.mine.position; L.push(['bed', B(m.x - 1.4, m.y - 0.3, m.z - 1.4, m.x + 1.4, m.y + 1.5, m.z + 1.4)]); } L.push(['fire', B(fx - 0.8, -0.2, fz - 0.8, fx + 0.8, 1, fz + 0.8)]); for (const [x, z] of tablesAt()) L.push(['table', B(x - 0.9, 0, z - 1, x + 0.9, 1, z + 1)]); if (pv) L.push(['privy', B(pv[0] - 0.95, 0, pv[1] - 0.95, pv[0] + 0.95, 2.8, pv[1] + 0.95)]); }
   let k = null, bd = 1e9; const v = new THREE.Vector3(); for (const [n, b] of L) if (q.intersectBox(b, v)) { const d = v.distanceTo(q.origin); if (d < bd) { bd = d; k = n; } }
   if (!k) return false;
   setWalking(false); foot.off(); if (foot.mine) running = !!foot.keepRun; foot.mine = false; foot.camp = active; if (!roam) { foot.told = 1; startRoam(heading); if (roam) { roam.d = 0; roam.free = true; } }
@@ -127,7 +132,7 @@ function stroll() {
 `;
 export const walk = (swap) => ({
   'main.js': (t) => {
-    t = swap(t, '// phones make no click for a second finger while the first is held down', CODE + '\n// phones make no click for a second finger while the first is held down');
+    t = swap(t, '// phones make no click for a second finger while the first is held down', (/\bclean = /.test(t) ? '' : 'const clean = false;          // this game has no clean screen for filming\n') + CODE + '\n// phones make no click for a second finger while the first is held down');
     t = swap(t, "  if (mode === 'hike' && !fall) {\n    const st = flight.air ? 0 : steerIn();\n", "  footTick(dt); footFloor();\n  if (mode === 'hike' && !fall) {\n    const st = flight.air || !(steerL || steerR) ? 0 : steerIn();\n");
     // the camera keeps its own direction while the stick leads
     t = swap(t, 'const want = fall ? fall.yaw : roam ? roam.yaw : dirAt(S.s);', 'const want = fall ? fall.yaw : roam ? (roam.free && !flight.air && !foot.swing ? heading : roam.yaw) : dirAt(S.s), was = heading;');
@@ -150,8 +155,8 @@ export const walk = (swap) => ({
     t = swap(t, 'setWalking(false); noRoam(); S.s = s;', 'setWalking(false); noRoam(); delete S.offS; delete S.owe; S.s = s;');
     t = swap(t, '  S.back = !S.back;\n  const d = dir();', '  S.back = !S.back; delete S.owe;\n  const d = dir();');
     t = swap(t, 'if (n.d < 0.9 && !steerIn() && roam.t > 1.5) endRoam(n);', 'if (n.d < 0.9 && !foot.mine && !roam.free && !steerL && !steerR && roam.t > 1.5) endRoam(n);');
-    t = swap(t, '  if (!afloat && drop1 > 1 && drop4 > 4.3) return startFall(fx, fz, h0);', "  if (!afloat && drop1 > 1 && drop4 > 4.3 && foot.mine && foot.s < 0.5) { foot.mine = false; running = !!foot.keepRun; setWalking(false); if (t - foot.edge > 3) { foot.edge = t; toast('⚠️ Cliff edge', 'one more step and you fall', 3); } return; }\n  if (!afloat && drop1 > 1 && drop4 > 4.3) return startFall(fx, fz, h0);");
-    t = swap(t, "cineK = 0; toast(why || (inDamascus(mile()) ? 'Exploring Damascus' : 'Off the trail'), 'steer ◀ ▶ to explore · ↩ Trail leads you back', 5);", "cineK = 0; if (why || !foot.told) { toast(why || (inDamascus(mile()) ? 'Exploring Damascus' : 'Walk anywhere you like'), '▶ Walk or ↩ Trail brings you back to the path', 5); if (!why) foot.told = 1; }");
+    t = swap(t, /  if \(!afloat && drop1 > [\d.]+ && drop4 > [\d.]+\) return startFall\(fx, fz, h0\);/, "  if (!afloat && drop1 > 1 && drop4 > 4.3 && foot.mine && foot.s < 0.5) { foot.mine = false; running = !!foot.keepRun; setWalking(false); if (t - foot.edge > 3) { foot.edge = t; toast('⚠️ Cliff edge', 'one more step and you fall', 3); } return; }\n  if (!afloat && drop1 > 1 && drop4 > 4.3) return startFall(fx, fz, h0);");
+    t = swap(t, /cineK = 0; toast\(why \|\| [^\n]*?'steer ◀ ▶ to explore · ↩ Trail leads you back', 5\);/, "cineK = 0; if (why || !foot.told) { toast(why || 'Walk anywhere you like', '▶ Walk or ↩ Trail brings you back to the path', 5); if (!why) foot.told = 1; }");
     // far from the path on foot is fine now, not only for birds
     t = swap(t, 'if (roam && farOut && !bird) return backToPath(); if (!roam || !bird) { farOut = 0; return; }', 'if (!roam) { farOut = 0; return; }');
     // the Walk button is the auto walk: from the woods it finds the path first
@@ -166,7 +171,7 @@ export const walk = (swap) => ({
     t = swap(t, "if (roam) { const n = nearest(roam.x, roam.z, 400); $('next')", "if (roam && !(roam.free && (roam.d ?? 9) < 2.5)) { const n = nearest(roam.x, roam.z, 400); $('next')");
     // walking by the stick is no reason not to turn into an animal, visit somebody or tap a hiker
     t = swap(t, "canGo: () => !camp && !S.fest && (!roam || birdNow()) && (mode", "canGo: () => !camp && !S.fest && !fall && !rescue && !bath && !townWalk && (mode");
-    t = swap(t, 'if (!beastNow() && !watchNow() && !roam) { {', 'if (!beastNow() && !watchNow() && nearPath()) { {');
+    t = swap(t, /if \(!beastNow\(\) && !watchNow\(\) && !roam\) \{/g, 'if (!beastNow() && !watchNow() && nearPath()) {');
     // people and animals are there beside the path too, however you walk
     t = swap(t, "(mode === 'hike' || mode === 'event') && !roam && !fall", "(mode === 'hike' || mode === 'event') && nearPath() && !fall");
     t = swap(t, "started && mode === 'hike' && !roam && !trailerOn", "started && mode === 'hike' && nearPath() && !trailerOn");
@@ -175,6 +180,6 @@ export const walk = (swap) => ({
     t = swap(t, "(e.code === 'KeyR' || e.code === 'ShiftLeft') && !e.repeat && mode", "e.code === 'KeyR' && !e.repeat && mode");
     return swap(t, "'leave the trail with ◀ ▶ and look around'", "'walk a little way off the trail and look around'");
   },
-  'tutorial.js': (t) => { t = swap(t, "at: ['#stL', '#stR', '#bathBtn'], say: `Hold ◀ or ▶ to step off the trail and explore the woods. A <b>↩ Trail</b> button brings you back.", "at: ['#stick', '#bathBtn'], say: `The stick in the middle walks you anywhere you like, on the trail or off it. <b>▶ Walk</b> is the auto walk: it follows the trail, and finds the way back to it from the woods."); return swap(t, "${k('Keys: A D')}", "${k('Keys: W A S D')}"); }
+  'tutorial.js': (t) => { t = swap(t, /at: \['#stL', '#stR', '#bathBtn'\], say: `Hold ◀ or ▶ to step off the trail and explore(?: the woods)?\. A <b>↩ Trail<\/b> button brings you back\./, "at: ['#stick', '#bathBtn'], say: `The stick in the middle walks you anywhere you like, on the trail or off it. <b>▶ Walk</b> is the auto walk: it follows the trail, and finds the way back to it from the woods."); return swap(t, "${k('Keys: A D')}", "${k('Keys: W A S D')}"); }
 });
-export const walkPage = (swap, p) => { p = swap(p, 'Keys: W or Space walk, R or Shift run, S or ↓ turn around, A D steer off the trail,', 'Keys: W A S D walk anywhere, Space auto walk on the trail, hold Shift to run and tap it twice to sprint, R auto run, ↓ turn around,'); return swap(p, 'Hold ◀ ▶ to leave the trail and explore the woods; watch out for cliffs.', 'The stick walks you anywhere, on or off the trail; watch out for cliffs. ▶ Walk follows the trail by itself.'); };
+export const walkPage = (swap, p) => { p = swap(p, 'Keys: W or Space walk, R or Shift run, S or ↓ turn around, A D steer off the trail,', 'Keys: W A S D walk anywhere, Space auto walk on the trail, hold Shift to run and tap it twice to sprint, R auto run, ↓ turn around,'); return p.replace(/Hold ◀ ▶ to leave the trail and explore[^.;]*[.;][^.<]*(?:cliffs|gators|edge)[^.<]*\./, 'The stick walks you anywhere, on or off the trail; watch out for cliffs. ▶ Walk follows the trail by itself.'); };

@@ -61,8 +61,10 @@ export const beauty = (swap) => ({
     t = swap(t, '(0.055 + 0.10*wrap + (0.34 + 0.12*uUltra)*back*back*back)', '(0.10 + 0.16*wrap + (0.46 + 0.10*uUltra)*back*back*back)');
     t = swap(t, "'#include <color_fragment>' + SEASON(season))", "'#include <color_fragment>' + SEASON(season) + ' { float g0 = (1.0-uFall)*(1.0-uBare)*(1.0-uSnow); diffuseColor.rgb *= mix(vec3(1.0), vec3(0.86,1.16,0.74), 0.5*g0*step(diffuseColor.r, diffuseColor.g*1.12)); }')");
     // the forest floor: calmer, darker leaf litter, and green running through it while things grow
-    t = swap(t, 'lit *= 0.74 + 0.5*gn(w*0.19+2.0);', 'float g0 = (1.0-uFall)*(1.0-uBare)*(1.0-uSnow); { float ll = dot(lit, vec3(0.3,0.59,0.11)); lit = mix(lit, mix(vec3(ll), lit, 0.62)*vec3(1.0,0.93,0.80), 0.85*g0); } lit *= 0.74 + 0.5*gn(w*0.19+2.0);');
-    t = swap(t, 'lay(g, gNr, moss*(0.7+0.5*n2), mossN, wm*0.85);', 'lay(g, gNr, moss*(0.7+0.5*n2), mossN, wm*0.85); { float gc = g0*(1.0-em)*smoothstep(0.40,0.60, gn(w*0.23+4.0)*0.55 + gn(w*0.83+9.0)*0.30 + gn(w*3.7)*0.15); vec3 herb = moss*vec3(0.80,1.22,0.52)*(0.75+0.8*gn(w*5.1)); lay(g, gNr, herb, mossN, gc*0.80); }');
+    // (the western trails have a ground of their own, desert to alpine: that stays as it is)
+    if (t.includes('lit *= 0.74 + 0.5*gn(w*0.19+2.0);')) { t = swap(t, 'lit *= 0.74 + 0.5*gn(w*0.19+2.0);', 'float g0 = (1.0-uFall)*(1.0-uBare)*(1.0-uSnow); { float ll = dot(lit, vec3(0.3,0.59,0.11)); lit = mix(lit, mix(vec3(ll), lit, 0.62)*vec3(1.0,0.93,0.80), 0.85*g0); } lit *= 0.74 + 0.5*gn(w*0.19+2.0);');
+    t = swap(t, 'lay(g, gNr, moss*(0.7+0.5*n2), mossN, wm*0.85);', 'lay(g, gNr, moss*(0.7+0.5*n2), mossN, wm*0.85); { float gc = g0*(1.0-em)*smoothstep(0.40,0.60, gn(w*0.23+4.0)*0.55 + gn(w*0.83+9.0)*0.30 + gn(w*3.7)*0.15); vec3 herb = moss*vec3(0.80,1.22,0.52)*(0.75+0.8*gn(w*5.1)); lay(g, gNr, herb, mossN, gc*0.80); }'); }
+    if (!/float em\b/.test(t)) t = t.replace('g0*(1.0-em)*smoothstep', 'g0*smoothstep');          // only the A.T. has the moss forest of the high Smokies
     return t;
   }
 });

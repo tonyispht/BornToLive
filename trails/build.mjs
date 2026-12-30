@@ -1,25 +1,29 @@
-// Builds the preview of Born To Live with the long trails inside: node trails/build.mjs [path to the AppalachianTrail repo]
+// Builds the preview of Born To Live with the long trails inside: node trails/build.mjs [path to the AppalachianTrail repo]. The PCT, CDT and FloridaTrail repos lie beside it
 // The live game (index.html in the repo root) is only read, never written. The trail's code and pictures stay in their own repo.
 import { createRequire } from 'node:module';
-import { readFileSync as rd, writeFileSync as wr, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync as rd, writeFileSync as wr, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-const here = dirname(fileURLToPath(import.meta.url)), root = resolve(here, '..'), at = resolve(process.argv[2] || join(root, '../AppalachianTrail')), out = join(root, 'preview');
+const here = dirname(fileURLToPath(import.meta.url)), root = resolve(here, '..'), root0 = resolve(process.argv[2] || join(root, '../AppalachianTrail')), out = join(root, 'preview');
 import { beauty } from './beauty.mjs';
 import { walk, walkPage } from './walk.mjs';
-const { build } = createRequire(join(at, 'package.json'))('esbuild'); mkdirSync(out, { recursive: true });
+const { build } = createRequire(join(root0, 'package.json'))('esbuild'); mkdirSync(out, { recursive: true });
 const swap = (t, a, b) => { if (!(a instanceof RegExp ? a.test(t) : t.includes(a))) throw Error('The trail or the game changed, this is no longer there: ' + String(a).slice(0, 90)); return t.replace(a, typeof b === 'string' ? () => b : b); };
 
 /* ---------- the trail engine, made to run inside the game ---------- */
+const TRAILS = { at: ['AppalachianTrail', ['vista', 'hz'], { path: 'path.dat', nearHead: 'near.bin', near: 'near.dat', farHead: 'far.bin', far: 'far.dat', people: 'people.bin' }], pct: ['PCT', ['far', 'hz'], { path: 'path.dat', people: 'people.bin' }], cdt: ['CDT', ['far', 'hz'], { path: 'path.dat', people: 'people.bin' }],
+  ft: ['FloridaTrail', [], { path: 'path.dat', nearHead: 'near.bin', near: 'near.dat', farHead: 'far.bin', far: 'far.dat', people: 'people.bin', habHead: 'hab.bin', farHab: 'farhab.dat' }] };
+const ONLY = process.env.ONLY?.split(',');          // ONLY=at,pct builds just these (the others stay as they were built last)
+const parts = []; for (const [ID, [repo, tileDirs, BL]] of Object.entries(TRAILS)) { const at = resolve(root0, '..', repo); if (ONLY && !ONLY.includes(ID)) { parts.push(rd(join(out, ID + '.js')), rd(join(out, ID + '.html'))); continue; }
 const b64 = (f) => rd(join(at, 'data', f)).toString('base64');
-const blobs = 'export default ' + JSON.stringify({ path: b64('path.dat'), nearHead: b64('near.bin'), near: b64('near.dat'), farHead: b64('far.bin'), far: b64('far.dat'), people: b64('people.bin') });
-const { readdirSync } = await import('node:fs'), tiles = ['vista', 'hz'].map((d) => readdirSync(join(at, 'data', d)).map((f) => f.slice(0, -4)).join(' ')).join('|'), assets = JSON.parse(rd(join(at, 'offline.json'), 'utf8')).v;
+const blobs = 'export default ' + JSON.stringify(Object.fromEntries(Object.entries(BL).map(([k, f]) => [k, b64(f)])));
+const tiles = tileDirs.map((d) => readdirSync(join(at, 'data', d)).map((f) => f.slice(0, -4)).join(' ')).join('|'), assets = JSON.parse(rd(join(at, 'offline.json'), 'utf8')).v;
 const EDIT = {
   'main.js': (t) => {
     t = swap(t, "new THREE.WebGLRenderer({ canvas: $('view'), antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: TEST })", 'window.__btl.renderer');
     t = swap(t, "import { Person } from './people/person.js';", "import { BornPerson as Person } from '@btl/born-person.js';\nimport { bornLook, bornStart } from '@btl/born-hike.js';\nimport '@btl/born-fly.js';");
-    t = swap(t, "|| (PREVIEW && localStorage.getItem('at-hike-v1')) || 'null');", "|| 'null');");                 // a hike of its own, not a copy of the one in the trail game
+    t = swap(t, /\|\| \(PREVIEW && localStorage\.getItem\((?:'\w+-hike-v1'|KEY \+ 'hike-v1')\)\) \|\| 'null'\);/, "|| 'null');");                 // a hike of its own, not a copy of the one in the trail game
     t = swap(t, "if (!S.look) S.look = defaultLook();\n  const spec", 'S.look = bornLook(S.look);\n  const spec');
     t = swap(t, "if (!TRAILER) wearHiker(S, HERE); S.look = modernise(S.look || defaultLook());", 'bornStart(S); S.look = bornLook(S.look);');
     t = swap(t, 'player.group.rotation.x = fall ? fall.roll : 0;', '');
@@ -37,8 +41,8 @@ const EDIT = {
     t = swap(t, '<p id="su_warn" class="warn"></p>', '${bornPacked()}<p id="su_warn" class="warn"></p>');
     return swap(t, "lockMode === 'challenge' ? 'Plan your real hike'", "lockMode === 'challenge' ? (window.__btl.start === 'scratch' ? 'Plan your hike from scratch' : 'Plan your real hike')");
   },
-  'gearui.js': (t) => { t = swap(t, 'onClose, msg, mode } = {}) {\n', 'onClose, msg, mode } = {}) {\n  if (S.scratch && days === undefined) return bornPack(S, open, { onClose, msg });\n'); return swap(t, 'import ', "import { bornPack } from '@btl/born-hike.js';\nimport "); },
-  'util.js': (t) => swap(t, "BASE = PREVIEW ? '../' : ''", 'BASE = window.__btl.base'),
+  'gearui.js': (t) => { t = swap(t, /onClose, msg(, mode)? \} = \{\}\) \{\n/, (m) => m + '  if (S.scratch && days === undefined) return bornPack(S, open, { onClose, msg });\n'); return swap(t, 'import ', "import { bornPack } from '@btl/born-hike.js';\nimport "); },
+  'util.js': (t) => { t = swap(t, "BASE = PREVIEW ? '../' : ''", 'BASE = window.__btl.base'); return ID === 'at' ? t : swap(t, "KEYX = PREVIEW ? '-preview' : ''", "KEYX = '-btl'"); },
   'myhiker.js': (t) => swap(t, 'export function wearHiker(S, here) {', 'export function wearHiker(S, here) { return false;'),
   'flight.js': (t) => swap(t, 'const FLY = {', 'const FLY = { person: { v: 15, top: 92, turn: 1.15, glide: 0.95 },'),
   'hikers.js': (t) => {
@@ -52,14 +56,15 @@ const plug = { name: 'born-to-live', setup(b) {
   b.onResolve({ filter: /^three$/ }, () => ({ path: join(here, 'src/three-shim.cjs') }));
   b.onResolve({ filter: /^@at\// }, (a) => ({ path: join(at, 'src', a.path.slice(4)) })); b.onResolve({ filter: /^@btl\// }, (a) => ({ path: join(here, 'src', a.path.slice(5)) }));
   b.onLoad({ filter: /data[\\/]blobs\.js$/ }, () => ({ contents: blobs, loader: 'js' })); b.onResolve({ filter: /data\/blobs\.js$/ }, () => ({ path: join(at, 'data/blobs.js') }));
-  b.onLoad({ filter: /AppalachianTrail[\\/]src[\\/][a-z]+\.js$/ }, (a) => { const f = EDIT[a.path.split(/[\\/]/).pop()]; return f ? { contents: f(rd(a.path, 'utf8')), loader: 'js' } : undefined; });
+  b.onLoad({ filter: new RegExp(repo + '[\\\\/]src[\\\\/][a-z]+\\.js$') }, (a) => { const f = EDIT[a.path.split(/[\\/]/).pop()]; return f ? { contents: f(rd(a.path, 'utf8')), loader: 'js' } : undefined; });
 } };
 const made = await build({ entryPoints: [join(at, 'src/main.js')], bundle: true, minify: !process.env.DEV, format: 'iife', write: false, loader: { '.json': 'json' }, legalComments: 'none', plugins: [plug], define: { __PREVIEW__: '"btl"', __OWN__: '[]', __ASSETS__: JSON.stringify(assets), __TILES__: JSON.stringify(tiles) } });
-const js = made.outputFiles[0].text; wr(join(out, 'at.js'), js);
-let page = rd(join(at, 'src/page.html'), 'utf8').replaceAll('%ICONS%', '').replaceAll('%VERSION%', 'preview').replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<link[^>]*>/g, '');
+const js = made.outputFiles[0].text; wr(join(out, ID + '.js'), js);
+let page = rd(join(at, 'src/page.html'), 'utf8'); if (existsSync(join(at, 'src/trail/page.json'))) { const T = JSON.parse(rd(join(at, 'src/trail/page.json'), 'utf8')); page = page.replace(/%(NAME|SHORT|TITLE|SOUTH|NORTH|TOTAL|HARD|BLURB|CREDITS|DESC)%/g, (_, k) => T[k]); }
+page = page.replaceAll('%ICONS%', '').replaceAll('%VERSION%', 'preview').replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<link[^>]*>/g, '');
 page = walkPage(swap, page); page = swap(page, '<button id="lunchMenu">', '<button id="btlGo"><i>🏠</i>Go home</button>\n      <button id="lunchMenu">');
 page = swap(page, '<button class="mX" data-close', '<button id="btlHikers" type="button">\u2190 My hikers</button><button class="mX" data-close');      // back to the character screen (owner, 2026-12-29)
-page = page.replace('</body>', `<style>${rd(join(here, 'src/trail.css'), 'utf8')}</style></body>`); wr(join(out, 'at.html'), page);
+page = page.replace('</body>', `<style>${rd(join(here, 'src/trail.css'), 'utf8')}</style></body>`); wr(join(out, ID + '.html'), page); parts.push(js, page); console.log(ID, (js.length / 1e6).toFixed(1) + ' MB'); }
 
 /* ---------- the game's own page, with a way in ---------- */
 let game = rd(join(root, 'index.html'), 'utf8');
@@ -71,7 +76,7 @@ game = swap(game, '<title>Born To Live</title>', '<title>Born To Live (trails pr
 game = swap(game, "depot:['Quick Post','market','post'],", "depot:['Quick Post','market','post'],outfit:['Long Trail Outfitters','market','outfit'],resupply:['The Resupply','market','resupply'],");
 game = swap(game, "const Look={\n", "const Look={\n  outfit:[[C_.pin,1],[C_.gn.map(q=>q*.75),14],[1,.86,.62],1.1,[1,.62,.2]], resupply:[[C_.te,13],[C_.pin,14],[1,.90,.70],1.15,[.6,1,.35]],\n");
 game = swap(game, "const Fit={\n", rd(join(here, 'src/shops.js'), 'utf8') + "const Fit={\n  ...TrailFit,\n");
-game = swap(game, "K:{town:'btl.town',jungle:'btl.jungle',camp:'btl.camp'}", "K:{town:'btl.town',jungle:'btl.jungle',camp:'btl.camp',hike:'btl.hike',at:'at-hike-v1-btl',shots:'at-hike-photos-btl'}");      // hikes and gear belong to the character, like the rest of their life
+game = swap(game, "K:{town:'btl.town',jungle:'btl.jungle',camp:'btl.camp'}", "K:{town:'btl.town',jungle:'btl.jungle',camp:'btl.camp',hike:'btl.hike',at:'at-hike-v1-btl',shots:'at-hike-photos-btl',pct:'pct-hike-v1-btl',pctp:'pct-hike-photos-btl',cdt:'cdt-hike-v1-btl',cdtp:'cdt-hike-photos-btl',ft:'ft-hike-v1-btl',ftp:'ft-hike-photos-btl'}");      // hikes and gear belong to the character, like the rest of their life
 game = swap(game, "Everyone who walks into the jungle needs a name.", 'Every hiker needs a name.'); game = swap(game, "'Go to the lounge':'Begin adventure'", "'Go to the lounge':'Ready to go'");
 game = swap(game, "['Save them here','The bookmark keeps this character. Every saved character lives a life of their own.','#bSave']", "['Your hikers','The bookmark keeps this hiker and shows everybody you have made. Each one lives a life of their own.','#bSave']");
 game = swap(game, "['Ready?','This takes you into the world, and later back to where you left off.','#go']", "['Ready?','This takes you to the trails, and later back to where you left off.','#goTrail']");
@@ -98,14 +103,15 @@ game = swap(game, "if(L.length>=24){ UI.toast('24 characters is the most. Delete
 // a look at the pet instead of the bust (owner, 2026-12-29)
 game = swap(game, "['full','Full'],['bust','Bust'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back']]", "['full','Full'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back'],['pet','Pet']]");
 game = swap(game, "const on=UI.tab==='pet'&&", "const on=(UI.tab==='pet'||Cam.view==='pet')&&");
-const G = await build({ entryPoints: [join(at, 'src/gear.js')], bundle: true, format: 'esm', write: false, plugins: [plug] }).then((r) => import('data:text/javascript;base64,' + Buffer.from(r.outputFiles[0].text).toString('base64')));
+// the shops sell what any of the four trails asks for: the CDT's list has it all (umbrella, ice axe, bear spray)
+const G = await build({ entryPoints: [resolve(root0, '../CDT/src/gear.js')], bundle: true, format: 'esm', write: false, define: { __PREVIEW__: 'true', __ASSETS__: '""' } }).then((r) => import('data:text/javascript;base64,' + Buffer.from(r.outputFiles[0].text).toString('base64')));
 const kit = (k) => { const s = { food: 0, water: 0 }; G.preset(s, k); return G.ITEMS.filter((i) => s.gear[i.id].on).map((i) => [i.id, s.gear[i.id].v]); };
 const gear = { items: G.ITEMS, notes: Object.fromEntries(Object.entries(G.PICKS).map(([k, p]) => [k, p.note])), pics: Object.keys(G.PICKS), pocket: [...G.PACKLESS_OK], caps: G.CAPS, bottle: G.BOTTLE.cost, kits: { budget: kit('budget'), standard: kit('standard') } };
-const stamp = createHash('sha256').update(js).update(page).digest('hex').slice(0, 10), i = game.lastIndexOf('</body>');
+const stamp = parts.reduce((h, x) => h.update(x), createHash('sha256')).digest('hex').slice(0, 10), i = game.lastIndexOf('</body>');
 game = game.slice(0, i) + `<script>window.__trailV='${stamp}'; window.__trailDir='preview/'; window.__trailBase='../AppalachianTrail/';window.__trailGear=${JSON.stringify(gear)};</script>\n<script>${rd(join(here, 'src/host.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/home.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/lineup.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/ui.js'), 'utf8')}</script>\n` + game.slice(i);
 // this version is a hiking game with a name of its own (owner, 2026-12-29). GAME stays: it is the mark inside saved character files, so characters can move between the two games
 const NAME = 'Miles From Home';
 game = swap(game, '<h1>Born To Live</h1>', `<h1>${NAME}<small>Walk America’s great trails</small></h1>`);
 game = swap(game, /<meta name="claude:search" content="[^"]*">/, `<meta name="description" content="${NAME}: walk America’s great long trails as a character you made yourself. Go home, earn your gear, come back.">`);
 game = game.replace(/Born To Live/g, (m, i) => (game.slice(i - 6, i) === "GAME:'" ? m : NAME)).replaceAll('BORN TO LIVE', NAME.toUpperCase());
-wr(join(out, 'index.html'), game); console.log('preview', stamp, (js.length / 1e6).toFixed(1) + ' MB trail', (game.length / 1e6).toFixed(1) + ' MB game', existsSync(join(root, 'preview/at.html')));
+wr(join(out, 'index.html'), game); console.log('preview', stamp, (game.length / 1e6).toFixed(1) + ' MB game', existsSync(join(root, 'preview/at.html')));

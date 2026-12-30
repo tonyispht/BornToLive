@@ -51,3 +51,6 @@ The game presents itself as a **trail game with a life attached**, although it i
 - **Trail light and color** live in `beauty.mjs`. The game replaces three.js's shadow code for its studio lamps; `__sunShade` puts the original back before a trail starts. Without that the woods have no sun and no shade.
 - **Panels on the trail never scroll**: `B.fit` in `host.js`, `data-fit` in `trail.css`.
 - **Views**: Pet instead of Bust. Without a pet it opens the Pet tab.
+- **Walk anywhere** (`walk.mjs`): one stick at the bottom middle (W A S D on a computer) leads the hiker anywhere, on the trail or off it, without an edge. The Walk button is the auto walk: it finds the path and follows it. "Walk around" at shelters and at your own camp closes the panel, the coral pill brings it back, and your camp stands until you walk on. Trees, walls, tables and fires are solid; open shelters have a floor. A cliff stops you unless you run.
+- **The Trail button at home** sits in the top row; the bottom corners belong to the game's own buttons.
+- **Testing** (owner, 2026-12-29): small changes only need a build and a load check, bigger ones one quick run, then he tests on his phone. Saves and the live games are still tested fully.

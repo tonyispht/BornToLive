@@ -402,7 +402,7 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
       <button data-report><i>🐞</i>Report a problem</button>
       <a class="coffee" href="https://buymeacoffee.com/Tonyispht" target="_blank" rel="noopener"><i>☕</i>Buy me a coffee</a>
       </div>
-      <details><summary>Keys and touch controls</summary><p>Tap the mile number to hide or show the details. Drag to look around; scroll or pinch to move the camera in and out. Keys: W or Space walk, R or Shift run, S or ↓ turn around, A D steer off the trail, ← → look, V camera, U ukulele, B headlamp, F full screen. Hold ◀ ▶ to leave the trail and explore the woods; watch out for cliffs.</p></details>
+      <details><summary>Keys and touch controls</summary><p>Tap the mile number to hide or show the details. Drag to look around; scroll or pinch to move the camera in and out. Keys: W A S D walk anywhere, Space auto walk on the trail, R or Shift run, ↓ turn around, ← → look, V camera, U ukulele, B headlamp, F full screen. The stick walks you anywhere, on or off the trail; watch out for cliffs. ▶ Walk follows the trail by itself.</p></details>
       <details><summary>Version preview and credits</summary><p style="opacity:.65">Version preview. Trail line: National Park Service / ATC. Shelter miles: 2026 A.T. Thru-Hikers' Companion, via tnlandforms.us. Ground: USGS 1 m lidar, true to scale. Trees: aerial photos (USDA NAIP), canopy heights (Meta and World Resources Institute, CC BY 4.0) and species maps (US Forest Service). Streams: USGS 3D Hydrography. Roads: Overture Maps, © OpenStreetMap contributors. Land cover: ESA WorldCover (CC BY 4.0). Resupply towns: The Trek. Water: Georgia ATC, National Park Service and shelter sites, with made-up trickles in gaps. Hikers and logbook entries are fictional. A game, not a navigation aid.</p></details>
     </div>
   </div>
@@ -505,4 +505,10 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
 .btl :is([data-fit="1"],[data-fit="2"]):is(#arrive,#event,#camp) .choices{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 .btl :is([data-fit="3"],[data-fit="4"]):is(#arrive,#event,#camp) .choices{grid-template-columns:repeat(7,minmax(0,1fr))!important}
 .btl [data-fit="4"]:is(#arrive,#event,#camp){max-height:66dvh!important}}
+
+/* walk anywhere: the stick rests in the middle, the arrows are gone, and the way back to the camp sits above it */
+body.foot #stL,body.foot #stR{display:none}body.foot{--r:86px;--a:0px}body.foot #stick{display:block;border-color:#ffffff50;background:#1616188c}body.foot #stick.rest{opacity:.72}body.foot #stick:not(.rest){background:#161618a8}
+body.cine #stick,body.clean #stick,body.town #stick,body.foot:has(:is(#event,#arrive,#camp):not(.hidden)) #stick,body.foot:has(.modal:not(.hidden)) #stick{display:none!important}
+#campPill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--b) + var(--up) + var(--r) + 6px);z-index:6;pointer-events:auto;width:auto!important;height:44px!important;max-width:min(300px,56vw);padding:0 18px!important;border-radius:22px!important;font:600 15px Figtree,system-ui,sans-serif!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--grad)!important;color:var(--on)!important;border:0!important}#campPill[hidden]{display:none}
+body.roam:has(#campPill:not([hidden])) #stBack{display:none!important}body:has(#campPill:not([hidden])) #waveBar,body.roam:has(#campPill:not([hidden])) #waveBar{bottom:calc(var(--b) + var(--up) + var(--r) + 58px)}
 </style></body></html>

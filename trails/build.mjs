@@ -7,6 +7,7 @@ import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url)), root = resolve(here, '..'), at = resolve(process.argv[2] || join(root, '../AppalachianTrail')), out = join(root, 'preview');
 import { beauty } from './beauty.mjs';
+import { walk, walkPage } from './walk.mjs';
 const { build } = createRequire(join(at, 'package.json'))('esbuild'); mkdirSync(out, { recursive: true });
 const swap = (t, a, b) => { if (!(a instanceof RegExp ? a.test(t) : t.includes(a))) throw Error('The trail or the game changed, this is no longer there: ' + String(a).slice(0, 90)); return t.replace(a, typeof b === 'string' ? () => b : b); };
 
@@ -46,7 +47,7 @@ const EDIT = {
     return swap(t, '{ b: S().visit.beast,', "{ b: S().visit.beast === 'person' ? 'eagle' : S().visit.beast,");                                               // the live trail games do not know a flying person: they see an eagle
   }
 };
-{ const B = beauty(swap); for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
+for (const B of [beauty(swap), walk(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
 const plug = { name: 'born-to-live', setup(b) {
   b.onResolve({ filter: /^three$/ }, () => ({ path: join(here, 'src/three-shim.cjs') }));
   b.onResolve({ filter: /^@at\// }, (a) => ({ path: join(at, 'src', a.path.slice(4)) })); b.onResolve({ filter: /^@btl\// }, (a) => ({ path: join(here, 'src', a.path.slice(5)) }));
@@ -56,7 +57,7 @@ const plug = { name: 'born-to-live', setup(b) {
 const made = await build({ entryPoints: [join(at, 'src/main.js')], bundle: true, minify: !process.env.DEV, format: 'iife', write: false, loader: { '.json': 'json' }, legalComments: 'none', plugins: [plug], define: { __PREVIEW__: '"btl"', __OWN__: '[]', __ASSETS__: JSON.stringify(assets), __TILES__: JSON.stringify(tiles) } });
 const js = made.outputFiles[0].text; wr(join(out, 'at.js'), js);
 let page = rd(join(at, 'src/page.html'), 'utf8').replaceAll('%ICONS%', '').replaceAll('%VERSION%', 'preview').replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<link[^>]*>/g, '');
-page = swap(page, '<button id="lunchMenu">', '<button id="btlGo"><i>🏠</i>Go home</button>\n      <button id="lunchMenu">');
+page = walkPage(swap, page); page = swap(page, '<button id="lunchMenu">', '<button id="btlGo"><i>🏠</i>Go home</button>\n      <button id="lunchMenu">');
 page = page.replace('</body>', `<style>${rd(join(here, 'src/trail.css'), 'utf8')}</style></body>`); wr(join(out, 'at.html'), page);
 
 /* ---------- the game's own page, with a way in ---------- */

@@ -3,8 +3,10 @@ import * as Gear from '@at/gear.js';
 import { bedLike } from '@at/bed.js';
 import { importBuild, modernise } from '@at/people/looks.js';
 const H = globalThis.__btl; let made = null;
+// the trail's reader knows only some of this game's shoes and made the rest barefoot
+export const shod = (look, c) => { if (c?.shoes && look.shoes && look.shoes.kind === 'none') look.shoes = { ...look.shoes, kind: /trainer|sneak|run/i.test(c.shoes) ? 'runners' : 'boots' }; return look; };
 export function bornLook(old) {
-  if (!made) { try { const r = importBuild(JSON.stringify(H.code)); made = modernise(r.look || r); } catch (e) { console.warn('born look', e); return old; } }
+  if (!made) { try { const r = importBuild(JSON.stringify(H.code)); made = modernise(shod(r.look || r, H.code)); } catch (e) { console.warn('born look', e); return old; } }
   const l = JSON.parse(JSON.stringify(made)); l.pack = { ...(old?.pack || {}) }; l.tattoos ||= []; return l;
 }
 // what was packed at home (home.js) goes onto the hiker. From scratch it is all there is; on another hike it joins what the hike already has

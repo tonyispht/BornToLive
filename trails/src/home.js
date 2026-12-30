@@ -16,10 +16,21 @@
   const saved=id=>{ try{ return JSON.parse(localStorage.getItem(HK(id))||'null'); }catch(e){ return null; } };
   const MODE={peaceful:'Peaceful Walk',real:'Real Hike',scratch:'From Scratch'}, styleOf=S=>S.scratch?'scratch':S.mode==='peaceful'?'peaceful':'real';
   /* the hikes that are under way, one for each trail at the most, the one walked last first (P.last) */
-  const told=(v,id)=>!v?.S||!(v.S.hiked>1||v.S.scratch)?null:{id,name:B.TRAILS.find(t=>t[0]===id)[1],style:styleOf(v.S),mi:(v.S.s||0)/1609.344,far:v.S.hiked||0};
+  const base=v=>{ try{ if(v?.S?.visit?.back) return {S:{...v.S,...JSON.parse(v.S.visit.back)}}; }catch(e){} return v; }, told=(w,id,v=base(w))=>!v?.S||!(v.S.hiked>1||v.S.scratch)?null:{id,name:B.TRAILS.find(t=>t[0]===id)[1],style:styleOf(v.S),mi:(v.S.s||0)/1609.344,far:v.S.hiked||0};
   const sorted=(get,last)=>B.TRAILS.map(([id])=>told(get(id),id)).filter(Boolean).sort((a,b)=>(b.id===last)-(a.id===last)||b.far-a.far), hikes=()=>sorted(saved,load().last), hike=()=>hikes()[0]||null; B.hikes=hikes;
   /* the same for anybody who was saved, playing now or not */
   B.hikeOf=c=>{ const o=Lives.of(c); let h=null; try{ const p=JSON.parse(o.hike||'null'), L=sorted(id=>JSON.parse(o[id]||'null'),p?.last); h=L[0]||null; if(h){ h.home=!!p?.athome; h.more=L.length-1; } }catch(e){} return h; };
+
+  /* A hiker's hikes and photos can fill most of what a browser keeps (5 MB). Switching to somebody else therefore moves them instead of copying them, and when there is
+     no room it does not happen at all: nothing is ever dropped (found while moving the trail players over, 2026-12-30) */
+  { const L=localStorage, K=()=>Object.values(Lives.K), S0=Lives.stash, T0=Lives.take, B0=Lives.become, A0=Lives.add; let away='';
+    const full=()=>UI.toast('This device has no room to put this hiker away. Delete a few journal photos or an old character first',5200);
+    Lives.stash=function(){ const w=this.who; if(!w||away===w) return true; const o=this.live(), key='btl.life.'+w, was=L.getItem(key), old=K().map(k=>[k,L.getItem(k)]).filter(q=>q[1]!==null); if(!old.length) return true;
+      L.removeItem(key); for(const [k] of old) L.removeItem(k); try{ L.setItem(key,JSON.stringify(o)); away=w; return true; }catch(e){ L.removeItem(key); for(const [k,v] of old) L.setItem(k,v); try{ if(was) L.setItem(key,was); }catch(x){} return false; } };
+    const undo=function(){ if(!away||away!==this.who) return; const o=this.read(away); away=''; if(o) this.take(o); };
+    Lives.take=function(o){ if(World.on) return false; const w=this.who, key='btl.life.'+w; away=''; if(!o||!w) return T0.call(this,o); const raw=L.getItem(key); L.removeItem(key); const r=T0.call(this,o); let ok=r!==false; for(const k in this.K) if(o[k]&&L.getItem(this.K[k])!==o[k]) ok=false; if(!ok&&raw){ for(const k of K()) L.removeItem(k); L.setItem(key,raw); console.error('life not taken'); } return r; };
+    Lives.become=async function(c){ if(World.on||World.busy) return; if(this.who&&c.id!==this.who){ this.note(); if(!this.stash()) return full(); } return B0.call(this,c); };
+    Lives.add=async function(fresh){ if(this.who&&fresh!==false&&this.tidy().length<24&&!this.stash()){ full(); return null; } const c=await A0.call(this,fresh); if(!c) undo.call(this); return c; }; B.livesFull=full; }
 
   /* ---------- from the trail to the front door ---------- */
   /* S is the hike as it stands. Starting from scratch there is one wallet and one set of gear; on other hikes the hike keeps its own */

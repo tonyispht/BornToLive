@@ -77,3 +77,23 @@ The game presents itself as a **trail game with a life attached**, although it i
 - **Later, when the owner is happy with the game (his words, 2026-12-30):** everybody who plays the trail games moves to this version without losing any of their hikes or stats, and seamlessly. All games share one web address, so this one can read the old saves (`at-hike-v1`, `pct-`, `cdt-`, `ft-`, photos, cid, donor status) on the player's own device. Copy, never move; keep the old saves; test with real old saves of all four trails, several hikers, linked devices, backups and installed apps. Nothing of this before he says so.
 - **Umbrella (owner):** `trails/src/born-brolly.js`, gear id `sun` on all four trails. Clipped to the pack strap (both hands keep the poles) or in the right hand. Opens by itself in rain and above 84°F in the open; less water used in heat, cold rain tires less. Menu: when, how carried, color.
 - **Switch trail (owner could not find it):** in the trail's menu, straight to the list of trails for the same hiker (`btl.pick`); the button on the character screen says "Switch trail" too.
+
+
+## Live for everybody (2026-12-30)
+Owner: "update the main trail game with the new beautiful Miles From Home Game so that all current players will be playing the new game without having to do anything different", "without loosing anything", "seamless".
+- The four trail addresses serve this game. It reads and writes the players' own hikes under the same keys. The first visit (`moved.js`) makes a character from the old look (every slider when the old hiker had them, otherwise the nearest hair, clothes and build), shows one calm screen while that happens, then the campfire and a short welcome with a way to the earlier version (`classic/`). The old look stays in `S.look0`.
+- Continue goes to the hike of the page that was opened; the other trails are under Switch trail. Section Hike and Trail Days start from "Where to?" like in the earlier games.
+- A new device: "I already have a hiker on another device" on the name question leads to the earlier game's Back up or move panel and back.
+- Checked with old saves: thru, southbound, speed record, peaceful, left while scouting, shared hiker without a hike, linked devices, test-version leftovers, an installed offline copy, a nearly full device.
+
+## Friends on the trail (2026-12-30)
+Owner: "The other created characters should be able to join the hiker on their hike as an NPC."
+- Up to four of your other characters. Chosen per hiker by the fire ("Bring your other hikers along") or in the menu (Hike, Friends). Kept in `btl.pals`. Their own hikes stay where they are.
+- They walk a few steps ahead of you, so they never fill the picture, stay at your side off the path, stop and turn to you when you stop, and sit down by the fire at a shelter or your camp. Tap one to say hello. `S.palMi` counts the miles together.
+- They are drawn with the trail's own hiker, made from the same sliders; there is one full-quality body in memory and it is yours.
+- They cost nothing and change nothing in the rules of a Real Hike.
+
+## Still open
+- The door fix (panels across doorways) is only in Miles From Home, not yet in Born To Live.
+- High western slopes (PCT, CDT) look plain compared with the Appalachian Trail. Speed on phones was never measured by us, only judged by the owner.
+- Ideas offered: work along the trail, photos and patches on the wall at home, an arrival scene, tents for friends at your own camp.

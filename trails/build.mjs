@@ -91,6 +91,8 @@ let game = rd(join(root, 'index.html'), 'utf8');
 game = swap(game, 'if(Act.w>0) Act.wear(this.M,dt);', 'if(Act.w>0) Act.wear(this.M,dt); if(window.__btl?.wear) __btl.wear(this.M,dt);');
 game = swap(game, "const pub=location.hostname==='tonyispht.github.io'||window.__visits; if(!pub) return;", 'return;');       // a preview is nobody's visit
 game = swap(game, '<meta charset="utf-8">', '<meta charset="utf-8">\n' + (LIVE ? `<base href="/BornToLive/">\n<meta name="game-version" content="${VER}">\n<!--SITE-->\n<script>window.__mfhLive=1;addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e});</script>` : '<base href="../">\n<meta name="robots" content="noindex">') + '\n<script>' + rd(join(here, 'src/early.js'), 'utf8') + '</script>');
+// a two-colored jacket from the trail games keeps its second color (moved.js puts it in topC2)
+game = swap(game, "u.uAmt.value=S[n+'Amt']; if(c==='shoes'", "u.uAmt.value=S[n+'Amt']; if(g.e.rag) u.uRg.value.set(S[n+'Amt']>.05&&S[n+'C2']&&S[n+'C2']!==DEF[n+'C2']?S[n+'C2']:g.e.rag); if(c==='shoes'");
 game = swap(game, "' and their life?'", "', their life and all their hikes?'");
 game = swap(game, '<title>Born To Live</title>', LIVE ? '<title>Born To Live</title>' : '<title>Born To Live (trails preview)</title>');
 // two shops of their own on the shopping floor, for everything a hiker needs. Their shelves are the trail's own gear list

@@ -402,7 +402,7 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
       <button data-report><i>🐞</i>Report a problem</button>
       <a class="coffee" href="https://buymeacoffee.com/Tonyispht" target="_blank" rel="noopener"><i>☕</i>Buy me a coffee</a>
       </div>
-      <details><summary>Keys and touch controls</summary><p>Tap the mile number to hide or show the details. Drag to look around; scroll or pinch to move the camera in and out. Keys: W A S D walk anywhere, Space auto walk on the trail, R or Shift run, ↓ turn around, ← → look, V camera, U ukulele, B headlamp, F full screen. The stick walks you anywhere, on or off the trail; watch out for cliffs. ▶ Walk follows the trail by itself.</p></details>
+      <details><summary>Keys and touch controls</summary><p>Tap the mile number to hide or show the details. Drag to look around; scroll or pinch to move the camera in and out. Keys: W A S D walk anywhere, Space auto walk on the trail, hold Shift to run and tap it twice to sprint, R auto run, ↓ turn around, ← → look, V camera, U ukulele, B headlamp, F full screen. The stick walks you anywhere, on or off the trail; watch out for cliffs. ▶ Walk follows the trail by itself.</p></details>
       <details><summary>Version preview and credits</summary><p style="opacity:.65">Version preview. Trail line: National Park Service / ATC. Shelter miles: 2026 A.T. Thru-Hikers' Companion, via tnlandforms.us. Ground: USGS 1 m lidar, true to scale. Trees: aerial photos (USDA NAIP), canopy heights (Meta and World Resources Institute, CC BY 4.0) and species maps (US Forest Service). Streams: USGS 3D Hydrography. Roads: Overture Maps, © OpenStreetMap contributors. Land cover: ESA WorldCover (CC BY 4.0). Resupply towns: The Trek. Water: Georgia ATC, National Park Service and shelter sites, with made-up trickles in gaps. Hikers and logbook entries are fictional. A game, not a navigation aid.</p></details>
     </div>
   </div>
@@ -517,4 +517,7 @@ body.foot #steer :is(#stBack,#campPill){position:static!important;transform:none
 .btl #toast{font-size:14.5px!important;line-height:1.25;padding:6px 14px!important;border-radius:14px!important;box-shadow:none!important;border-color:#ffffff24!important;max-width:min(300px,76vw)!important}.btl #toast small{font-size:12px!important;line-height:1.25;margin-top:1px}
 @media (orientation:landscape) and (max-height:520px){.btl #toast{top:calc(6px + env(safe-area-inset-top))!important;left:68%!important;max-width:30vw!important;font-size:13px!important;padding:5px 12px!important}.btl #toast small{font-size:11.5px!important}}
 @media (orientation:portrait){.btl #toast{top:27%}}
+.btl #chips{width:max-content;max-width:100%;align-self:center}@media (orientation:landscape) and (max-height:520px){.btl #chips{align-self:end;justify-self:start}}
+/* the stick looks and answers as it does at home: orange when running, a glow when sprinting */
+#stick:not(.rest){width:116px;height:116px;margin:-58px 0 0 -58px}#stick:not(.rest) i{width:50px;height:50px;margin:-25px}#stick.run i{background:var(--acc)!important}#stick.spr{border-color:transparent!important;box-shadow:inset 0 0 0 2.5px var(--acc),0 0 22px #ff7a5c88!important}#stick.spr i{box-shadow:0 0 16px #ff7a5c}
 </style></body></html>

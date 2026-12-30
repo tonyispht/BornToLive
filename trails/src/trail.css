@@ -77,3 +77,6 @@ body.foot #steer :is(#stBack,#campPill){position:static!important;transform:none
 .btl #toast{font-size:14.5px!important;line-height:1.25;padding:6px 14px!important;border-radius:14px!important;box-shadow:none!important;border-color:#ffffff24!important;max-width:min(300px,76vw)!important}.btl #toast small{font-size:12px!important;line-height:1.25;margin-top:1px}
 @media (orientation:landscape) and (max-height:520px){.btl #toast{top:calc(6px + env(safe-area-inset-top))!important;left:68%!important;max-width:30vw!important;font-size:13px!important;padding:5px 12px!important}.btl #toast small{font-size:11.5px!important}}
 @media (orientation:portrait){.btl #toast{top:27%}}
+.btl #chips{width:max-content;max-width:100%;align-self:center}@media (orientation:landscape) and (max-height:520px){.btl #chips{align-self:end;justify-self:start}}
+/* the stick looks and answers as it does at home: orange when running, a glow when sprinting */
+#stick:not(.rest){width:116px;height:116px;margin:-58px 0 0 -58px}#stick:not(.rest) i{width:50px;height:50px;margin:-25px}#stick.run i{background:var(--acc)!important}#stick.spr{border-color:transparent!important;box-shadow:inset 0 0 0 2.5px var(--acc),0 0 22px #ff7a5c88!important}#stick.spr i{box-shadow:0 0 16px #ff7a5c}

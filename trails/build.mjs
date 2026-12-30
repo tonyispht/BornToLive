@@ -78,6 +78,8 @@ game = swap(game, "['Ready?','This takes you into the world, and later back to w
 game = swap(game, "{ const C=THREE.ShaderChunk, a=C.shadowmap_pars_fragment,", "{ window.__sunShade={shadowmap_pars_fragment:THREE.ShaderChunk.shadowmap_pars_fragment,lights_fragment_begin:THREE.ShaderChunk.lights_fragment_begin}; const C=THREE.ShaderChunk, a=C.shadowmap_pars_fragment,");
 // the rent goes in its own place, not into the round badge for new messages, which is added after it
 game = swap(game, 'h.lastChild.textContent=d; h.lastChild.hidden=!d;', "{ const e=h.querySelector('em'); e.textContent=d; e.hidden=!d; }");
+// a walking stick that the player moved (ui.js) answers around its new place
+game = swap(game, /zone:e=>(\(Prefs\.get\('side'\).*this\.pad\.band\(\)),\n/, (m, a) => `zone:e=>window.__btl?.ui?.near?.(e)??(${a}),\n`);
 // a look at the pet instead of the bust (owner, 2026-12-29)
 game = swap(game, "['full','Full'],['bust','Bust'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back']]", "['full','Full'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back'],['pet','Pet']]");
 game = swap(game, "const on=UI.tab==='pet'&&", "const on=(UI.tab==='pet'||Cam.view==='pet')&&");
@@ -85,7 +87,7 @@ const G = await build({ entryPoints: [join(at, 'src/gear.js')], bundle: true, fo
 const kit = (k) => { const s = { food: 0, water: 0 }; G.preset(s, k); return G.ITEMS.filter((i) => s.gear[i.id].on).map((i) => [i.id, s.gear[i.id].v]); };
 const gear = { items: G.ITEMS, notes: Object.fromEntries(Object.entries(G.PICKS).map(([k, p]) => [k, p.note])), pics: Object.keys(G.PICKS), pocket: [...G.PACKLESS_OK], caps: G.CAPS, bottle: G.BOTTLE.cost, kits: { budget: kit('budget'), standard: kit('standard') } };
 const stamp = createHash('sha256').update(js).update(page).digest('hex').slice(0, 10), i = game.lastIndexOf('</body>');
-game = game.slice(0, i) + `<script>window.__trailV='${stamp}'; window.__trailDir='preview/'; window.__trailBase='../AppalachianTrail/';window.__trailGear=${JSON.stringify(gear)};</script>\n<script>${rd(join(here, 'src/host.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/home.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/lineup.js'), 'utf8')}</script>\n` + game.slice(i);
+game = game.slice(0, i) + `<script>window.__trailV='${stamp}'; window.__trailDir='preview/'; window.__trailBase='../AppalachianTrail/';window.__trailGear=${JSON.stringify(gear)};</script>\n<script>${rd(join(here, 'src/host.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/home.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/lineup.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/ui.js'), 'utf8')}</script>\n` + game.slice(i);
 // this version is a hiking game with a name of its own (owner, 2026-12-29). GAME stays: it is the mark inside saved character files, so characters can move between the two games
 const NAME = 'Miles From Home';
 game = swap(game, '<h1>Born To Live</h1>', `<h1>${NAME}<small>Walk America’s great trails</small></h1>`);

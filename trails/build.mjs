@@ -75,6 +75,8 @@ game = swap(game, "['Save them here','The bookmark keeps this character. Every s
 game = swap(game, "['Ready?','This takes you into the world, and later back to where you left off.','#go']", "['Ready?','This takes you to the trails, and later back to where you left off.','#goTrail']");
 // the studio's soft shadows are made for its spotlights. On the trail the sun needs three.js's own: keep those, host.js puts them back before a trail starts
 game = swap(game, "{ const C=THREE.ShaderChunk, a=C.shadowmap_pars_fragment,", "{ window.__sunShade={shadowmap_pars_fragment:THREE.ShaderChunk.shadowmap_pars_fragment,lights_fragment_begin:THREE.ShaderChunk.lights_fragment_begin}; const C=THREE.ShaderChunk, a=C.shadowmap_pars_fragment,");
+// the rent goes in its own place, not into the round badge for new messages, which is added after it
+game = swap(game, 'h.lastChild.textContent=d; h.lastChild.hidden=!d;', "{ const e=h.querySelector('em'); e.textContent=d; e.hidden=!d; }");
 // a look at the pet instead of the bust (owner, 2026-12-29)
 game = swap(game, "['full','Full'],['bust','Bust'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back']]", "['full','Full'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back'],['pet','Pet']]");
 game = swap(game, "const on=UI.tab==='pet'&&", "const on=(UI.tab==='pet'||Cam.view==='pet')&&");

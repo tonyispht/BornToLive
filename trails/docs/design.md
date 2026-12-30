@@ -9,6 +9,19 @@ Owner's wish (2026-12-29): the Appalachian, Pacific Crest, Continental Divide an
 - While somebody is a bird or flies, their hike waits. Real Hike keeps one fair leaderboard; outdoor skill never makes anyone faster there; hikers who earned their trip get an "Earned it" badge.
 - The four trail games stay live, with their own players, saves and leaderboards.
 
+## The way it feels (owner, 2026-12-29)
+The game presents itself as a **trail game with a life attached**, although it is built the other way round. Create a character, name them, and the big button says **Hike**. Then a trail, then one of three ways:
+- **Peaceful Walk**: anything and everything, nothing to manage.
+- **Real Hike**: the trail game's challenge as it is, with free choice of gear and budget. That money stays with the hike and never comes home.
+- **From Scratch**: the character owns next to nothing, has a cheap room and $45. Work, buy gear piece by piece in the shops underground, and hike with what there is, or set out with nothing at all. One wallet, one set of gear, on the trail and at home.
+
+**Go home** (menu on the trail) sends the hiker home from anywhere; the hike waits at its mile. The **Trail** button at home leads back through a packing sheet: gear, money and food to take. The clock at home, rent included, stands still during a hike.
+- `src/home.js`: what the character owns for the trail (`btl.hike`), the shops Long Trail Outfitters and The Resupply, packing, going home and coming back. What is packed is `carry` until the trail has saved it; if the hike never begins, `unpack()` puts it all back.
+- `src/shops.js`: how the two shops look. `src/born-hike.js`: puts what was packed on the hiker. The shelves are the trail game's own list (`gear.js`), read at build time.
+- `src/trail.css`: every trail panel in Born To Live's look (owner's wish). Colors, type and corners only; sizes stay the trail's.
+- Hikes and gear belong to the character (`Lives.K`), like the rest of their life.
+- **The preview writes to a copy** (`pv~btl.*`, src/early.js): lives in the real game are read once and never changed. Take this out when it goes live.
+
 ## Approaches considered
 1. Link to the trail games and carry the character over. Quick, but the trail's own copy of the character and its menus. Not chosen.
 2. **Chosen by the owner:** the trail engine runs inside Born To Live, with one three.js, one renderer, and Born To Live's own body.
@@ -24,7 +37,7 @@ Owner's wish (2026-12-29): the Appalachian, Pacific Crest, Continental Divide an
 - Saves: `at-hike-v1-btl`. The trail games' own saves and shared hiker are not read or changed. The preview counts no visits, sends no stats and posts to no leaderboard.
 
 ## Steps
-1. Done: Springer proof on the AT. The whole AT runs, so what follows is polish.
-2. Just Hike: one plan sheet in Born To Live's style, patches and photos that come home, a cinematic arrival.
-3. Live It: savings goal, the outfitter's gear carried over, rent and business while away, trail money, coming home, trail jobs.
-4. PCT, CDT and Florida. Then the live game.
+1. Done: the AT inside the game, with the game's own body.
+2. Done (first version): the front door, three ways to hike, going home and back, two shops, the trail in the game's look.
+3. Next: working on the trail (hostel and trail crew jobs), patches and photos on the wall at home, a cinematic arrival, rent or a business while away as a choice.
+4. PCT, CDT and Florida. Then the live game, when the owner says so.

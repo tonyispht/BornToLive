@@ -345,6 +345,7 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
   <div class="mTabs" role="tablist"><button role="tab" data-mt="hike" class="on"><i>🥾</i>Hike</button><button role="tab" data-mt="you"><i>👤</i>Hiker</button><button role="tab" data-mt="world"><i>🌤️</i>World</button><button role="tab" data-mt="game"><i>⚙️</i>Game</button><button role="tab" data-mt="help"><i>❓</i>Help</button></div>
   <div class="mBody">
     <div class="mTab tiles on" data-tab="hike">
+      <button id="btlTrails"><i>🧭</i>Switch trail</button>
       <button id="btlGo"><i>🏠</i>Go home</button>
       <button id="lunchMenu"><i>🥪</i>Eat here</button>
       <button id="campMenu"><i>⛺</i>Camp here</button>
@@ -375,6 +376,9 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
       <div class="opt"><span>Rain clothes</span><select id="rainSel"><option value="auto">On when it rains</option><option value="on">Always on</option><option value="off">Stay in the pack</option></select></div>
       <div class="opt"><span>Which one</span><select id="rainWhat"><option value="jacket">Rain jacket</option><option value="poncho">Poncho</option><option value="bags">Trash bag</option></select></div>
       <div class="opt"><span>Its color</span><select id="rainCol"></select></div>
+      <div class="opt"><span>Umbrella</span><select id="umbSel"><option value="auto">Up in rain and hot sun</option><option value="on">Always up</option><option value="off">Stay in the pack</option></select></div>
+      <div class="opt"><span>Carried</span><select id="umbHow"><option value="pack">Clipped to the pack</option><option value="hand">In my hand</option></select></div>
+      <div class="opt"><span>Umbrella color</span><select id="umbCol"></select></div>
       <div class="opt"><span>Time of day <b id="clockLabel"></b></span><input id="time" type="range" min="0" max="23.9" step="0.1"></div>
       <div class="opt" id="dayLenRow"><span>Length of a day</span><select id="dayLen"><option value="12">12 minutes</option><option value="24">24 minutes</option><option value="60">1 hour</option><option value="0">Time stands still</option></select></div>
       <div class="opt"><span>Hiking speed</span><select id="hsSel"></select></div>

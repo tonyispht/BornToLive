@@ -22,6 +22,8 @@ Clone the four trail repos side by side (`AppalachianTrail`, `PCT`, `CDT`, `Flor
 6. Update the Trailhead (`trailhead/` in AppalachianTrail, how-to in its CLAUDE.md), make an ad image for each new feature, and give the owner the links.
 Order matters: the pages in the trail repos load `/BornToLive/miles/<trail>.js`.
 
+Tests: `trails/tests/README.md`.
+
 ## Saved data: never break this
 - Hikes: `at-hike-v1`, `pct-`, `cdt-`, `ft-hike-v1`, photos `<id>-hike-photos`, plus visitor, donor, link and board keys. Exactly the keys of the earlier games, which stay playable in `/<trail>/classic/`.
 - Character and home life: `btl.*`, stored with the prefix `mfh~` (live) or `pv~` (preview); reads fall back to the older ones. The preview keeps hikes in `<id>-hike-v1-btl`.

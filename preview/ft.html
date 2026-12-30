@@ -370,6 +370,9 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
     </div>
     <div class="mTab sets" data-tab="world">
       <div class="opt"><span>Weather</span><select id="weather"><option value="auto">Changing</option><option value="clear">Clear</option><option value="fog">Misty</option><option value="rain">Rain</option><option value="wet">After rain (puddles)</option></select><span id="wxSay" class="hidden"></span></div>
+      <div class="opt"><span>Rain clothes</span><select id="rainSel"><option value="auto">On when it rains</option><option value="on">Always on</option><option value="off">Stay in the pack</option></select></div>
+      <div class="opt"><span>Which one</span><select id="rainWhat"><option value="jacket">Rain jacket</option><option value="poncho">Poncho</option><option value="bags">Trash bag</option></select></div>
+      <div class="opt"><span>Its color</span><select id="rainCol"></select></div>
       <div class="opt"><span>Time of day <b id="clockLabel"></b></span><input id="time" type="range" min="0" max="23.9" step="0.1"></div>
       <div class="opt" id="dayLenRow"><span>Length of a day</span><select id="dayLen"><option value="12">12 minutes</option><option value="24">24 minutes</option><option value="60">1 hour</option><option value="0">Time stands still</option></select></div>
       <div class="opt"><span>Hiking speed</span><select id="hsSel"></select></div>

@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { Person } from '@at/people/person.js';
 import { ATM, atmo } from '@at/sky.js';
 import { Fall } from './born-fall.js';
+import { Rain } from './born-rain.js';
 
 const H = globalThis.__btl, A = H.app, { Idle, Move, Char, Stage, Human, Poses, S } = A;
 const Q4 = THREE.Quaternion, V3 = THREE.Vector3, M4 = THREE.Matrix4, SIDES = ['L', 'R'], ONE = new Q4(), m2 = new M4(), UP = new V3(0, 1, 0);
@@ -104,7 +105,7 @@ export class BornPerson extends Person {
     this.height = Char.H; this.fitGear(); this.update(0, {});
   }
   update(dt, st = {}) {
-    super.update(dt, st); if (now !== this || this.lent) return; wear(this, dt, st); this.carry(st);
+    super.update(dt, st); if (now !== this || this.lent) return; wear(this, dt, st); st.dt = dt; this.carry(st);
   }
   // How a part of this body has moved since it stood still, in the hiker's own space (metres, his ground). Everything carried goes by this, never by the
   // hidden hiker's bones: the body you see rises and sinks a little differently with each step to keep its feet on the ground.
@@ -119,7 +120,7 @@ export class BornPerson extends Person {
     if (p && p.parent === this.bones.spine3) { const b = this.hangOn(p, 'spine3', 0, p.position), w = off ? F.flat * F.flat * (3 - 2 * F.flat) : 0; if (w > 0) { p.matrix.decompose(T, pq, D); T.lerp(ax.set(0.72, this.footY + 0.04, -0.35), w); pq.slerp(qq.setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0.35)), w); p.matrix.compose(T, pq, D); } this.settle(p, b); }
     else if (p && p.parent === this.bones.hips) this.settle(p, this.hangOn(p, 'hips', 31, p.position));
     if (this.lampOn) this.settle(this.lampOn, this.hangOn(this.lampOn, 'head', 2, this.lampOn.position));
-    this.buckle(); if (!off && !(st.sit || st.squat || st.swim || st.selfie)) this.grip();
+    this.buckle(); (this.rainwear ??= new Rain(this)).step(st.dt || 0, st); if (!off && !(st.sit || st.squat || st.swim || st.selfie)) this.grip();
   }
   // the straps bend with this chest, waist and shoulders
   buckle() {
@@ -154,7 +155,7 @@ export class BornPerson extends Person {
     if (!Human.P) return; const k = Char.k, y0 = Char.off - this.rig.position.y; this.size(k, y0); if (!this.pack || !this.lay) return; const L = [], hipY = this.hipY, neckY = this.neckY, chestY = this.chestY, lay = this.lay, front = this.toZ(lay.front), part = Char.part, add = (V, N, n, ref) => { for (let i = 0; i < n; i++) { if (part && (ref ? part[ref[i * 3]] || part[ref[i * 3 + 1]] || part[ref[i * 3 + 2]] : part[i])) continue; const y = V[i * 3 + 1] * k + y0; if (y < hipY - 0.12 || y > neckY + 0.12) continue; L.push([V[i * 3] * k, y, V[i * 3 + 2] * k, N[i * 3], N[i * 3 + 1], N[i * 3 + 2], ref ? 0 : 1]); } };
     add(Human.P, Char.body.N, 13380); for (const c of ['utop', 'bottom', 'top', 'outfit', 'sash']) { const g = Char.slots[c]; if (g?.V && g.mesh?.N) add(g.V, g.mesh.N, g.n, g.ref); }
     let back = 9; for (const q of L) if (Math.abs(q[0]) < 0.09 && q[1] > hipY + 0.17 * lay.k * this.rs && q[1] < chestY + 0.05) back = Math.min(back, q[2]);
-    if (back < 9) { const z = back + 0.014 - front; this.shift = z; if (Math.abs(z) < 0.2) this.pack.position.z += z; }
+    if (back < 9) { const z = back + 0.014 - (this.pad || 0) - front; this.shift = z; if (Math.abs(z) < 0.2) this.pack.position.z += z; }
     const s = this.straps; if (!s) return; const G = s.geometry.attributes.position, n = G.count, R = new Map(), C = 0.03, id = (x, y, z) => Math.round(x / C) + ',' + Math.round(y / C) + ',' + Math.round(z / C);
     for (const q of L) { const i = id(q[0], q[1], q[2]); (R.get(i) || R.set(i, []).get(i)).push(q); }
     const D3 = new Float32Array(n * 3), mag = new Float32Array(n);
@@ -164,7 +165,7 @@ export class BornPerson extends Person {
       for (let a = -3; a <= 3; a++) for (let b = -1; b <= 1; b++) for (let c = -3; c <= 3; c++) for (const q of R.get(id(x + a * C, y + b * C, z + c * C)) || []) { const d = (q[0] - x) ** 2 + (q[1] - y) ** 2 + (q[2] - z) ** 2; if (d > 0.0081) continue; N.push(q); if (q[6] && d < best) { best = d; q0 = q; } }
       if (!q0) continue; const nx = q0[3], nz = q0[5], l = Math.hypot(nx, nz); if (l < 0.35) continue; const ux = nx / l, uz = nz / l; let top = -1;
       for (const q of N) { if (q[3] * ux + q[5] * uz < 0.45) continue; const dx = q[0] - q0[0], dz = q[2] - q0[2], out = dx * ux + dz * uz; if (out < 0.075 && Math.abs(dx * uz - dz * ux) < 0.018 && Math.abs(q[1] - y) < 0.018) top = Math.max(top, out); }
-      const e = (x - q0[0]) * ux + (z - q0[2]) * uz, push = top < 0 ? 0 : e < top + 0.007 ? Math.min(0.07, top + 0.007 - e) : e > top + 0.035 ? -(e - top - 0.02) : 0;
+      const e = (x - q0[0]) * ux + (z - q0[2]) * uz, pad = this.pad || 0, push = top < 0 ? 0 : e < top + 0.007 + pad ? Math.min(0.08, top + 0.007 + pad - e) : e > top + 0.035 ? -(e - top - 0.02) : 0;
       D3.set([ux * push, 0, uz * push], i * 3); mag[i] = push;
     }
     // a strap moves as one piece, so its edges and its thickness stay as they are

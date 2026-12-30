@@ -68,3 +68,42 @@ export const beauty = (swap) => ({
     return t;
   }
 });
+
+// THE JUNGLE'S OWN LOOK, on the trails (owner, 2026-12-30: "I want the entire game to look just as good as the jungle scenes"). What makes the jungle look that way
+// is taken over from World.GL, leafM and Stage.outQ in src/app.js: its film curve, the green mist that thickens with every step into the woods and glows towards the sun,
+// thickets that hold their own darkness, leaves that are never two of the same green, a wet sheen on them, and light that comes through. uJ = 1, with 0 the old look (tests).
+const J = '(window.__jung ||= { value: 1 })';
+// The west is dry and high: clearer air there, and less light let in, or the pale slopes wash out.
+export const jungle = (swap, ID) => { const WEST = ID === 'pct' || ID === 'cdt'; return ({
+  'sky.js': (t) => {
+    t = swap(t, 'uUltra: { value: 0 }', 'uJ: ' + J + ', uUltra: { value: 0 }');
+    t = swap(t, 'uniform float uWind, uFlash,', 'uniform float uJ; uniform float uWind, uFlash,');
+    t = swap(t, 'vec3 atmosphere(vec3 col, vec3 wp, vec3 cam){', `vec3 jmist(vec3 d){ float s = max(dot(d, uSunDir), 0.0), L = dot(uHorizon, vec3(0.33)); return mix(vec3(0.20,0.33,0.23), vec3(0.58,0.82,0.64), smoothstep(-0.3,0.6,d.y))*L*0.80*(1.0-0.85*uNight) + uSunCol*(pow(s,4.0)*0.085 + pow(s,28.0)*0.20)*(1.0-uNight); }
+float jthick(vec2 w){ return mix(0.50, 1.16, smoothstep(0.32,0.66, cs_n(w*0.13)*0.65 + cs_n(w*0.47+4.0)*0.35)); }
+vec3 atmosphere(vec3 col, vec3 wp, vec3 cam){`);
+    return swap(t, '  if (uInv > 0.001) {', `  { float jw = uJ*uForest*(1.0-uSnow)*(1.0-0.6*uBare), q = dist/42.0; if (jw > 0.01) col = mix(col, jmist(d), jw*${WEST ? '0.26' : '0.60'}*(1.0-exp(-q*sqrt(q)))*(1.0-0.8*smoothstep(160.0,700.0,dist))); }
+  if (uInv > 0.001) {`);
+  },
+  'materials.js': (t) => {
+    // every spray its own green, darkness inside the thickets
+    t = swap(t, "'#include <color_fragment>' + SEASON(season)", "'#include <color_fragment>' + SEASON(season) + ` { float g1 = uJ*(1.0-uFall)*(1.0-uBare)*(1.0-uSnow)*step(diffuseColor.r, diffuseColor.g*1.12), h1 = cs_n(vRest.xz*1.9 + vRest.y*2.3), h2 = cs_n(vRest.zx*3.7 - vRest.y*3.1 + 40.0); diffuseColor.rgb *= mix(vec3(1.0), mix(vec3(0.60,0.74,0.70), vec3(1.10,1.04,0.66), smoothstep(0.2,0.8,h1))*mix(0.70,1.16,h2), g1); }`");
+    // the floor green nearly all over while things grow, as under the jungle; crowns fuller still
+    if (t.includes('smoothstep(0.40,0.60, gn(w*0.23+4.0)')) { t = swap(t, 'smoothstep(0.40,0.60, gn(w*0.23+4.0)', 'smoothstep(0.30,0.50, gn(w*0.23+4.0)'); t = swap(t, 'moss*vec3(0.80,1.22,0.52)*(0.75+0.8*gn(w*5.1))', 'moss*vec3(0.66,1.02,0.50)*(0.45+1.05*gn(w*5.1))'); t = swap(t, 'mossN, gc*0.80);', 'mossN, gc*0.92);'); }
+    t = swap(t, 'mix(1.34, max(aGrow.w, 1.15), g)', 'mix(1.52, max(aGrow.w, 1.24), g)');
+    // shade that is really shade, a sheen of wet light, and sun through the leaf
+    t = swap(t, "          ${FARSHADE('0.24 + 0.76*smoothstep(0.55, 0.98, vColor.g)')}`", "          { float jt = jthick(vW.xz), jw = uJ*uForest; reflectedLight.indirectDiffuse *= mix(1.0, jt*(0.42 + 0.58*vColor.g*vColor.g), jw); reflectedLight.directDiffuse *= mix(1.0, 1.22, jw);\n            vec3 jn = normalize((vec4(normal,0.0)*viewMatrix).xyz), jv = normalize(vW - cameraPosition); float jf = 0.035 + 0.42*pow(1.0 - max(dot(-jv, jn), 0.12), 5.0); reflectedLight.indirectSpecular += min(jmist(reflect(jv, jn)), vec3(0.5))*(jf + 0.045*max(jn.y,0.0))*0.75*uJ*jt; }\n          ${FARSHADE('0.24 + 0.76*smoothstep(0.55, 0.98, vColor.g)')}`");
+    return t;
+  },
+  'main.js': (t) => swap(t, "(cfg.quality === 'ultra' ? 1 : 0.95) * (", "(cfg.quality === 'ultra' ? 1.35 : 1.45) * ("),
+  'world.js': (t) => t.includes('if (r > dens * (0.45 + patch * 1.1)') ? swap(swap(t, 'if (r > dens * (0.45 + patch * 1.1)', 'const thickly = FOREST.has(bio) && d < 20 && !EM; if (r > dens * (thickly ? 0.86 + patch * 0.8 : 0.45 + patch * 1.1)'), "* (bio === 'bald' ? 1.15 : open ? 0.62 : 1);\n      add(n,", "* (bio === 'bald' ? 1.15 : open ? 0.62 : thickly && d > 1.8 ? 1.28 : 1);\n      add(n,") : t,      // undergrowth close by the trail
+  'post.js': (t) => {
+    t = swap(t, 'void main(){\n        float lm = 0.0;', `uniform float jung, jex, jfo;
+      vec3 jfilm(vec3 c, float sa){ c *= 1.0/0.6; c = mat3(0.59719,0.076,0.0284, 0.35458,0.90834,0.13383, 0.04823,0.01566,0.83777)*c; vec3 a = c*(c+0.0245786)-0.000090537, b = c*(0.983729*c+0.4329510)+0.238081; c = clamp(mat3(1.60475,-0.10208,-0.00327, -0.53108,1.10813,-0.07276, -0.07367,-0.00605,1.07602)*(a/b), 0.0, 1.0);
+        c = pow(c, vec3(1.0/2.2)); float l = dot(c, vec3(0.3,0.59,0.11)); c = mix(vec3(l), c, 1.10*sa); float y = clamp(l,0.0,1.0); c += mix(vec3(-0.008,0.004,0.010), vec3(0.012,0.004,-0.012), smoothstep(0.12,0.72,y)); c = clamp(c,0.0,1.0); return mix(c, c*c*(3.0-2.0*c), 0.32); }
+      void main(){\n        float lm = 0.0;`);
+    t = swap(t, /        c = film\(c, ([^\n]*)\n/, (m) => '        vec3 cj = jfilm(c*jex*(0.70 + 0.30*jfo), mix(1.0, 0.8, max(rain, night)));\n' + m + '        c = mix(c, cj, jung*(1.0-0.6*night));\n');
+    t = swap(t, 'ultra: { value: 0 }, expo:', 'jung: ' + J + ', jex: (window.__jex ||= { value: ' + (WEST ? 0.52 : ID === 'ft' ? 0.86 : 0.80) + ' }), jfo: ATM.uForest, ultra: { value: 0 }, expo:');
+    t = swap(t, 'c *= 1.0 - dot(vUv-0.5,vUv-0.5)*0.34;', 'c *= 1.0 - dot(vUv-0.5,vUv-0.5)*0.34*(1.0-jung); c *= 1.0 - 0.21*jung*smoothstep(0.28,0.95,length((vUv-0.5)*vec2(0.95,1.0))*1.35);');
+    return t;
+  }
+}); };

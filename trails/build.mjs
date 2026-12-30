@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url)), root = resolve(here, '..'), root0 = resolve(process.argv[2] || join(root, '../AppalachianTrail')), out = join(root, 'preview');
-import { beauty } from './beauty.mjs';
+import { beauty, jungle } from './beauty.mjs';
 import { walk, walkPage } from './walk.mjs';
 const { build } = createRequire(join(root0, 'package.json'))('esbuild'); mkdirSync(out, { recursive: true });
 const swap = (t, a, b) => { if (!(a instanceof RegExp ? a.test(t) : t.includes(a))) throw Error('The trail or the game changed, this is no longer there: ' + String(a).slice(0, 90)); return t.replace(a, typeof b === 'string' ? () => b : b); };
@@ -39,9 +39,14 @@ const EDIT = {
     t = swap(t, "import ", "import { bornPacked } from '@btl/born-hike.js';\nimport ");
     t = swap(t, "t.dog = dog && dog !== 'none' ? { kind: dog } : null; t.dogOut = false;", "t.dog = dog && dog !== 'none' ? { kind: dog } : null; t.dogOut = false; window.__btl.outfit?.(t);");
     t = swap(t, '<p id="su_warn" class="warn"></p>', '${bornPacked()}<p id="su_warn" class="warn"></p>');
+    // the itinerary is a plan from the start date: say what day it is now, too
+    t = swap(t, '<p><b>${days.length} days</b>, finishing about', "<p>\u{1F4C5} Today is <b>${J.fmtDate(date())}</b>, day ${day()} of your hike.</p>\n      <p><b>${days.length} days</b>, finishing about");
     return swap(t, "lockMode === 'challenge' ? 'Plan your real hike'", "lockMode === 'challenge' ? (window.__btl.start === 'scratch' ? 'Plan your hike from scratch' : 'Plan your real hike')");
   },
   'gearui.js': (t) => { t = swap(t, /onClose, msg(, mode)? \} = \{\}\) \{\n/, (m) => m + '  if (S.scratch && days === undefined) return bornPack(S, open, { onClose, msg });\n'); return swap(t, 'import ', "import { bornPack } from '@btl/born-hike.js';\nimport "); },
+  // what day it is (a player's report, 2026-12-29: five nights out and still the first date). A hike begun before nights counted was held back by the difference,
+  // for good, when its nights had been walked or sat through. The clock is always right: no fewer days than midnights gone by, and no fewer than nights slept
+  'days.js': (t) => swap(swap(t, 'Math.max(1, S.day + S.dayPlus)', 'Math.max(1, S.day, 1 + (S.nights || 0), S.day + S.dayPlus)'), 'S.dayPlus = Math.max(byMiles, 1 + (S.nights || 0)) - S.day;', 'S.dayPlus = Math.max(byMiles, 1 + (S.nights || 0), S.day) - S.day;'),
   'util.js': (t) => { t = swap(t, "BASE = PREVIEW ? '../' : ''", 'BASE = window.__btl.base'); return ID === 'at' ? t : swap(t, "KEYX = PREVIEW ? '-preview' : ''", "KEYX = '-btl'"); },
   'myhiker.js': (t) => swap(t, 'export function wearHiker(S, here) {', 'export function wearHiker(S, here) { return false;'),
   'flight.js': (t) => swap(t, 'const FLY = {', 'const FLY = { person: { v: 15, top: 92, turn: 1.15, glide: 0.95 },'),
@@ -51,7 +56,7 @@ const EDIT = {
     return swap(t, '{ b: S().visit.beast,', "{ b: S().visit.beast === 'person' ? 'eagle' : S().visit.beast,");                                               // the live trail games do not know a flying person: they see an eagle
   }
 };
-for (const B of [beauty(swap), walk(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
+for (const B of [beauty(swap), jungle(swap, ID), walk(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
 const plug = { name: 'born-to-live', setup(b) {
   b.onResolve({ filter: /^three$/ }, () => ({ path: join(here, 'src/three-shim.cjs') }));
   b.onResolve({ filter: /^@at\// }, (a) => ({ path: join(at, 'src', a.path.slice(4)) })); b.onResolve({ filter: /^@btl\// }, (a) => ({ path: join(here, 'src', a.path.slice(5)) }));
@@ -62,7 +67,7 @@ const made = await build({ entryPoints: [join(at, 'src/main.js')], bundle: true,
 const js = made.outputFiles[0].text; wr(join(out, ID + '.js'), js);
 let page = rd(join(at, 'src/page.html'), 'utf8'); if (existsSync(join(at, 'src/trail/page.json'))) { const T = JSON.parse(rd(join(at, 'src/trail/page.json'), 'utf8')); page = page.replace(/%(NAME|SHORT|TITLE|SOUTH|NORTH|TOTAL|HARD|BLURB|CREDITS|DESC)%/g, (_, k) => T[k]); }
 page = page.replaceAll('%ICONS%', '').replaceAll('%VERSION%', 'preview').replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<link[^>]*>/g, '');
-page = walkPage(swap, page); page = swap(page, '<button id="lunchMenu">', '<button id="btlGo"><i>🏠</i>Go home</button>\n      <button id="lunchMenu">');
+page = walkPage(swap, page); page = swap(page, '<div class="opt"><span>Time of day', '<div class="opt"><span>Rain clothes</span><select id="rainSel"><option value="auto">On when it rains</option><option value="on">Always on</option><option value="off">Stay in the pack</option></select></div>\n      <div class="opt"><span>Which one</span><select id="rainWhat"><option value="jacket">Rain jacket</option><option value="poncho">Poncho</option><option value="bags">Trash bag</option></select></div>\n      <div class="opt"><span>Its color</span><select id="rainCol"></select></div>\n      <div class="opt"><span>Time of day'); page = swap(page, '<button id="lunchMenu">', '<button id="btlGo"><i>🏠</i>Go home</button>\n      <button id="lunchMenu">');
 page = swap(page, '<button class="mX" data-close', '<button id="btlHikers" type="button">\u2190 My hikers</button><button class="mX" data-close');      // back to the character screen (owner, 2026-12-29)
 page = page.replace('</body>', `<style>${rd(join(here, 'src/trail.css'), 'utf8')}</style></body>`); wr(join(out, ID + '.html'), page); parts.push(js, page); console.log(ID, (js.length / 1e6).toFixed(1) + ' MB'); }
 

@@ -90,7 +90,7 @@ export class BornPerson extends Person {
     super(look, { ...opts, res: 128, skinRes: 128, div: 2, skinDiv: 8, once: true });
     this.born = true; this.take();
   }
-  build() { super.build(); this.hush(); if (now === this) { this.height = Char.H; this.fitGear(); } }
+  build() { super.build(); this.hush(); this.tall0 = this.height; if (now === this) { this.height = Char.H; this.fitGear(); } }
   // everything of the old hiker but the gear stays out of the picture
   hush() {
     const keep = new Set(); for (const g of [this.pack, this.straps, this.lampOn]) g?.traverse((o) => keep.add(o));
@@ -135,15 +135,26 @@ export class BornPerson extends Person {
     const L = this.poles; if (!L || this.stowed) return; SIDES.forEach((s, i) => {
       const m = L.meshes[i], o = Idle.off[s] + 3; if (!m.visible) return; T.set(0, -L.len, 0).applyQuaternion(m.quaternion).add(m.position);
       D.copy(Idle.hand[s].W).applyMatrix4(Idle.M[o]).multiplyScalar(Char.k); D.y += Stage.char.position.y; D.add(ax.copy(this.gait.arm[s].grip).applyQuaternion(W['hand.' + s]));
-      m.position.copy(D); m.quaternion.setFromUnitVectors(UP, D.sub(T).normalize());
+      if (this.poleK) m.scale.y = Math.min(1.7, Math.max(0.7, D.distanceTo(T) / L.len)); m.position.copy(D); m.quaternion.setFromUnitVectors(UP, D.sub(T).normalize());
     });
+  }
+  // This body may be much taller, shorter, broader or slimmer than the hidden hiker, who stops growing earlier. Everything the hiker wears is moved and sized
+  // from hip joint to hip joint and from shoulder to shoulder (owner, 2026-12-30: a very tall hiker wore the pack below the belt)
+  size(k, y0) {
+    const v = this.piv, S = Idle.hand.L.S, h = Move.Q?.L.h; if (!S || !h) return; const s0 = v['upperarm.L'], h0 = v['thigh.L'], cl = (x, a, b) => Math.min(b, Math.max(a, x));
+    const hy = h.y * k + y0, sy = S.y * k + y0, ry = this.rs = cl((sy - hy) / (s0.y - h0.y), 0.6, 2), rx = cl(Math.abs(S.x) * k / Math.abs(s0.x), 0.7, 1.7), rz = (ry + rx) / 2, hz = (h.z + S.z) / 2 * k, hz0 = (h0.z + s0.z) / 2;
+    const Y = (y) => hy + (y - h0.y) * ry, Z = this.toZ = (z) => hz + (z - hz0) * rz; this.hipY = Y(v.hips.y); this.neckY = Y(v.neck.y); this.chestY = Y(v.chest.y);
+    const p = this.pack; if (p && (p.parent === this.bones.spine3 || p.parent === this.bones.hips)) { const b = v[p.parent === this.bones.hips ? 'hips' : 'spine3'], o = (p.userData.home0 ||= p.position.clone()); p.position.set(o.x * rx, Y(b.y + o.y) - b.y, Z(b.z + o.z) - b.z); p.scale.setScalar(ry); }
+    const g = this.straps?.geometry; if (g) { const A = g.attributes.position, P = (g.userData.p0 ||= A.array.slice()); for (let i = 0; i < A.count; i++) A.setXYZ(i, P[i * 3] * rx, Y(P[i * 3 + 1]), Z(P[i * 3 + 2])); A.needsUpdate = true; }
+    const l = this.lampOn, hd = asV(Idle.P.head); if (l) { const o = (l.userData.home0 ||= l.position.clone()), n = asV(Idle.P.head), rh = cl((Char.H - n.y * k) / (this.tall0 - v.head.y), 0.7, 1.6); l.position.set(o.x * rh, n.y * k + y0 - v.head.y + o.y * rh, n.z * k - v.head.z + o.z * rh); l.scale.setScalar(rh); void hd; }
+    this.poleK = Math.abs(sy / s0.y - 1) > 0.04; this.fit = { ry: +ry.toFixed(3), rx: +rx.toFixed(3), hy: +hy.toFixed(3), hy0: +h0.y.toFixed(3), sy: +sy.toFixed(3), sy0: +s0.y.toFixed(3), H: Char.H, H0: this.tall0, head: [+(asV(Idle.P.head).y * k + y0).toFixed(3), +v.head.y.toFixed(3)] };
   }
   // The pack and its straps were cut for the hiker's body and clothes. Here they are moved to where this body's own back, chest and clothes are
   fitGear() {
-    if (!this.pack || !this.lay || !Human.P) return; const k = Char.k, y0 = Char.off - this.rig.position.y, L = [], part = Char.part, add = (V, N, n, ref) => { for (let i = 0; i < n; i++) { if (part && (ref ? part[ref[i * 3]] || part[ref[i * 3 + 1]] || part[ref[i * 3 + 2]] : part[i])) continue; const y = V[i * 3 + 1] * k + y0; if (y < this.piv.hips.y - 0.12 || y > this.piv.neck.y + 0.12) continue; L.push([V[i * 3] * k, y, V[i * 3 + 2] * k, N[i * 3], N[i * 3 + 1], N[i * 3 + 2], ref ? 0 : 1]); } };
+    if (!Human.P) return; const k = Char.k, y0 = Char.off - this.rig.position.y; this.size(k, y0); if (!this.pack || !this.lay) return; const L = [], hipY = this.hipY, neckY = this.neckY, chestY = this.chestY, lay = this.lay, front = this.toZ(lay.front), part = Char.part, add = (V, N, n, ref) => { for (let i = 0; i < n; i++) { if (part && (ref ? part[ref[i * 3]] || part[ref[i * 3 + 1]] || part[ref[i * 3 + 2]] : part[i])) continue; const y = V[i * 3 + 1] * k + y0; if (y < hipY - 0.12 || y > neckY + 0.12) continue; L.push([V[i * 3] * k, y, V[i * 3 + 2] * k, N[i * 3], N[i * 3 + 1], N[i * 3 + 2], ref ? 0 : 1]); } };
     add(Human.P, Char.body.N, 13380); for (const c of ['utop', 'bottom', 'top', 'outfit', 'sash']) { const g = Char.slots[c]; if (g?.V && g.mesh?.N) add(g.V, g.mesh.N, g.n, g.ref); }
-    let back = 9; for (const q of L) if (Math.abs(q[0]) < 0.09 && q[1] > this.piv.hips.y + 0.17 * this.lay.k && q[1] < this.piv.chest.y + 0.05) back = Math.min(back, q[2]);
-    if (back < 9) { const z = back + 0.014 - this.lay.front; this.shift = z; if (Math.abs(z) < 0.2) this.pack.position.z += z; }
+    let back = 9; for (const q of L) if (Math.abs(q[0]) < 0.09 && q[1] > hipY + 0.17 * lay.k * this.rs && q[1] < chestY + 0.05) back = Math.min(back, q[2]);
+    if (back < 9) { const z = back + 0.014 - front; this.shift = z; if (Math.abs(z) < 0.2) this.pack.position.z += z; }
     const s = this.straps; if (!s) return; const G = s.geometry.attributes.position, n = G.count, R = new Map(), C = 0.03, id = (x, y, z) => Math.round(x / C) + ',' + Math.round(y / C) + ',' + Math.round(z / C);
     for (const q of L) { const i = id(q[0], q[1], q[2]); (R.get(i) || R.set(i, []).get(i)).push(q); }
     const D3 = new Float32Array(n * 3), mag = new Float32Array(n);

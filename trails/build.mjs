@@ -86,6 +86,13 @@ game = swap(game, /zone:e=>(\(Prefs\.get\('side'\).*this\.pad\.band\(\)),\n/, (m
   n = 0; game = game.replace(/Math\.sin\(([ea])\)\*Math\.min\(1,Math\.abs\(\1\)\*2\)\*dt\*\.[79]5\*(M\.m|m);/g, (m, e, k) => (n++, `__btl.turn.step(${e},dt,${k},M.p);`)); if (n !== 4) throw Error('home camera steps: ' + n + ' instead of 4'); }
 game = swap(game, 'if(free>850){ /* straight in behind', 'if(free>850&&__btl.turn.on){ /* straight in behind'); game = swap(game, 'else if(q&&free>1300){', 'else if(q&&free>1300&&__btl.turn.on){');
 game = swap(game, 'ui:1,metric:0}', 'ui:1,metric:0,turn:1}'); game = swap(game, "pick('Walk with',", "sw('Camera turns with you','Walking and flying. Off, it turns only when you turn it',!!this.get('turn'),q=>this.set('turn',q?1:0)); pick('Walk with',");
+// panels, rails and light strips along the halls stop at every door instead of running across it (owner, 2026-12-30)
+{ const i = game.indexOf('const Halls={'), j = game.indexOf('const Work={', i); if (i < 0 || j < 0) throw Error('halls'); let h = game.slice(i, j), n = 0;
+  h = h.replace(/g\.box\((s\*\(w-\.\d+\)),([\d.]+|h),L\/2,([\d.]+),([\d.]+),L-\.\d,/g, (m, x, y, a, b) => (n++, `Deep.rail(g,${x},${y},L,${a},${b},Z,`)); if (n !== 7) throw Error('hall rails: ' + n);
+  game = game.slice(0, i) + "Deep.rail=function(g,x,y,L,a,h,Z,...m){ const o=Floors[this.f].home?.69:1.03, D=y<2.1?[...Z].sort((p,q)=>p-q):[]; let z=.1; for(const c of [...D,L-.1+o]){ const e=Math.min(c-o,L-.1); if(e-z>.03) g.box(x,y,(z+e)/2,a,h,e-z,...m); z=c+o; } };\n" + h + game.slice(j); }
+// Back at home leads to the hikers, not to the creator (owner, 2026-12-30)
+game = swap(game, "$('#aBack').onclick=()=>World.leave();", "$('#aBack').onclick=async()=>{ if(World.busy||!World.on) return; await World.leave(); await __btl.keep(); __btl.lineup(); };");
+game = swap(game, "$('#veilT').textContent='Back to the studio'", "$('#veilT').textContent='Back to your hikers'");
 // a look at the pet instead of the bust (owner, 2026-12-29)
 game = swap(game, "['full','Full'],['bust','Bust'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back']]", "['full','Full'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back'],['pet','Pet']]");
 game = swap(game, "const on=UI.tab==='pet'&&", "const on=(UI.tab==='pet'||Cam.view==='pet')&&");

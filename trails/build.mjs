@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url)), root = resolve(here, '..'), at = resolve(process.argv[2] || join(root, '../AppalachianTrail')), out = join(root, 'preview');
+import { beauty } from './beauty.mjs';
 const { build } = createRequire(join(at, 'package.json'))('esbuild'); mkdirSync(out, { recursive: true });
 const swap = (t, a, b) => { if (!(a instanceof RegExp ? a.test(t) : t.includes(a))) throw Error('The trail or the game changed, this is no longer there: ' + String(a).slice(0, 90)); return t.replace(a, typeof b === 'string' ? () => b : b); };
 
@@ -45,6 +46,7 @@ const EDIT = {
     return swap(t, '{ b: S().visit.beast,', "{ b: S().visit.beast === 'person' ? 'eagle' : S().visit.beast,");                                               // the live trail games do not know a flying person: they see an eagle
   }
 };
+{ const B = beauty(swap); for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
 const plug = { name: 'born-to-live', setup(b) {
   b.onResolve({ filter: /^three$/ }, () => ({ path: join(here, 'src/three-shim.cjs') }));
   b.onResolve({ filter: /^@at\// }, (a) => ({ path: join(at, 'src', a.path.slice(4)) })); b.onResolve({ filter: /^@btl\// }, (a) => ({ path: join(here, 'src', a.path.slice(5)) }));
@@ -69,12 +71,18 @@ game = swap(game, "const Look={\n", "const Look={\n  outfit:[[C_.pin,1],[C_.gn.m
 game = swap(game, "const Fit={\n", rd(join(here, 'src/shops.js'), 'utf8') + "const Fit={\n  ...TrailFit,\n");
 game = swap(game, "K:{town:'btl.town',jungle:'btl.jungle',camp:'btl.camp'}", "K:{town:'btl.town',jungle:'btl.jungle',camp:'btl.camp',hike:'btl.hike',at:'at-hike-v1-btl',shots:'at-hike-photos-btl'}");      // hikes and gear belong to the character, like the rest of their life
 game = swap(game, "Everyone who walks into the jungle needs a name.", 'Every hiker needs a name.'); game = swap(game, "'Go to the lounge':'Begin adventure'", "'Go to the lounge':'Ready to go'");
+game = swap(game, "['Save them here','The bookmark keeps this character. Every saved character lives a life of their own.','#bSave']", "['Your hikers','The bookmark keeps this hiker and shows everybody you have made. Each one lives a life of their own.','#bSave']");
 game = swap(game, "['Ready?','This takes you into the world, and later back to where you left off.','#go']", "['Ready?','This takes you to the trails, and later back to where you left off.','#goTrail']");
+// the studio's soft shadows are made for its spotlights. On the trail the sun needs three.js's own: keep those, host.js puts them back before a trail starts
+game = swap(game, "{ const C=THREE.ShaderChunk, a=C.shadowmap_pars_fragment,", "{ window.__sunShade={shadowmap_pars_fragment:THREE.ShaderChunk.shadowmap_pars_fragment,lights_fragment_begin:THREE.ShaderChunk.lights_fragment_begin}; const C=THREE.ShaderChunk, a=C.shadowmap_pars_fragment,");
+// a look at the pet instead of the bust (owner, 2026-12-29)
+game = swap(game, "['full','Full'],['bust','Bust'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back']]", "['full','Full'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back'],['pet','Pet']]");
+game = swap(game, "const on=UI.tab==='pet'&&", "const on=(UI.tab==='pet'||Cam.view==='pet')&&");
 const G = await build({ entryPoints: [join(at, 'src/gear.js')], bundle: true, format: 'esm', write: false, plugins: [plug] }).then((r) => import('data:text/javascript;base64,' + Buffer.from(r.outputFiles[0].text).toString('base64')));
 const kit = (k) => { const s = { food: 0, water: 0 }; G.preset(s, k); return G.ITEMS.filter((i) => s.gear[i.id].on).map((i) => [i.id, s.gear[i.id].v]); };
 const gear = { items: G.ITEMS, notes: Object.fromEntries(Object.entries(G.PICKS).map(([k, p]) => [k, p.note])), pics: Object.keys(G.PICKS), pocket: [...G.PACKLESS_OK], caps: G.CAPS, bottle: G.BOTTLE.cost, kits: { budget: kit('budget'), standard: kit('standard') } };
 const stamp = createHash('sha256').update(js).update(page).digest('hex').slice(0, 10), i = game.lastIndexOf('</body>');
-game = game.slice(0, i) + `<script>window.__trailV='${stamp}'; window.__trailDir='preview/'; window.__trailBase='../AppalachianTrail/';window.__trailGear=${JSON.stringify(gear)};</script>\n<script>${rd(join(here, 'src/host.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/home.js'), 'utf8')}</script>\n` + game.slice(i);
+game = game.slice(0, i) + `<script>window.__trailV='${stamp}'; window.__trailDir='preview/'; window.__trailBase='../AppalachianTrail/';window.__trailGear=${JSON.stringify(gear)};</script>\n<script>${rd(join(here, 'src/host.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/home.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/lineup.js'), 'utf8')}</script>\n` + game.slice(i);
 // this version is a hiking game with a name of its own (owner, 2026-12-29). GAME stays: it is the mark inside saved character files, so characters can move between the two games
 const NAME = 'Miles From Home';
 game = swap(game, '<h1>Born To Live</h1>', `<h1>${NAME}<small>Walk America’s great trails</small></h1>`);

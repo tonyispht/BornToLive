@@ -43,3 +43,11 @@ The game presents itself as a **trail game with a life attached**, although it i
 2. Done (first version): the front door, three ways to hike, going home and back, two shops, the trail in the game's look.
 3. Next: working on the trail (hostel and trail crew jobs), patches and photos on the wall at home, a cinematic arrival, rent or a business while away as a choice.
 4. PCT, CDT and Florida. Then the live game, when the owner says so.
+
+
+## Added 2026-12-29 (owner's requests)
+- **The game opens with the lineup** (`src/lineup.js`): everybody saved stands in a row on the trail, the last one played first, with their hike and a Continue hiking button. More than four scroll sideways. Buttons: Home, Edit, New hiker; the three dots open the old Characters sheet (delete, share, scenes, codes). The bookmark keeps the hiker and opens the row. Whoever sets out is saved without asking. An unfinished new hiker waits as "New".
+- Pictures of the row are taken by the studio, once per look, in front of black and of white, and kept in `btl.stand.<id>`. Backdrop: `preview/lineup.webp`, a picture of the trail itself.
+- **Trail light and color** live in `beauty.mjs`. The game replaces three.js's shadow code for its studio lamps; `__sunShade` puts the original back before a trail starts. Without that the woods have no sun and no shade.
+- **Panels on the trail never scroll**: `B.fit` in `host.js`, `data-fit` in `trail.css`.
+- **Views**: Pet instead of Bust. Without a pet it opens the Pet tab.

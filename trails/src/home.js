@@ -16,7 +16,9 @@
   const saved=()=>{ try{ return JSON.parse(localStorage.getItem(HK)||'null'); }catch(e){ return null; } };
   const MODE={peaceful:'Peaceful Walk',real:'Real Hike',scratch:'From Scratch'}, styleOf=S=>S.scratch?'scratch':S.mode==='peaceful'?'peaceful':'real';
   /* the hike that is under way, if there is one */
-  const hike=()=>{ const v=saved(); if(!v?.S||!(v.S.hiked>1||v.S.scratch)) return null; return {id:'at',name:'Appalachian Trail',style:styleOf(v.S),mi:(v.S.s||0)/1609.344}; };
+  const told=v=>!v?.S||!(v.S.hiked>1||v.S.scratch)?null:{id:'at',name:'Appalachian Trail',style:styleOf(v.S),mi:(v.S.s||0)/1609.344}, hike=()=>told(saved());
+  /* the same for anybody who was saved, playing now or not */
+  B.hikeOf=c=>{ const o=Lives.of(c); let h=null; try{ h=told(JSON.parse(o.at||'null')); if(h) h.home=!!JSON.parse(o.hike||'null')?.athome; }catch(e){} return h; };
 
   /* ---------- from the trail to the front door ---------- */
   /* S is the hike as it stands. Starting from scratch there is one wallet and one set of gear; on other hikes the hike keeps its own */
@@ -26,8 +28,8 @@
     box.querySelector('p').textContent=`The hike waits at mile ${(S.s/1609.344).toFixed(1)}. `+(st==='scratch'?`Your gear, your food and ${usd(S.cash||0)} come home with you.`:st==='real'?'The money on this hike stays with the hike. At home you earn your own.':'Come back whenever you like.'); const [y,n]=box.querySelectorAll('button'); n.onclick=()=>box.remove(); y.onclick=()=>{ y.disabled=true; homeward(S); t.save(); fresh({to:'home'}); }; document.body.append(box); };
   /* into the life: straight to the front door, or to the camp of somebody without a home */
   function bringHome(){ const v=saved(); if(v?.S&&(v.S.hiked>1||v.S.scratch)&&!load().athome){ homeward(v.S); try{ localStorage.setItem(HK,JSON.stringify(v)); }catch(e){} } }
-  async function live(){ if(World.on||World.busy) return; bringHome(); const T=Town.load(); if(T?.home) T.low=1; await World.enter(); arrive(); }
-  B.live=()=>B.named(()=>live());
+  async function live(){ if(World.on||World.busy) return; bringHome(); B.lineupOff?.(); const T=Town.load(); if(T?.home) T.low=1; await World.enter(); arrive(); }
+  B.live=()=>B.named(async()=>{ await B.keep?.(); live(); });
   function arrive(){ const p=load(), T=Town.T; if(!T) return; if(p.bring){ const n=p.bring; p.bring=0; save(p); Town.add(n,'left from the trail'); } if(p.greet){ p.greet=0; save(p); setTimeout(()=>World.on&&!q('dialog[open]')&&Town.hello(),900); } }
 
   /* ---------- the shops ---------- */
@@ -82,9 +84,13 @@
   { const r=Hints.rows; Hints.rows=function(b){ if(Town.T){ const h=hike(),p=get(),n=NEED.filter(k=>has(p,k)).length; Town.head(b,'The trail'); Town.btn(b,h?'Back to the trail':'Start a hike',h?`${h.name}, mile ${h.mi.toFixed(1)}. ${MODE[h.style]}`:'The Appalachian Trail is ready when you are','Go',()=>{ trailhead(); }); Town.btn(b,'Long Trail Outfitters',`Floor ${Town.lv('market')}. You own ${n} of the ${NEED.length} things most hikers carry`,'Go',()=>Hints.biz('outfit')); Town.btn(b,'The Resupply',`Floor ${Town.lv('market')}. You have ${p.food.toFixed(1)} pounds of trail food`,'Go',()=>Hints.biz('resupply')); } return r.call(this,b); }; }
   const css=mk('style'); css.textContent=`#toTrail{position:fixed;left:14px;bottom:calc(30px + env(safe-area-inset-bottom));height:52px;padding:0 20px 0 16px;border-radius:26px;background:linear-gradient(180deg,#ff8f73,#ff6f50);color:#2a120b;font:600 15px Figtree,system-ui,sans-serif;display:flex;align-items:center;gap:6px;z-index:1;border:0}#toTrail[hidden],.film #toTrail,.still #toTrail,.atpc #toTrail,.fly #toTrail{display:none}.gpic{width:76px;height:48px;object-fit:cover;border-radius:8px;flex:none;margin-right:10px}.gcash{display:block;padding:8px 0 12px}.gcash span{display:block;margin-bottom:6px}.gcash input{width:100%;height:34px;accent-color:var(--acc,#ff7a5c)}`; document.head.append(css);
 
+  /* ---------- the pet view: close to whoever sits beside you. Without a pet it leads to choosing one ---------- */
+  { const {Cam,Pet,Beasts}=A, t0=Cam.target_, g0=Cam.go; Cam.target_=function(v){ if(v!=='pet') return t0.call(this,v); const p=Pet.cfg(), D=p?Pet.look(p):{}, small=D.small||D.cat, k=p?.sz||1; return [small?.5:.66,(small?.19:.45)*k,.34,(small?.56:1.18)*k]; };
+    Cam.go=function(v,s){ if(v==='pet'&&!World.on){ if(!Pet.cfg()){ UI.show('pet'); UI.toast('Choose a pet first, then come closer',3200); return; } this.t.th=.12; this.t.ph=.10; } return g0.call(this,v,s); }; }
+
   /* ---------- coming in ---------- */
   let way=null; try{ way=JSON.parse(sessionStorage.getItem('btl.way')||'null'); sessionStorage.removeItem('btl.way'); }catch(e){}
-  if(way?.to!=='trail') B.unpack(); if(!way) return;
+  B.coming=way; if(way?.to!=='trail') B.unpack(); if(!way) return;
   const v=mk('div','','<h2></h2><p>One moment</p><i><u></u></i>'); v.id='trlLoad'; v.style.animation='none'; v.querySelector('h2').textContent=way.to==='home'?'Going home':'Back to the trail'; document.documentElement.append(v);
   const t=setInterval(()=>{ if(!UI.ready||!B.ready) return; clearInterval(t); v.remove(); if(way.to==='trail') B.go(way.id,way.name,way.start); else live(); },150);
 })();

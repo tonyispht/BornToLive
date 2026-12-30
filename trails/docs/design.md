@@ -1,4 +1,6 @@
-# The long trails inside Born To Live
+# Miles From Home (the long trails inside Born To Live)
+
+**Name:** the owner chose *Miles From Home* on 2026-12-29 for this hiking version. Born To Live stays Born To Live. Players never see the old name here; only `GAME` keeps it, as the mark in saved character files, so characters move between both games.
 
 Owner's wish (2026-12-29): the Appalachian, Pacific Crest, Continental Divide and Florida trails become places in Born To Live, with Born To Live's own characters, as beautiful and as customizable as they are. A hike is part of a character's life. Everything on a preview first; the live game stays as it is until he approves.
 

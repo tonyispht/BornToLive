@@ -75,4 +75,9 @@ const kit = (k) => { const s = { food: 0, water: 0 }; G.preset(s, k); return G.I
 const gear = { items: G.ITEMS, notes: Object.fromEntries(Object.entries(G.PICKS).map(([k, p]) => [k, p.note])), pics: Object.keys(G.PICKS), pocket: [...G.PACKLESS_OK], caps: G.CAPS, bottle: G.BOTTLE.cost, kits: { budget: kit('budget'), standard: kit('standard') } };
 const stamp = createHash('sha256').update(js).update(page).digest('hex').slice(0, 10), i = game.lastIndexOf('</body>');
 game = game.slice(0, i) + `<script>window.__trailV='${stamp}'; window.__trailDir='preview/'; window.__trailBase='../AppalachianTrail/';window.__trailGear=${JSON.stringify(gear)};</script>\n<script>${rd(join(here, 'src/host.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/home.js'), 'utf8')}</script>\n` + game.slice(i);
+// this version is a hiking game with a name of its own (owner, 2026-12-29). GAME stays: it is the mark inside saved character files, so characters can move between the two games
+const NAME = 'Miles From Home';
+game = swap(game, '<h1>Born To Live</h1>', `<h1>${NAME}<small>Walk America’s great trails</small></h1>`);
+game = swap(game, /<meta name="claude:search" content="[^"]*">/, `<meta name="description" content="${NAME}: walk America’s great long trails as a character you made yourself. Go home, earn your gear, come back.">`);
+game = game.replace(/Born To Live/g, (m, i) => (game.slice(i - 6, i) === "GAME:'" ? m : NAME)).replaceAll('BORN TO LIVE', NAME.toUpperCase());
 wr(join(out, 'index.html'), game); console.log('preview', stamp, (js.length / 1e6).toFixed(1) + ' MB trail', (game.length / 1e6).toFixed(1) + ' MB game', existsSync(join(root, 'preview/at.html')));

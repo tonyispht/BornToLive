@@ -93,6 +93,8 @@ game = swap(game, 'ui:1,metric:0}', 'ui:1,metric:0,turn:1}'); game = swap(game, 
 // Back at home leads to the hikers, not to the creator (owner, 2026-12-30)
 game = swap(game, "$('#aBack').onclick=()=>World.leave();", "$('#aBack').onclick=async()=>{ if(World.busy||!World.on) return; await World.leave(); await __btl.keep(); __btl.lineup(); };");
 game = swap(game, "$('#veilT').textContent='Back to the studio'", "$('#veilT').textContent='Back to your hikers'");
+// five hikers around the fire (owner, 2026-12-30). Nobody who is there already is lost: only the button that makes one more says no
+game = swap(game, "if(L.length>=24){ UI.toast('24 characters is the most. Delete one first'); return null; }", "if(L.length>=(fresh===false?24:5)){ UI.toast('Five hikers fit around the fire. Delete one first'); return null; }");
 // a look at the pet instead of the bust (owner, 2026-12-29)
 game = swap(game, "['full','Full'],['bust','Bust'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back']]", "['full','Full'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back'],['pet','Pet']]");
 game = swap(game, "const on=UI.tab==='pet'&&", "const on=(UI.tab==='pet'||Cam.view==='pet')&&");

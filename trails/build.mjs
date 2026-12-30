@@ -80,6 +80,11 @@ game = swap(game, "{ const C=THREE.ShaderChunk, a=C.shadowmap_pars_fragment,", "
 game = swap(game, 'h.lastChild.textContent=d; h.lastChild.hidden=!d;', "{ const e=h.querySelector('em'); e.textContent=d; e.hidden=!d; }");
 // a walking stick that the player moved (ui.js) answers around its new place
 game = swap(game, /zone:e=>(\(Prefs\.get\('side'\).*this\.pad\.band\(\)),\n/, (m, a) => `zone:e=>window.__btl?.ui?.near?.(e)??(${a}),\n`);
+// the camera turns with the walker and the flyer, with a switch in the settings (owner, 2026-12-29; ui.js has the rule)
+{ let n = 0; game = game.replace(/M\.p&&performance\.now\(\)-\(((?:this|W)\.drag)\|\|0\)>(1[46]00)\)\{/g, (m, d, w) => (n++, `__btl.turn.want(M.p,${d},${w})){`)); if (n !== 4) throw Error('home camera: ' + n + ' places instead of 4');
+  n = 0; game = game.replace(/Math\.sin\(([ea])\)\*Math\.min\(1,Math\.abs\(\1\)\*2\)\*dt\*\.[79]5\*(M\.m|m);/g, (m, e, k) => (n++, `__btl.turn.step(${e},dt,${k},M.p);`)); if (n !== 4) throw Error('home camera steps: ' + n + ' instead of 4'); }
+game = swap(game, 'if(free>850){ /* straight in behind', 'if(free>850&&__btl.turn.on){ /* straight in behind'); game = swap(game, 'else if(q&&free>1300){', 'else if(q&&free>1300&&__btl.turn.on){');
+game = swap(game, 'ui:1,metric:0}', 'ui:1,metric:0,turn:1}'); game = swap(game, "pick('Walk with',", "sw('Camera turns with you','Walking and flying. Off, it turns only when you turn it',!!this.get('turn'),q=>this.set('turn',q?1:0)); pick('Walk with',");
 // a look at the pet instead of the bust (owner, 2026-12-29)
 game = swap(game, "['full','Full'],['bust','Bust'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back']]", "['full','Full'],['face','Face'],['hand','Hand'],['feet','Feet'],['back','Back'],['pet','Pet']]");
 game = swap(game, "const on=UI.tab==='pet'&&", "const on=(UI.tab==='pet'||Cam.view==='pet')&&");

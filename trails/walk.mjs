@@ -5,7 +5,8 @@
 // The trail's own files are not changed: these are edits at build time, merged into build.mjs like beauty.mjs. R = roam in main.js: { x, z, yaw, free (led by the stick), d (metres from the path) }
 const CODE = String.raw`
 /* ---------- walk anywhere ---------- */
-const foot = { id: null, cand: null, x: 0, y: 0, cx: 0, cy: 0, mine: false, k: 0, told: 0, camp: null, L: [], lx: 1e9, lz: 1e9, floor: null, edge: -99, step: 0, sp: false, m: 0, r: 0, s: 0, v: 0, ran: 0, look: -99, shift: 0 }, FOOT_R = 42;
+const foot = { id: null, cand: null, x: 0, y: 0, cx: 0, cy: 0, mine: false, k: 0, told: 0, camp: null, L: [], lx: 1e9, lz: 1e9, floor: null, edge: -99, step: 0, sp: false, m: 0, r: 0, s: 0, v: 0, ran: 0, look: -99, shift: 0, swing: false }, FOOT_R = 42;
+const turns = () => window.__btl.turn.on;      // the setting "Camera turns with you" (ui.js)
 const footFree = () => started && mode === 'hike' && !flight.air && !clean && !document.body.classList.contains('uiedit') && !watchNow() && !fall && !rescue && !bath && !townWalk && !townScene && !collapsing;
 const strolling = () => !!foot.camp && foot.camp === active && !!roam && !roam.auto && Math.hypot(roam.x - campAt().x, roam.z - campAt().z) < 160;
 const campAt = () => (active.wild ? active.site : active.G.position);
@@ -40,9 +41,10 @@ function footTick(dt) {
       to('m', Math.min(1, mag / 0.55), 5, 6); to('r', worn ? 0 : smooth(0.6, 0.95, mag), 4.6, 4.6); const go = foot.r > 0.55 && mag > 0.9 && (onKeys ? !!foot.dash : foot.sp) && wade.depth < 0.8 && !worn; to('s', go ? 1 : 0, 2.6, 3.6);
       foot.v = foot.m * lerp(lerp(1.4, 3.2, foot.r), 5.4, foot.s); running = foot.r > 0.5; if (go && S.mode !== 'peaceful') S.energy = Math.max(0, S.energy - dt * 0.05);
       if (running && !go && (foot.ran += dt) > 5) { foot.ran = -1e9; try { if (!localStorage['btl.sprint']) { localStorage['btl.sprint'] = 1; toast('You can sprint too', matchMedia('(pointer:fine)').matches ? 'tap Shift twice and hold it' : 'pull the stick well past its edge', 5); } } catch { /* private window */ } } }
-    if (t - foot.look > 1.6) { const e = Math.atan2(Math.sin(roam.yaw - heading), Math.cos(roam.yaw - heading)); heading += Math.sin(e) * Math.min(1, Math.abs(e) * 2) * dt * 0.75 * foot.m; }      // and the view swings round gently behind them, as at home
+    foot.swing = false; if (turns() && t - foot.look > 1.6) { const e = Math.atan2(Math.sin(roam.yaw - heading), Math.cos(roam.yaw - heading)); heading += Math.sin(e) * Math.min(1, Math.abs(e) * 2) * dt * window.__btl.turn.RATE * foot.m; }      // and the view turns with them, as at home
     foot.mine = true; if (!walking) { setWalking(true); $('walk').textContent = '▶ Walk'; $('walk').classList.remove('stop'); }
-  } else if (foot.mine) { foot.mine = false; running = !!foot.keepRun; foot.m = foot.r = foot.s = 0; if (walking) setWalking(false); curSpeed = 0; }
+  } else if (foot.mine) { foot.mine = false; foot.swing = turns() && !!roam && t - foot.look > 1.6; running = !!foot.keepRun; foot.m = foot.r = foot.s = 0; if (walking) setWalking(false); curSpeed = 0; }
+  if (foot.swing && (!roam?.free || drag || !turns() || Math.abs(Math.sin((roam.yaw - heading) / 2)) < 0.012)) foot.swing = false;      // let go of the stick: the view comes round behind, once
   if (S.offS !== undefined && !roam && ok) { const q = S.offS; delete S.offS; if (!S.visit && Math.abs(q - S.s) > 3) jump(q); }          // the game was closed in the woods: back to where the trail was left
   campPill(ok); document.body.classList.toggle('onpath', !!roam && !!roam.free && (roam.d ?? 0) < 2.5);
 }
@@ -128,7 +130,9 @@ export const walk = (swap) => ({
     t = swap(t, '// phones make no click for a second finger while the first is held down', CODE + '\n// phones make no click for a second finger while the first is held down');
     t = swap(t, "  if (mode === 'hike' && !fall) {\n    const st = flight.air ? 0 : steerIn();\n", "  footTick(dt); footFloor();\n  if (mode === 'hike' && !fall) {\n    const st = flight.air || !(steerL || steerR) ? 0 : steerIn();\n");
     // the camera keeps its own direction while the stick leads
-    t = swap(t, 'const want = fall ? fall.yaw : roam ? roam.yaw : dirAt(S.s);', 'const want = fall ? fall.yaw : roam ? (roam.free ? heading : roam.yaw) : dirAt(S.s);');
+    t = swap(t, 'const want = fall ? fall.yaw : roam ? roam.yaw : dirAt(S.s);', 'const want = fall ? fall.yaw : roam ? (roam.free && !flight.air && !foot.swing ? heading : roam.yaw) : dirAt(S.s), was = heading;');
+    t = swap(t, 'dt * (roam ? 7 : 1.4 + curSpeed * 0.25));', 'dt * (foot.swing ? 3.2 : roam ? 7 : 1.4 + curSpeed * 0.25));\n  const held = !turns() && mode === \'hike\' && !fall && (flight.air || cfg.view !== \'first\'); if (held) { yawOff -= heading - was; yawOff = Math.atan2(Math.sin(yawOff), Math.cos(yawOff)); }      // switched off: the picture keeps its direction, whoever turns');
+    t = swap(t, 'if (flight.flying && !drag) {', 'if (flight.flying && !drag && !held) {'); t = swap(t, 'if (walking && !flight.flying && !drag && Math.abs', 'if (walking && !held && !flight.flying && !drag && Math.abs');
     t = swap(t, 'clamp(roam ? roam.slope || 0 :', 'clamp(roam ? (roam.slope || 0) * (roam.free ? (walking ? Math.cos(roam.yaw - heading) : 0) : 1) :');
     t = swap(t, ': heading + Math.PI;\n    playerYaw = playerYaw === null', ': (roam?.free ? roam.yaw : heading) + Math.PI;\n    playerYaw = playerYaw === null');
     t = swap(t, 'Math.cos(wantYaw - playerYaw)) * Math.min(1, dt * 4);', 'Math.cos(wantYaw - playerYaw)) * Math.min(1, dt * (roam?.free ? 12 : 4));');

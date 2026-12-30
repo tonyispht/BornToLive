@@ -13,6 +13,12 @@
       low:'#bottom,#steer,#beastBar,#waveBar,#visitBar,#watchBar,#flyTag,#stick.rest', top:'#top,#devBar,#devBtn,#lastBeast,#fsBtn,#lampBtn,#fps', show:'#stBack,#campPill,#townBtn,#roadBtn,#waterBtn,#jumpBtn,#lunchBtn' },
     home:{ list:{'#aBack':'Back','#aStart':'Start over','#toTrail':'Trail','#aSun':'Time of day','#aSnd':'Sound','#aSet':'Settings','#aFull':'Full screen','#aNet':'Friends','#tHud':'My life','#cmp':'Compass','#aCamp':'Camp','#aMenu':'Menu','#lgEat':'Eat','#aFly':'Fly','#aAct':'Use','#tWild':'Live off the land','#aHug':'Hug','#aUp':'Climb','#aDn':'Dive','#aHov':'Hover','#aInv':'Turn over','#aBst':'Boost','#stick:not(.on)':'Walking stick'},
       low:'#aCamp,#aMenu,#lgEat,#aFly,#aAct,#tWild,#aHug,#aUp,#aDn,#aHov,#aInv,#aBst', top:'#tHud,#cmp,#aNet', show:'' } };
+  /* the camera turns with whoever you are, hiker or bird (owner, 2026-12-29). One switch for the trail and home, kept with home's settings (Prefs.turn).
+     want(): while walking, unless the player has just turned the view; after letting go it comes round behind once. step(): how far this frame */
+  const Pr=B.app.Prefs; let moved=0;
+  B.turn={ RATE:1.35, get on(){ return !!Pr.get('turn'); }, set(v){ Pr.d.turn=v?1:0; try{ localStorage.setItem(Pr.KEY,JSON.stringify(Pr.d)); }catch(e){} },
+    want(p,look,wait){ const n=performance.now(), own=n-(look||0)<=wait; if(!this.on){ moved=0; return false; } if(p){ moved=own?0:n; return !own; } if(own||n-moved>1500) moved=0; return !!moved; },
+    step(e,dt,m,p){ if(p) return Math.sin(e)*Math.min(1,Math.abs(e)*2)*dt*this.RATE*m; if(Math.abs(e)<.03) moved=0; return e*(1-Math.exp(-dt*3.2)); } };
   let where='home', P=PLACES.home, sSize, sPos, T={}, last='', edit=null;
   const side=()=>innerWidth>innerHeight?'l':'p', here=()=>((D[where]??={})[side()]??={}), seen=e=>{ if(!e) return null; const r=e.getBoundingClientRect(); return r.width>3&&r.height>3?r:null; };
   function size(){ if(!sSize) return; const pre=where==='trail'?'':'.adv '; const rule=(l,z)=>l.split(',').map(s=>pre+s).join(',')+`{zoom:${z.toFixed(3)}}`; sSize.textContent=rule(P.low,(where==='trail'?BASE:1)*D.z)+rule(P.top,where==='trail'?D.z:Math.min(D.z,1.25)); }
@@ -23,7 +29,7 @@
     if(!ch) return; const css=Object.entries(T).map(([s,t])=>`html body ${s}{translate:${t[0].toFixed(1)}px ${t[1].toFixed(1)}px!important}`).join(''); if(css!==last) sPos.textContent=last=css; }
   const calm=()=>{ T={}; last=''; if(sPos) sPos.textContent=''; place(); place(); };
   /* called when a place begins: at the start for home, and by the trail once it stands (the page is cleared in between) */
-  function start(w){ stop(); where=w; P=PLACES[w]; T={}; last=''; for(const e of [sSize,sPos]) e?.remove(); sSize=mk('style'); sPos=mk('style'); const css=mk('style'); css.textContent=CSS; document.head.append(css,sSize,sPos); size(); place(); setInterval(()=>{ if(!edit) place(); else edit.draw(); },200); addEventListener('resize',()=>setTimeout(()=>{ calm(); edit?.draw(); },60)); if(w==='trail') menu(); }
+  function start(w){ stop(); where=w; P=PLACES[w]; T={}; last=''; for(const e of [sSize,sPos]) e?.remove(); sSize=mk('style'); sPos=mk('style'); const css=mk('style'); css.textContent=CSS; document.head.append(css,sSize,sPos); size(); place(); setInterval(()=>{ if(!edit) place(); else edit.draw(); },200); addEventListener('resize',()=>setTimeout(()=>{ calm(); edit?.draw(); },60)); if(w==='trail'){ menu(); camera(); } }
 
   /* ---------- moving things ---------- */
   function begin(){ if(edit) return; if(where==='trail'){ const w=q('#walk'); if(w?.classList.contains('stop')) w.click(); q('#menu [data-close]')?.click(); const t=q('#toast'); if(t&&!t.textContent.trim()) t.innerHTML='Notices<small>show up here</small>'; } else q('#sheet')?.close?.();
@@ -40,6 +46,7 @@
 
   /* ---------- the settings ---------- */
   function menu(){ const g=q('#menu [data-tab=game]'); if(!g) return; const d=mk('div','opt'); d.innerHTML='<span>Size of buttons and bars <b></b></span><input type="range" min="60" max="140" step="5" aria-label="Size of buttons and bars">'; const i=d.querySelector('input'), b=d.querySelector('b'), v=()=>{ b.textContent=Math.round(D.z*100)+'%'; }; i.value=D.z*100; v(); i.oninput=()=>{ D.z=i.value/100; v(); size(); place(); }; i.onchange=keep; const m=mk('button','tile1','\u2725 Move the buttons'); m.type='button'; m.onclick=begin; g.prepend(d,m); q('#menuBtn')?.addEventListener('click',()=>{ i.value=D.z*100; v(); }); }
+  function camera(){ const c=q('#viewSel')?.closest('.opt'); if(!c) return; const d=mk('div','opt'); d.innerHTML='<span>Camera turns with you</span><select id="turnSel"><option value="1">On</option><option value="0">Off: only when you turn it</option></select>'; const s=d.querySelector('select'), v=()=>{ s.value=B.turn.on?'1':'0'; }; v(); s.onchange=()=>B.turn.set(+s.value); c.after(d); q('#menuBtn')?.addEventListener('click',v); }
   { const Pf=B.app.Prefs, o=Pf.open, {Town,World,UI}=B.app; Pf.open=function(){ o.call(this); const b=q('#sheetBody'); if(!b||!q('#sheet').open||!World.on) return; const h=mk('div'); Town.head(h,'Your screen'); const d=mk('label','pmd'), l=mk('span'), r=mk('input'); l.innerHTML='<b>Size of buttons</b><b></b>'; r.type='range'; r.min=60; r.max=140; r.step=5; r.value=D.z*100; const v=()=>{ l.lastChild.textContent=Math.round(D.z*100)+'%'; r.style.setProperty('--a','0%'); r.style.setProperty('--b',(r.value-60)/.8+'%'); }; v(); r.oninput=()=>{ D.z=r.value/100; v(); size(); place(); }; r.onchange=keep; d.append(l,r); h.append(d); Town.btn(h,'Move the buttons','Drag every button to where you want it','Go',()=>begin()); b.prepend(...h.childNodes); }; }
   /* at home a stick that was moved comes up around its new place */
   const near=e=>{ if(where!=='home'||!here()['#stick:not(.on)']) return undefined; const r=seen(q('#stick')); return r?Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<Math.max(84,r.width*.8):undefined; };

@@ -29,7 +29,7 @@ const EDIT = {
     t = swap(t, 'player.group.rotation.x = fall ? fall.roll : 0;', '');
     t = swap(t, 'if (third) player.update(dt, { swim:', 'if (third) player.update(dt, { fall, ko: collapsing ? 1 : 0, swim:');                                     // falls as in Born To Live
     t = swap(t, 'function creator(after, tab) {', 'function creator(after, tab) { return window.__btl.home();');                                                                       // the character is made in Born To Live
-    t = swap(t, 'window.__booted = true;\n  requestAnimationFrame((n) => { last = n; frame(n); });', 'window.__booted = true; Object.assign(window.__btl, { save, trail: { S: () => S, save, toast, temp: () => tempNow }, wake: () => audio.start() }); window.__btl.done();\n  requestAnimationFrame((n) => { last = n; frame(n); });');
+    t = swap(t, 'window.__booted = true;\n  requestAnimationFrame((n) => { last = n; frame(n); });', 'window.__booted = true; Object.assign(window.__btl, { save, trail: { S: () => S, save, toast, temp: () => tempNow, quality: () => QNAME[cfg.quality] }, wake: () => audio.start() }); window.__btl.done();\n  requestAnimationFrame((n) => { last = n; frame(n); });');
     // the elevation map in the game's own colors
     t = swap(t, "g.fillStyle = 'rgba(10,18,13,.86)'", "g.fillStyle = 'rgba(22,22,24,.88)'"); t = swap(t, "'rgba(176,196,92,1)'); gr.addColorStop(1, 'rgba(74,108,52,.95)')", "'rgba(255,138,108,.95)'); gr.addColorStop(1, 'rgba(120,52,38,.75)')"); t = swap(t, "'#f0f4c4'", "'#ffd0c2'"); t = swap(t, "g.fillStyle = '#ff6a4a'; g.beginPath(); g.arc", "g.fillStyle = '#1c1c1f'; g.beginPath(); g.arc"); t = swap(t, '`600 ${fs}px system-ui`', '`600 ${fs}px Figtree, system-ui`');
     return t;

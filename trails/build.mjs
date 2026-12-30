@@ -58,6 +58,7 @@ const made = await build({ entryPoints: [join(at, 'src/main.js')], bundle: true,
 const js = made.outputFiles[0].text; wr(join(out, 'at.js'), js);
 let page = rd(join(at, 'src/page.html'), 'utf8').replaceAll('%ICONS%', '').replaceAll('%VERSION%', 'preview').replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<link[^>]*>/g, '');
 page = walkPage(swap, page); page = swap(page, '<button id="lunchMenu">', '<button id="btlGo"><i>🏠</i>Go home</button>\n      <button id="lunchMenu">');
+page = swap(page, '<button class="mX" data-close', '<button id="btlHikers" type="button">\u2190 My hikers</button><button class="mX" data-close');      // back to the character screen (owner, 2026-12-29)
 page = page.replace('</body>', `<style>${rd(join(here, 'src/trail.css'), 'utf8')}</style></body>`); wr(join(out, 'at.html'), page);
 
 /* ---------- the game's own page, with a way in ---------- */

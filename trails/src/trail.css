@@ -46,7 +46,7 @@
 .btl #chips .meters{background:#161618e0!important;border:1px solid #ffffff24!important;border-radius:14px}.btl #chips .mt s{background:#9fe08a}.btl #chips .mt.mid s{background:#ffb35c}.btl #chips .mt.bad s{background:#ff7a5c}.btl #chips .mt.bad{background:#ff7a5c55}
 .btl #mile{font-weight:700!important}.btl #bar{background:#ffffff2b!important}.btl #bar #fill{background:var(--grad)!important}
 .btl #toast{font-style:normal!important;font-weight:600;font-size:18px;width:max-content;max-width:min(420px,88vw);padding:10px 20px;box-sizing:border-box;border-radius:20px;background:#1c1c1fd9;border:1px solid #ff7a5c80;box-shadow:0 0 18px #ff7a5c33;text-shadow:none!important}.btl #toast small{color:var(--dim);opacity:1;margin-top:2px}
-.btl #menu .mTop{align-items:center;justify-content:space-between}.btl #menu .mTop::before{content:'Menu';font-weight:700;font-size:22px;padding-left:6px}.btl #menu .mTop .mX{margin-left:auto}
+.btl #menu .mTop{align-items:center;justify-content:space-between}.btl #menu .mTop::before{content:'Menu';font-weight:700;font-size:22px;padding-left:6px}.btl #menu .mTop .mX{margin-left:8px}#menu #btlHikers{margin:0 0 0 auto;min-height:42px;width:auto;padding:0 16px;border-radius:21px;font-size:15px;font-weight:600;white-space:nowrap}
 /* panels that never scroll: data-fit 0 (roomy) .. 4 (tightest) is set by host.js */
 .btl :is(#arrive,#event,#camp){max-height:58vh!important;max-height:58dvh!important}
 .btl :is(#arrive,#event,#camp) .choices button{min-height:36px!important;border-radius:14px!important}

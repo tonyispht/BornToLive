@@ -34,7 +34,7 @@ function footTick(dt) {
     if (!drag) heading += Math.sin(a) * mag * dt * 0.5;                                         // and swings round gently behind them
     foot.k = 0.35 + 1.2 * mag; foot.mine = true; if (!walking) { setWalking(true); $('walk').textContent = '▶ Walk'; $('walk').classList.remove('stop'); }
   } else if (foot.mine) { foot.mine = false; if (walking) setWalking(false); curSpeed = 0; }
-  campPill(ok);
+  campPill(ok); document.body.classList.toggle('onpath', !!roam && !!roam.free && (roam.d ?? 0) < 2.5);
 }
 /* what cannot be walked through, and the floor of a lean-to */
 const OPEN_SHELTERS = { lean: 0.87, smokies: 0.90, shenandoah: 0.87, newengland: 0.62, quarry: 0 };
@@ -61,13 +61,33 @@ function footFloor() {
   pads.push(pad); foot.floor = { of: a, pad };
 }
 /* the way back to the camp or shelter panel */
-const pill = document.createElement('button'); pill.id = 'campPill'; pill.type = 'button'; pill.hidden = true; $('stBack').after(pill);
-function campPill(ok) { let on = ok && active && !trail.townHere() && (active.wild || active.s !== undefined); if (on) { const c = campAt(); on = Math.hypot(P.x - c.x, P.z - c.z) < (active.wild ? 20 : 22) && (active.wild || !walking || foot.mine); } if (pill.hidden === !on) { if (on && pill.of !== active) { pill.of = active; pill.textContent = active.wild ? '⛺ Your camp' : '🏕️ ' + active.data.n; } return; } pill.hidden = !on; if (on) { pill.of = active; pill.textContent = active.wild ? '⛺ Your camp' : '🏕️ ' + active.data.n; } }
+const pill = document.createElement('button'); pill.id = 'campPill'; pill.type = 'button'; pill.hidden = true; $('stBack').innerHTML = '↩<small>Trail</small>'; $('stBack').title = 'Back to the trail'; { const col = $('stBack').parentElement.querySelector('.stcol'); col.prepend(pill, $('stBack')); }
+function campPill(ok) { let on = ok && active && !trail.townHere() && (active.wild || active.s !== undefined); if (on) { const c = campAt(); on = Math.hypot(P.x - c.x, P.z - c.z) < (active.wild ? 20 : 22) && (active.wild || !walking || foot.mine); } if (pill.hidden === !on) { if (on && pill.of !== active) { pill.of = active; pill.innerHTML = '🏕️<small>' + (active.wild ? 'Camp' : 'Shelter') + '</small>'; pill.title = active.wild ? 'Your camp' : active.data.n; } return; } pill.hidden = !on; if (on) { pill.of = active; pill.innerHTML = '🏕️<small>' + (active.wild ? 'Camp' : 'Shelter') + '</small>'; pill.title = active.wild ? 'Your camp' : active.data.n; } }
 pill.onclick = () => { if (mode !== 'hike' || !active) return; setWalking(false); foot.off(); foot.mine = false; foot.camp = active; mode = 'arrive'; $('bottom').style.visibility = 'hidden'; if (!active.wild && !S.visited.includes(active.data.m)) { S.visited.push(active.data.m); trail.note('Reached ' + active.data.n + '.'); } arrivePanel(); show('arrive'); };
+/* tap what stands there: the shelter, the privy, the fire, the picnic table, your own bed */
+const TAPS = {
+  bed: () => [active.wild ? 'Your camp' : active.data.n, S.type === 'fkt' ? [] : [['sleep', active.wild ? '😴 Turn in for the night' : '😴 Sleep here tonight']]],
+  privy: () => ['🚽 The privy', [['usePrivy', '🚽 Use it']]],
+  fire: () => [active.wild ? 'Your fire' : 'The fire ring', [['fire', active.wild && !active.fireOk ? '🌄 Sit outside a while' : '🔥 Sit by the fire']]],
+  table: () => ['The picnic table', [['cook', '🍳 Eat, cook or make coffee']]]
+};
+function footTap() {
+  if (beastNow() || watchNow() || townWalk) return false; const R = ray.ray;
+  for (const [m, o] of privyObjs) if (Math.hypot(o.position.x - P.x, o.position.z - P.z) < 40 && ray.intersectObject(o, true).length) { setWalking(false); bathroom(); return true; }
+  if (!active) return false; const c = campAt(); if (Math.hypot(c.x - P.x, c.z - P.z) > 40) return false;
+  const B = (x0, y0, z0, x1, y1, z1) => new THREE.Box3(new THREE.Vector3(x0, y0, z0), new THREE.Vector3(x1, y1, z1)), L = []; let q = R;
+  if (active.wild) { const y = groundH(c.x, c.z), f = active.fire.position; L.push(['bed', B(c.x - 1.3, y, c.z - 1.3, c.x + 1.3, y + 1.6, c.z + 1.3)], ['fire', B(f.x - 0.8, f.y - 0.2, f.z - 0.8, f.x + 0.8, f.y + 1, f.z + 0.8)]); }
+  else if (active.dims) { const { W2, Dp } = active.dims, tx = -W2 / 2 - 1.9; active.G.updateMatrixWorld(true); q = R.clone().applyMatrix4(new THREE.Matrix4().copy(active.G.matrixWorld).invert()); L.push(['bed', B(-W2 / 2 - 0.3, 0, -Dp / 2 - 0.3, W2 / 2 + 0.3, 3.2, Dp / 2 + 0.3)], ['fire', B(-0.5, -0.2, Dp / 2 + 1.8, 1.1, 1, Dp / 2 + 3.4)], ['table', B(tx - 0.9, 0, 1.4, tx + 0.9, 1, 3.4)]); if (active.privy) L.push(['privy', B(W2 / 2 + 0.7, 0, -3.5, W2 / 2 + 2.5, 2.8, -1.7)]); }
+  let k = null, bd = 1e9; const v = new THREE.Vector3(); for (const [n, b] of L) if (q.intersectBox(b, v)) { const d = v.distanceTo(q.origin); if (d < bd) { bd = d; k = n; } }
+  if (!k) return false;
+  setWalking(false); foot.off(); foot.mine = false; foot.camp = active; if (!roam) { foot.told = 1; startRoam(heading); if (roam) { roam.d = 0; roam.free = true; } }
+  const [h, acts] = TAPS[k](); mode = 'arrive'; $('bottom').style.visibility = 'hidden';
+  $('arrive').innerHTML = '<h2>' + h + '</h2><div class="choices">' + acts.map(([a, n]) => '<button data-act="' + a + '">' + n + '</button>').join('') + (k === 'privy' ? '' : '<button data-act="full">🏕️ Everything here</button>') + '<button data-act="stroll">🚶 Keep walking</button></div>'; show('arrive'); return true;
+}
 function stroll() {
-  foot.camp = active; if (!active.wild) S.done[active.data.m] = 1; show('arrive', false); $('bottom').style.visibility = ''; mode = 'hike'; setWalking(false);
+  const again = foot.camp === active && foot.said === active; foot.said = active; foot.camp = active; if (!active.wild) S.done[active.data.m] = 1; show('arrive', false); $('bottom').style.visibility = ''; mode = 'hike'; setWalking(false);
   if (!roam) { foot.told = 1; startRoam(heading); if (roam) { roam.d = 0; } } if (roam) { roam.free = true; roam.auto = false; roam.yaw = heading; }
-  toast(active.wild ? 'Look around' : 'Make yourself at home', matchMedia('(pointer:fine)').matches ? 'W A S D to walk · drag to look' : 'the stick walks · drag above it to look', 5);
+  if (!again) toast(active.wild ? 'Look around' : 'Make yourself at home', matchMedia('(pointer:fine)').matches ? 'W A S D to walk · click things to use them' : 'tap the shelter, privy, table or fire to use it', 5);
 }
 `;
 export const walk = (swap) => ({
@@ -94,7 +114,9 @@ export const walk = (swap) => ({
     t = swap(t, 'const off = home || (', 'const off = home || (strolling() && !!active.wild) || (');
     t = swap(t, '    <button data-act="pass">🎒 Pack up</button></div>`;', '    <button data-act="stroll">🚶 Walk around</button><button data-act="pass">🎒 Pack up</button></div>`;');
     t = swap(t, '    <button data-act="pass">🥾 ${S.water', '    <button data-act="stroll">🚶 Walk around</button><button data-act="pass">🥾 ${S.water');
-    t = swap(t, "  if (act === 'fire') { fireChat(); return; }", "  if (act === 'stroll') return stroll();\n  if (act === 'fire') { fireChat(); return; }");
+    t = swap(t, "  if (act === 'fire') { fireChat(); return; }", "  if (act === 'stroll') return stroll();\n  if (act === 'full') return arrivePanel();\n  if (act === 'usePrivy') { const pv = privyNear(); if (!pv) return stroll(); show('arrive', false); bathStart(stroll); usePrivy(pv); return; }\n  if (act === 'fire') { fireChat(); return; }");
+    t = swap(t, '  { const te = trail.tapTown(ray);', '  if (footTap()) return;\n  { const te = trail.tapTown(ray);');
+    t = swap(t, "if (roam) { const n = nearest(roam.x, roam.z, 400); $('next')", "if (roam && !(roam.free && (roam.d ?? 9) < 2.5)) { const n = nearest(roam.x, roam.z, 400); $('next')");
     // people and animals are there beside the path too, however you walk
     t = swap(t, "(mode === 'hike' || mode === 'event') && !roam && !fall", "(mode === 'hike' || mode === 'event') && nearPath() && !fall");
     t = swap(t, "started && mode === 'hike' && !roam && !trailerOn", "started && mode === 'hike' && nearPath() && !trailerOn");

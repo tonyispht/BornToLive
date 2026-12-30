@@ -509,6 +509,12 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
 /* walk anywhere: the stick rests in the middle, the arrows are gone, and the way back to the camp sits above it */
 body.foot #stL,body.foot #stR{display:none}body.foot{--r:86px;--a:0px}body.foot #stick{display:block;border-color:#ffffff50;background:#1616188c}body.foot #stick.rest{opacity:.72}body.foot #stick:not(.rest){background:#161618a8}
 body.cine #stick,body.clean #stick,body.town #stick,body.foot:has(:is(#event,#arrive,#camp):not(.hidden)) #stick,body.foot:has(.modal:not(.hidden)) #stick{display:none!important}
-#campPill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--b) + var(--up) + var(--r) + 6px);z-index:6;pointer-events:auto;width:auto!important;height:44px!important;max-width:min(300px,56vw);padding:0 18px!important;border-radius:22px!important;font:600 15px Figtree,system-ui,sans-serif!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--grad)!important;color:var(--on)!important;border:0!important}#campPill[hidden]{display:none}
-body.roam:has(#campPill:not([hidden])) #stBack{display:none!important}body:has(#campPill:not([hidden])) #waveBar,body.roam:has(#campPill:not([hidden])) #waveBar{bottom:calc(var(--b) + var(--up) + var(--r) + 58px)}
+/* back to the trail, and the camp's menu: small round buttons in the left column, never over the hiker */
+body.foot #steer :is(#stBack,#campPill){position:static!important;transform:none!important;width:54px!important;height:54px!important;padding:0!important;border-radius:50%!important;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:0;font:600 19px/1 Figtree,system-ui,sans-serif!important;pointer-events:auto}
+#steer :is(#stBack,#campPill) small{display:block;font-size:10.5px;line-height:1.1;margin-top:2px}#campPill{display:none}body.foot #campPill:not([hidden]){display:flex;border-color:#ff9a80!important}body.foot.roam #stBack{display:flex}body.foot.onpath #stBack{display:none}
+@media (orientation:landscape) and (max-height:520px){body.foot #steer :is(#stBack,#campPill){width:50px!important;height:50px!important}}
+/* notices: small, and beside the numbers at the top when the phone is sideways */
+.btl #toast{font-size:14.5px!important;line-height:1.25;padding:6px 14px!important;border-radius:14px!important;box-shadow:none!important;border-color:#ffffff24!important;max-width:min(300px,76vw)!important}.btl #toast small{font-size:12px!important;line-height:1.25;margin-top:1px}
+@media (orientation:landscape) and (max-height:520px){.btl #toast{top:calc(6px + env(safe-area-inset-top))!important;left:68%!important;max-width:30vw!important;font-size:13px!important;padding:5px 12px!important}.btl #toast small{font-size:11.5px!important}}
+@media (orientation:portrait){.btl #toast{top:27%}}
 </style></body></html>

@@ -117,6 +117,9 @@ export const walk = (swap) => ({
     t = swap(t, "  if (act === 'fire') { fireChat(); return; }", "  if (act === 'stroll') return stroll();\n  if (act === 'full') return arrivePanel();\n  if (act === 'usePrivy') { const pv = privyNear(); if (!pv) return stroll(); show('arrive', false); bathStart(stroll); usePrivy(pv); return; }\n  if (act === 'fire') { fireChat(); return; }");
     t = swap(t, '  { const te = trail.tapTown(ray);', '  if (footTap()) return;\n  { const te = trail.tapTown(ray);');
     t = swap(t, "if (roam) { const n = nearest(roam.x, roam.z, 400); $('next')", "if (roam && !(roam.free && (roam.d ?? 9) < 2.5)) { const n = nearest(roam.x, roam.z, 400); $('next')");
+    // walking by the stick is no reason not to turn into an animal, visit somebody or tap a hiker
+    t = swap(t, "canGo: () => !camp && !S.fest && (!roam || birdNow()) && (mode", "canGo: () => !camp && !S.fest && !fall && !rescue && !bath && !townWalk && (mode");
+    t = swap(t, 'if (!beastNow() && !watchNow() && !roam) { {', 'if (!beastNow() && !watchNow() && nearPath()) { {');
     // people and animals are there beside the path too, however you walk
     t = swap(t, "(mode === 'hike' || mode === 'event') && !roam && !fall", "(mode === 'hike' || mode === 'event') && nearPath() && !fall");
     t = swap(t, "started && mode === 'hike' && !roam && !trailerOn", "started && mode === 'hike' && nearPath() && !trailerOn");

@@ -1,0 +1,4 @@
+g.evaluate("""async()=>{const {UI,S,PRESETS,Lives}=__app,nap=n=>new Promise(r=>setTimeout(r,n)),set=async()=>{do await nap(80);while(UI.busy||Object.keys(UI.flags).length)};
+ for(const n of ['Solar Flare','Juno','Wingit','Walmart','Tony'].filter(n=>PRESETS.find(p=>p.n===n)).concat(PRESETS.map(p=>p.n)).filter((n,i,a)=>a.indexOf(n)===i).slice(0,4)){UI.preset(PRESETS.find(p=>p.n===n));await set();S.name=n;await Lives.add();}
+ for(const c of __btl.pals.others()) __btl.pals.set(c.id,true); }""")
+print('me',g.evaluate("__app.S.name"),'with',g.evaluate("__btl.pals.names(__btl.pals.on())"),round(time.time()-T0),flush=True)

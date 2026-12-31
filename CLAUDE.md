@@ -23,6 +23,8 @@ Clone the four trail repos side by side (`AppalachianTrail`, `PCT`, `CDT`, `Flor
 **Version (owner's rule, 2026-12-30): every update gets a new number that players can see.** The build stamps it (date and time, UTC) on the loading screen, in the menu, `version.txt`, `sw.js` and the page's `game-version`; the deploy puts it in `news.json` and `trailhead/stats.json`. So never publish without steps 2 and 5, and check the loading screen. Born To Live has its own number (`VERSION` in `src/app.js`, `version.json`): raise it with every update of that game.
 Order matters: the pages in the trail repos load `/BornToLive/miles/<trail>.js`.
 
+**Owner's rule (2026-12-31): always push to `main` without asking**, as long as it can be taken back. Never rewrite history (no force push), and keep each update to one commit per repo, named with its version. **Taking an update back:** `git revert --no-edit <its commit>` in this repo and in the four trail repos (the commit named with that version), push this repo first, wait until `miles/version.txt` is online, then the four. Players get the earlier version at their next start. Saves are not part of the repos: a change to how saves are written cannot be taken back this way, so test those fully first.
+
 Tests: `trails/tests/README.md`.
 
 ## Saved data: never break this

@@ -138,3 +138,9 @@ Owner: "The other created characters should be able to join the hiker on their h
 
 ## Marked trees (AT-16, 2026-12-31)
 The tree that carries the blaze (`trunk`, in Florida also `pinetrunk` and `cypresstrunk`) had no far picture, so it shrank away past about 30 m and grew out of the ground as you came near. Now it has one like every tree, and it is planted in the far patches too (`markAt`, `farMarks`), always with the same tint (`markTint`). Anything tall needs a far picture (`imp` true in flora.js). Test: `trails/tests/marks.py`.
+
+## Hiking partners near a shelter (AT-20, 2026-12-31)
+Every named hiker has one body only (`hiker(id)` is kept and used again). `moments.people()` walks your partners until you are 45 m from the shelter; `social.js` seated them at its fire from 220 m on, so both moved the same body: they floated along sitting, without a pack. Now `social.tick(..., here)` leaves whoever is marked `mate` alone until you have arrived, and gives them back when you go. Test: `trails/tests/partner.py`.
+
+## FPS counter (2026-12-31)
+`src/fps.js` also says the graphics level that runs and `(Auto)`: `makeFps(sel, label)`, label read at every count. Tests: `trails/tests/fpsq.py`, `owner.py`.

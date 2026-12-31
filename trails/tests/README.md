@@ -19,3 +19,6 @@ Python with playwright and Chrome (software rendering, slow: one trail start tak
 - `owner.py at`: the owner's tools must not lie on the lines at the top (seven sizes), with the page of the build that is not deployed yet.
 - `gave.py [trail]`: the donation thank-you with a made-up count: once per new donation, not over the menu, silent when switched off.
 - `marks.py <trail> <mile> <every m> dev|old`: walks up to marked trees and says how far off they first stood there and the smallest size they were shown at (must be 1).
+- `partner.py <trail> <mile just before a shelter> <friend id> dev|old [stay]`: a hiking partner must never sit or lose the pack while walking; with `stay` also sits at the fire and walks on with you.
+- `fpsq.py`: the FPS counter's text for every graphics choice.
+- `donfix.py`: the owner's all-trails page when the donor list stumbles.

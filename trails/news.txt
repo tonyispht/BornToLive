@@ -1,3 +1,5 @@
+📊 The FPS counter now shows your graphics level too, and (Auto) when the game picks it. Switch it on in ☰ under Show FPS
+🥾 Fixed: hiking partners no longer float along sitting down, without their pack, when you come near a shelter
 💛 A small thank-you shows up, with two soft bells, when somebody donates to the game. Never a name or an amount. Turn it off in ☰ under Donation notices
 🌲 Fixed: the marked trees beside the trail no longer grow out of the ground as you come near
 🛠️ Send 20 problem reports, on any of the four trails, and the Trail Maintenance Badge of Honor goes on your pack. Reports you already sent count. See how many you have under Report a problem

@@ -4,7 +4,7 @@
 
 <meta name="theme-color" content="#14201a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="A.T. Hike">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="game-version" content="v2026.12.31.1856">
+<meta name="game-version" content="v2026.12.31.1955">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#14201a;font:14px/1.35 system-ui,sans-serif;color:#f3efe2;user-select:none;-webkit-user-select:none}
 canvas#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
@@ -284,7 +284,7 @@ body:has(#title:not(.hidden)) :is(#beastBar,#visitBar,#flyTag,#stick,#steer,#wav
 #anySlide{width:100%;max-width:none;height:38px;margin:0;padding:0;border:0;background:none;accent-color:#8fab48;touch-action:none;box-sizing:border-box}.anyEnds{display:flex;justify-content:space-between;font-size:11px;opacity:.7}#anyWhere{min-height:2.6em}.anyGo{font-weight:700;outline:2px solid #c9dd8a;outline-offset:-2px}
 @media(max-width:350px){.anyNum{gap:3px}.anyNum button{min-width:38px;padding:0 3px;font-size:13px}#anyIn{font-size:19px}}
 @media(max-height:420px){#anyBox{width:min(560px,92vw);max-height:94vh;padding:9px 16px}#anyBox p{margin:3px 0;font-size:12px}.anyNum{margin:5px 0}.anyNum button{min-height:38px}#anySlide{height:28px}#anyWhere{min-height:0}#anyBox .choices{flex-direction:row;margin-top:5px}#anyBox .choices button{flex:1;margin:0;min-height:38px;padding:4px 6px}}
-#fps{position:fixed;left:max(8px,env(safe-area-inset-left));top:calc(max(8px,env(safe-area-inset-top)) + 122px);z-index:3;padding:2px 8px;border-radius:9px;background:rgba(8,16,10,.62);color:#d8f0c8;font:700 12px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}#fps[hidden],body.clean #fps{display:none}@media not all and (orientation:landscape) and (max-height:520px){body:has(#devBar:not(.hidden)) #fps{top:calc(env(safe-area-inset-top) + 170px)}}
+#fps{white-space:nowrap;position:fixed;left:max(8px,env(safe-area-inset-left));top:calc(max(8px,env(safe-area-inset-top)) + 122px);z-index:3;padding:2px 8px;border-radius:9px;background:rgba(8,16,10,.62);color:#d8f0c8;font:700 12px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}#fps[hidden],body.clean #fps{display:none}@media not all and (orientation:landscape) and (max-height:520px){body:has(#devBar:not(.hidden)) #fps{top:calc(env(safe-area-inset-top) + 170px)}}
 /* the ☰ menu: five tabs, every tab fits without scrolling (2026-12-27, owner's wish). All tabs share one grid cell, so the panel keeps its size. A new entry = one more tile (<i>icon</i>label) or .opt; check 320x480, 360x640, 412x690 and 844x340 */
 .modal#menu{width:min(460px,96vw);max-height:96vh;max-height:96dvh;padding:10px 12px 12px;border-radius:20px}#menu .hidden{display:none!important}
 #menu .mTop{display:flex;gap:8px;align-items:stretch}#menu .mTop .swap{flex:1;min-width:0;margin:0;min-height:42px;padding:5px 12px;font-size:14px}#menu .mTop .mX{flex:none;width:44px;min-height:42px;margin:0;padding:0;border-radius:50%;font-size:17px;line-height:1}
@@ -412,7 +412,7 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
       <a class="coffee" href="https://buymeacoffee.com/Tonyispht" target="_blank" rel="noopener"><i>☕</i>Buy me a coffee</a>
       </div>
       <details><summary>Keys and touch controls</summary><p>Tap the mile number to hide or show the details. Drag to look around; scroll or pinch to move the camera in and out. Keys: W A S D walk anywhere, Space auto walk on the trail, hold Shift to run and tap it twice to sprint, R auto run, ↓ turn around, ← → look, V camera, U ukulele, B headlamp, F full screen. The stick walks you anywhere, on or off the trail: a light push walks, a full push runs, well past the edge sprints. ☰ > Screen turns it off. Watch out for cliffs. ▶ Walk follows the trail by itself.</p></details>
-      <details><summary>Version v2026.12.31.1856 and credits</summary><p style="opacity:.65">Version v2026.12.31.1856. Trail line: National Park Service / ATC. Shelter miles: 2026 A.T. Thru-Hikers' Companion, via tnlandforms.us. Ground: USGS 1 m lidar, true to scale. Trees: aerial photos (USDA NAIP), canopy heights (Meta and World Resources Institute, CC BY 4.0) and species maps (US Forest Service). Streams: USGS 3D Hydrography. Roads: Overture Maps, © OpenStreetMap contributors. Land cover: ESA WorldCover (CC BY 4.0). Resupply towns: The Trek. Water: Georgia ATC, National Park Service and shelter sites, with made-up trickles in gaps. Hikers and logbook entries are fictional. A game, not a navigation aid.</p></details>
+      <details><summary>Version v2026.12.31.1955 and credits</summary><p style="opacity:.65">Version v2026.12.31.1955. Trail line: National Park Service / ATC. Shelter miles: 2026 A.T. Thru-Hikers' Companion, via tnlandforms.us. Ground: USGS 1 m lidar, true to scale. Trees: aerial photos (USDA NAIP), canopy heights (Meta and World Resources Institute, CC BY 4.0) and species maps (US Forest Service). Streams: USGS 3D Hydrography. Roads: Overture Maps, © OpenStreetMap contributors. Land cover: ESA WorldCover (CC BY 4.0). Resupply towns: The Trek. Water: Georgia ATC, National Park Service and shelter sites, with made-up trickles in gaps. Hikers and logbook entries are fictional. A game, not a navigation aid.</p></details>
     </div>
   </div>
 </div>
@@ -441,10 +441,10 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
     <button id="goFest" class="modecard fest"><b>🎪 Trail Days</b><span>Go straight to the Damascus festival: the parade, Tent City and live music.</span></button>
   </div>
   <div class="choices"><button id="backupBtn" data-backup title="Back up or load a hiker">💾 Back up</button><button data-report title="Report a problem">🐞 Report</button><button data-donor title="Donor rewards">💛 Donors</button><button data-qr title="QR code for a friend">📱 QR</button></div>
-  <small class="ver">v2026.12.31.1856</small>
+  <small class="ver">v2026.12.31.1955</small>
 </div>
-<div id="devTag">In development · v2026.12.31.1856</div>
-<div id="loading"><h2>Appalachian Trail</h2><div class="bar"><i id="loadBar"></i></div><div class="msg" id="loadMsg">Lacing up boots…</div><small style="opacity:.5">v2026.12.31.1856</small></div>
+<div id="devTag">In development · v2026.12.31.1955</div>
+<div id="loading"><h2>Appalachian Trail</h2><div class="bar"><i id="loadBar"></i></div><div class="msg" id="loadMsg">Lacing up boots…</div><small style="opacity:.5">v2026.12.31.1955</small></div>
 
 
 <style>/* what does not belong on a trail inside Born To Live: other trails, a second character maker, ready-made hikers */

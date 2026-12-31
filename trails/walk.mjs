@@ -40,7 +40,7 @@ function footTick(dt) {
       const worn = S.mode !== 'peaceful' && S.energy < 12, to = (k, v, up, down) => { foot[k] += (v - foot[k]) * (1 - Math.exp(-dt * (v > foot[k] ? up : down))); };
       if (!foot.mine) { foot.keepRun = running; foot.m = 0.3; foot.r = foot.s = 0; }
       to('m', Math.min(1, mag / 0.55), 5, 6); to('r', worn ? 0 : smooth(0.6, 0.95, mag), 4.6, 4.6); const go = foot.r > 0.55 && mag > 0.9 && (onKeys ? !!foot.dash : foot.sp) && wade.depth < 0.8 && !worn; to('s', go ? 1 : 0, 2.6, 3.6);
-      foot.v = foot.m * lerp(lerp(1.4, 3.2, foot.r), 5.4, foot.s); running = foot.r > 0.5; if (go && S.mode !== 'peaceful') S.energy = Math.max(0, S.energy - dt * 0.05);
+      foot.v = foot.m * lerp(lerp(1.4, 3.2, foot.r), 5.4, foot.s); if (breath.out) foot.v = Math.min(foot.v, 1.5); running = foot.r > 0.5 && !breath.out; sprintK = foot.s; if (go && S.mode !== 'peaceful') S.energy = Math.max(0, S.energy - dt * 0.05);
       if (running && !go && (foot.ran += dt) > 5) { foot.ran = -1e9; try { if (!localStorage['btl.sprint']) { localStorage['btl.sprint'] = 1; toast('You can sprint too', matchMedia('(pointer:fine)').matches ? 'tap Shift twice and hold it' : 'pull the stick well past its edge', 5); } } catch { /* private window */ } } }
     foot.swing = false; if (turns() && t - foot.look > 1.6) { const e = Math.atan2(Math.sin(roam.yaw - heading), Math.cos(roam.yaw - heading)); heading += Math.sin(e) * Math.min(1, Math.abs(e) * 2) * dt * window.__btl.turn.RATE * foot.m; }      // and the view turns with them, as at home
     foot.mine = true; if (!walking) { setWalking(true); $('walk').textContent = '▶ Walk'; $('walk').classList.remove('stop'); }

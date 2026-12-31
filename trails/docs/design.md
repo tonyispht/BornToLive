@@ -159,3 +159,10 @@ Every named hiker has one body only (`hiker(id)` is kept and used again). `momen
 - In the air: `src/born-air.js` makes copies of home's `Fly` and uses its poses, for the developer (`born-fly.js`) and for other players' bodies (`born-flyers.js`). The room sends an eagle with `fl: 1`, name and look; older games show the eagle. Needs `worker/trail.js` of 2026-12-31 on the servers. Test: `flyers.py`.
 - Weight: `bornWeight()`/`weigh()` in `born-hike.js`: the creator's pounds are the trail's `S.bw0`; a change at home moves the whole record. Test: `lbs.py`.
 - Florida has no `land.js`: heights there are `D.demFar`, cover is `D.habAt`.
+
+## Breath, bolts, trail magic, gear (2026-12-31)
+- `src/breath.js`: pure; `breathe()` in main.js; `breath.k` in both walking speeds. A jog lasts about 4 minutes on the flat, a full sprint 75 s; not in Peaceful.
+- `src/bolt.js` (stroke) and `fx.strike(side, metres)`; thunder after metres/343 s. Only when `WXN.thunder`.
+- `src/magic.js`: `magicOf(e)` = the kind at a place, `stall()`, `meet()`.
+- `supplies.js`: `share()`, past 20% of body weight a pack costs more; `S.fresh` = miles of fresh legs after a zero. New gear ids: bugs, beacon, gaiters, comfort, salts.
+- Test: `body.py breath|gear|storm|magic <kind>`. Publishing: `tests/pub.py <file.json> build|push`.

@@ -10,6 +10,7 @@ const here = dirname(fileURLToPath(import.meta.url)), root = resolve(here, '..')
 import { beauty, jungle } from './beauty.mjs';
 import { walk, walkPage } from './walk.mjs';
 import { smooth } from './smooth.mjs';
+import { brush } from './brush.mjs';
 const { build } = createRequire(join(root0, 'package.json'))('esbuild'); mkdirSync(out, { recursive: true });
 const swap = (t, a, b) => { if (!(a instanceof RegExp ? a.test(t) : t.includes(a))) throw Error('The trail or the game changed, this is no longer there: ' + String(a).slice(0, 90)); return t.replace(a, typeof b === 'string' ? () => b : b); };
 
@@ -76,7 +77,7 @@ const EDIT = {
     return swap(t, '{ b: S().visit.beast,', "{ b: S().visit.beast === 'person' ? 'eagle' : S().visit.beast,");                                               // the live trail games do not know a flying person: they see an eagle
   }
 };
-for (const B of [beauty(swap), jungle(swap, ID), walk(swap), smooth(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
+for (const B of [beauty(swap), jungle(swap, ID), walk(swap), smooth(swap), brush(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
 const plug = { name: 'born-to-live', setup(b) {
   b.onResolve({ filter: /^three$/ }, () => ({ path: join(here, 'src/three-shim.cjs') }));
   b.onResolve({ filter: /^@at\// }, (a) => ({ path: join(at, 'src', a.path.slice(4)) })); b.onResolve({ filter: /^@btl\// }, (a) => ({ path: join(here, 'src', a.path.slice(5)) }));
@@ -147,6 +148,9 @@ game = game.slice(0, i) + `<script>window.__trailV='${stamp}'; window.__trailDir
 const NAME = 'Miles From Home';
 game = swap(game, '<h1>Born To Live</h1>', `<h1>${NAME}<small>Walk America’s great trails</small></h1>`);
 game = swap(game, /<meta name="claude:search" content="[^"]*">/, `<meta name="description" content="${NAME}: walk America’s great long trails as a character you made yourself. Go home, earn your gear, come back.">`);
+// the number players see is this build's own, new with every update (owner, 2026-12-30: it stood at Born To Live's 7.5.0). The constant VERSION stays Born To Live's: character files and playing together compare it
+{ const own = LIVE ? VER : 'preview ' + VER; game = swap(game, "'Born To Live, version '+VERSION); v.onclick", `'Born To Live, version ${own.replace(/^v/, '')}'); v.onclick`); game = swap(game, "say('Born To Live, version '+VERSION)", `say('Born To Live, version ${own.replace(/^v/, '')}')`);
+  game = swap(game, /<div id="ver" aria-label="Version [\d.]+">v[\d.]+<\/div>/, `<div id="ver" aria-label="Version ${own}">${own}</div>`); game = swap(game, /<small class="ver">v[\d.]+<\/small>/, `<small class="ver">${own}</small>`); }
 game = game.replace(/Born To Live/g, (m, i) => (game.slice(i - 6, i) === "GAME:'" ? m : NAME)).replaceAll('BORN TO LIVE', NAME.toUpperCase());
 if (LIVE) { wr(join(out, 'sw.js'), rd(join(here, 'src/sw.js'), 'utf8').replaceAll('%VERSION%', VER).replaceAll('%STAMP%', stamp).replaceAll('%KEEP%', JSON.stringify(Object.values(TRAILS).map(([r]) => JSON.parse(rd(join(root0, '..', r, 'offline.json'), 'utf8')).v)))); wr(join(out, 'version.txt'), VER + ' ' + stamp); }
 wr(join(out, 'index.html'), game); console.log(DIR, LIVE ? VER : '', stamp, (game.length / 1e6).toFixed(1) + ' MB game', existsSync(join(out, 'at.html')));

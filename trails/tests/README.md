@@ -7,4 +7,5 @@ Python with playwright and Chrome (software rendering, slow: one trail start tak
 - `life.py <script>`: the home and city part. `cal.py`: the calendar. `ads.py`: the ad pictures.
 - `looks.json`: every ready-made hiker of the earlier games, to see how their looks come over.
 - `files.py`: hiker files, codes and a new phone. `all4.py`: every trail starts, miles today, a backup from the menu on the trail. `pauses.py 8132`: pauses while walking, drawing switched off, processor slowed four times. All use `base.py`.
+- `plants.py at 341.9 med d 14`: walk into the undergrowth and photograph the plants giving way.
 - `van.py 119.341,10`: Miss Janet’s van and its whole menu. `cpu.py new`: script time of one picture. `picture.py new high 0.19`: triangles, passes and drawing time of one picture (compare versions only on the same machine).

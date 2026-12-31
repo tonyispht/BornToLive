@@ -12,3 +12,6 @@ for (const [id, [repo, name]] of Object.entries(T)) {
   wr(join(dir, 'sw.js'), sw); const m = JSON.parse(rd(join(dir, 'manifest.webmanifest'), 'utf8')); Object.assign(m, { name: 'Miles From Home: ' + name, short_name: 'Miles From Home', description: say }); wr(join(dir, 'manifest.webmanifest'), JSON.stringify(m, null, 1)); { const f = join(dir, 'news.json'), L = JSON.parse(rd(f, 'utf8')), items = rd(join(root, 'trails/news.txt'), 'utf8').split('\n').filter(Boolean); if (JSON.stringify(L[0].items) === JSON.stringify(items)) L[0].at = VER; else L.unshift({ at: VER, items }); wr(f, JSON.stringify(L, null, 1) + '\n'); }          // what is new: trails/news.txt, shown once to everybody who comes back
   console.log(repo, (page.length / 1e6).toFixed(1) + ' MB');
 }
+// the version on the Trailhead page follows by itself (its `upto` is set by hand, with the new entry)
+{ const f = join(to, as.at || 'AppalachianTrail', 'trailhead/stats.json'), s = JSON.parse(rd(f, 'utf8')); for (const id in T) s.versions[id] = VER; wr(f, JSON.stringify(s, null, 1) + '\n'); }
+if (page.split(VER).length < 4) throw Error('the version ' + VER + ' does not show on the page');

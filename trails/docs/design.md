@@ -107,3 +107,7 @@ Owner: "The other created characters should be able to join the hiker on their h
 - The door fix (panels across doorways) is only in Miles From Home, not yet in Born To Live.
 - High western slopes (PCT, CDT) look plain compared with the Appalachian Trail. Speed on phones was never measured by us, only judged by the owner.
 - Ideas offered: work along the trail, photos and patches on the wall at home, an arrival scene, tents for friends at your own camp.
+
+## Plants that move, and a version players can see (2026-12-30)
+- Owner: "I want plants and bushes to move when the hiker walks through them like they do at home." `trails/brush.mjs`: a spray turns about its twig, a fern or a tuft about its foot, away from the hiker; the last five places he passed tremble for 1.5 seconds. On foot only, not in flight or at camp. Low plants right behind him no longer draw back from the camera, bushes still do.
+- Owner: "Make sure you're updating the game version with each update." Players saw Born To Live's own number (7.5.0) on the loading screen and in the menu; now it is the build's.

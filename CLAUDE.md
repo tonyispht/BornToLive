@@ -9,7 +9,7 @@ Owner: tonyispht. Two games live in this repo.
 
 ## Folders
 - `trails/src/`: our modules. `early` (storage prefixes) · `host` (start a trail, menus) · `home` (gear, packing, going home, switching hikers safely) · `moved` (bringing over trail players) · `lineup` (campfire character screen) · `pals` + `born-pals` (friends who hike along) · `bring` + `files` (hiker files and codes of the trail games) · `born-lean` (what of the hiker is drawn) · `born-*` (the character, rain clothes, umbrella, falls, flying on the trail) · `ui` (scale, movable buttons, sprint) · `shops` · `sw` (service worker).
-- `trails/build.mjs`, `walk.mjs` (walk anywhere), `beauty.mjs` (the jungle's look), `smooth.mjs` (no freezes, miles today): edits applied to the trail repos' `src/` while bundling. `swap()` stops the build when the text it looks for is gone.
+- `trails/build.mjs`, `walk.mjs` (walk anywhere), `beauty.mjs` (the jungle's look), `smooth.mjs` (no freezes, miles today), `brush.mjs` (plants give way to the hiker): edits applied to the trail repos' `src/` while bundling. `swap()` stops the build when the text it looks for is gone.
 - `preview/`: test build, https://tonyispht.github.io/BornToLive/preview/ , with books of its own. `miles/`: the live build.
 
 ## Build and publish
@@ -20,6 +20,7 @@ Clone the four trail repos side by side (`AppalachianTrail`, `PCT`, `CDT`, `Flor
 4. Commit and push this repo to `main`, wait until `miles/version.txt` is online.
 5. `node trails/deploy.mjs <folder with the four repos>` writes `index.html`, `sw.js`, `manifest.webmanifest`, `news.json` into each. Commit and push all four to `main`.
 6. Update the Trailhead (`trailhead/` in AppalachianTrail, how-to in its CLAUDE.md), make an ad image for each new feature, and give the owner the links.
+**Version (owner's rule, 2026-12-30): every update gets a new number that players can see.** The build stamps it (date and time, UTC) on the loading screen, in the menu, `version.txt`, `sw.js` and the page's `game-version`; the deploy puts it in `news.json` and `trailhead/stats.json`. So never publish without steps 2 and 5, and check the loading screen. Born To Live has its own number (`VERSION` in `src/app.js`, `version.json`): raise it with every update of that game.
 Order matters: the pages in the trail repos load `/BornToLive/miles/<trail>.js`.
 
 Tests: `trails/tests/README.md`.

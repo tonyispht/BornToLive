@@ -8,7 +8,7 @@ Owner: tonyispht. Two games live in this repo.
 `trails/docs/design.md` has every rule and decision with the owner's words. Read it before changing how the game behaves.
 
 ## Folders
-- `trails/src/`: our modules. `early` (storage prefixes) · `host` (start a trail, menus) · `home` (gear, packing, going home, switching hikers safely) · `moved` (bringing over trail players) · `lineup` (campfire character screen) · `pals` + `born-pals` (friends who hike along) · `bring` + `files` (hiker files and codes of the trail games) · `born-lean` (what of the hiker is drawn) · `born-*` (the character, rain clothes, umbrella, falls, flying on the trail) · `ui` (scale, movable buttons, sprint) · `shops` · `sw` (service worker).
+- `trails/src/`: our modules. `early` (storage prefixes) · `host` (start a trail, menus) · `home` (gear, packing, going home, switching hikers safely) · `moved` (bringing over trail players) · `lineup` (campfire character screen) · `pals` + `born-pals` (friends who hike along) · `bring` + `files` (hiker files and codes of the trail games) · `born-lean` (what of the hiker is drawn) · `born-*` (the character, rain clothes, umbrella, falls, flying on the trail) · `ui` (scale, moving and hiding buttons, stick on or off, the Screen tab) · `shops` · `sw` (service worker).
 - `trails/build.mjs`, `walk.mjs` (walk anywhere), `beauty.mjs` (the jungle's look), `smooth.mjs` (no freezes, miles today), `brush.mjs` (plants give way to the hiker): edits applied to the trail repos' `src/` while bundling. `swap()` stops the build when the text it looks for is gone.
 - `preview/`: test build, https://tonyispht.github.io/BornToLive/preview/ , with books of its own. `miles/`: the live build.
 

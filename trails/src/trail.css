@@ -67,7 +67,7 @@
 .btl [data-fit="4"]:is(#arrive,#event,#camp){max-height:66dvh!important}}
 
 /* walk anywhere: the stick rests in the middle, the arrows are gone, and the way back to the camp sits above it */
-body.foot #stL,body.foot #stR{display:none}body.foot{--r:86px;--a:0px}body.foot #stick{display:block;border-color:#ffffff50;background:#1616188c}body.foot #stick.rest{opacity:.72}body.foot #stick:not(.rest){background:#161618a8}
+body.foot:not(.nostick) :is(#stL,#stR),.pc body.foot :is(#stL,#stR){display:none}body.foot:not(.nostick){--r:86px;--a:0px}.pc body.foot.nostick{--a:0px}body.foot:not(.nostick) #stick{display:block;border-color:#ffffff50;background:#1616188c}body.foot #stick.rest{opacity:.72}body.foot #stick:not(.rest){background:#161618a8}
 body.cine #stick,body.clean #stick,body.town #stick,body.foot:has(:is(#event,#arrive,#camp):not(.hidden)) #stick,body.foot:has(.modal:not(.hidden)) #stick{display:none!important}
 /* back to the trail, and the camp's menu: small round buttons in the left column, never over the hiker */
 body.foot #steer :is(#stBack,#campPill){position:static!important;transform:none!important;width:54px!important;height:54px!important;padding:0!important;border-radius:50%!important;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:0;font:600 19px/1 Figtree,system-ui,sans-serif!important;pointer-events:auto}
@@ -88,3 +88,12 @@ body.foot #steer :is(#stBack,#campPill){position:static!important;transform:none
 /* no box wider than what is in it, or it cannot be put at the edge of the screen (a player's video, 2026-12-30) */
 .btl #waveBar{width:max-content;max-width:min(calc(100vw - 156px),420px)}@media (min-width:900px) and (min-height:521px){.btl #waveBar{max-width:min(calc(100vw - 200px),900px)}}
 .btl #next{width:fit-content;max-width:100%;box-sizing:border-box}
+/* the menu, a little larger (owner, 2026-12-31). It never scrolls: larger only where there is room for it (trails/tests/menu.py) */
+.btl #menu .mTabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (min-height:600px){.modal#menu{width:min(560px,97vw)}.btl #menu .mTabs button{font-size:12px;min-height:50px}.btl #menu .mTabs i{font-size:20px}.btl #menu .tiles>*{min-height:76px;font-size:13.5px}.btl #menu .tiles i{font-size:25px}.btl #menu .opt>span{font-size:12.5px}.btl #menu .opt select,.btl #menu .sets .tile1{font-size:14.5px}.btl #menu details{font-size:13.5px}.btl #menu details p{font-size:13px}}
+@media (min-height:720px){.btl #menu .opt{padding:8px 10px}.btl #menu .opt>span{font-size:13px}.btl #menu .opt select{min-height:38px}.btl #menu .sets .tile1{min-height:52px}}
+@media (min-height:720px) and (min-width:700px){.modal#menu{width:600px;padding:14px 16px 16px}.btl #menu .tiles>*{min-height:86px;font-size:15px}.btl #menu .tiles i{font-size:28px}.btl #menu .mTabs button{font-size:14px}.btl #menu .opt>span{font-size:14px}.btl #menu .opt select,.btl #menu .sets .tile1{font-size:15.5px}}
+@media (orientation:landscape) and (max-height:520px){.modal#menu{width:min(880px,97vw)}.btl #menu .tiles>*{font-size:13px}.btl #menu .tiles i{font-size:20px}}
+@media (max-height:560px){.btl #menu .opt{padding:2px 7px;gap:1px}.btl #menu .opt>span{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.btl #menu .opt select,.btl #menu .opt input[type=range]{min-height:28px;height:28px}.btl #menu .sets{gap:5px}}
+/* a notice while the menu is open, phone sideways: one line at the bottom, not a curtain over the menu */
+@media (orientation:landscape) and (max-height:600px){.btl body:has(#menu:not(.hidden)) #toast{top:auto!important;bottom:4px!important;left:50%!important;max-width:60vw!important}}

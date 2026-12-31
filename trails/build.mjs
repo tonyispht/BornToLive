@@ -148,6 +148,11 @@ game = game.slice(0, i) + `<script>window.__trailV='${stamp}'; window.__trailDir
 const NAME = 'Miles From Home';
 game = swap(game, '<h1>Born To Live</h1>', `<h1>${NAME}<small>Walk America’s great trails</small></h1>`);
 game = swap(game, /<meta name="claude:search" content="[^"]*">/, `<meta name="description" content="${NAME}: walk America’s great long trails as a character you made yourself. Go home, earn your gear, come back.">`);
+// a new player starts from Wingit (owner, 2026-12-31), not from the young woman of Born To Live. The name is still theirs to give; until then one from the dice. Whoever has a character already never gets here
+game = swap(game, 'if(!o) Object.assign(S,PRESETS[0].s); else', "if(!o){ const w=migrate(PRESETS.find(p=>p.n==='Wingit').s); for(const k in w) S[k]=w[k]; for(const k in META) if(META[k].side&&k in w&&!(k+'#r' in w)) S[k+'#r']=w[k]; } else");
+game = swap(game, "if(!S.name) S.name='Mara Quill';", "if(!S.name) S.name='Bram Ashdown';");
+// and while they still look like him, he is not among the friends at home: nobody meets a twin
+game = swap(game, "p=h&&PRESETS.find(p=>p.who===n); return p?{n,", "p=h&&PRESETS.find(p=>p.who===n); if(p&&n==='Wingit'&&['hair','beard','hat','top','bottom'].every(k=>S[k]===p.s[k])) return null; return p?{n,");
 // the number players see is this build's own, new with every update (owner, 2026-12-30: it stood at Born To Live's 7.5.0). The constant VERSION stays Born To Live's: character files and playing together compare it
 { const own = LIVE ? VER : 'preview ' + VER; game = swap(game, "'Born To Live, version '+VERSION); v.onclick", `'Born To Live, version ${own.replace(/^v/, '')}'); v.onclick`); game = swap(game, "say('Born To Live, version '+VERSION)", `say('Born To Live, version ${own.replace(/^v/, '')}')`);
   game = swap(game, /<div id="ver" aria-label="Version [\d.]+">v[\d.]+<\/div>/, `<div id="ver" aria-label="Version ${own}">${own}</div>`); game = swap(game, /<small class="ver">v[\d.]+<\/small>/, `<small class="ver">${own}</small>`); }

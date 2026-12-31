@@ -80,3 +80,8 @@ body.foot #steer :is(#stBack,#campPill){position:static!important;transform:none
 .btl #chips{width:max-content;max-width:100%;align-self:center}@media (orientation:landscape) and (max-height:520px){.btl #chips{align-self:end;justify-self:start}}
 /* the stick looks and answers as it does at home: orange when running, a glow when sprinting */
 #stick:not(.rest){width:116px;height:116px;margin:-58px 0 0 -58px}#stick:not(.rest) i{width:50px;height:50px;margin:-25px}#stick.run i{background:var(--acc)!important}#stick.spr{border-color:transparent!important;box-shadow:inset 0 0 0 2.5px var(--acc),0 0 22px #ff7a5c88!important}#stick.spr i{box-shadow:0 0 16px #ff7a5c}
+
+/* miles walked today, under the mile (a player's wish, 2026-12-30) */
+#mile .tdy{display:block;font-size:12.5px;line-height:1.2;font-weight:600;margin-top:2px;opacity:.95}
+/* on a computer the keys walk (W A S D): the resting stick is small, faint and at the very bottom, out of the way of the hiker (a player's report, 2026-12-30). It still works with the mouse */
+.pc body.foot #stick.rest{width:40px;height:40px;margin:0 0 0 -20px;opacity:.38}@media (orientation:landscape) and (max-height:520px){.pc body.foot #stick.rest{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 2px)}}.pc body.foot #stick.rest i{width:18px;height:18px;margin:-9px}

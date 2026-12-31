@@ -93,6 +93,16 @@ Owner: "The other created characters should be able to join the hiker on their h
 - They are drawn with the trail's own hiker, made from the same sliders; there is one full-quality body in memory and it is yours.
 - They cost nothing and change nothing in the rules of a Real Hike.
 
+## Players' reports after the first day (2026-12-30)
+- **Hiker files did not open** (Facebook). Import and Restore knew only files of Born To Live. Now every hiker file (`hiker-backup-….txt`, `hiker-build.json`), the long code and the short code open there, behind the three dots by the fire and on the first screen of a new device. They always become one more hiker with their own hikes; nobody who is there is changed. Backups made here also carry the character (`born`), but linked devices do not send it. A file opened from the menu on the trail replaces the hike, as it always did, and dresses whoever walks there (`mfh-wear`).
+- **Freezing, also on Low; the hiker card stops the page** (a player). Three causes, see the top of `smooth.mjs`: the body was drawn in full (296,000 triangles a frame, now 95,000 on Low), the other hikers' programs were built in the middle of a step, and every hiker was put together in one go. Measured with the drawing switched off and the processor slowed four times, 75 seconds of walking: 13 pauses over 0.2 s before, 7 after; the longest 1.1 s before, 0.4 s after. Not measured on a real phone.
+- Anything new that should not be seen from behind or far away goes into `born-lean.js`. It runs before every picture, so cards and selfies always get the whole face.
+- **"A tracker for today's mileage"** (PCT-6): 👣 under the mile and in Trail stats, from `S.dayMi` in days.js. It starts at nought at midnight and after every night.
+- **"I don't like the big dot on the hiker"** (AT-9): on a computer (`.pc`: mouse and no touch) the resting stick is small and faint. Phones keep it as it is.
+- **18 pictures a second on High on a Windows PC (AT-10); 34 to 41 on the owner's phone, about 60 before the new look.** The game's own work is not heavier (6 ms a picture in both). It is the drawing: leaf shades are worked out per corner instead of per pixel (`materials.js` in smooth.mjs), and the lighter body is used from 3.2 m on High and Medium. On the test machine a picture on High took 1.66 s in the earlier game, 1.89 s in the first Miles From Home, 1.78 s now, with more people in it. **To be judged on the owner's phone.** Whoever chose High or Medium by hand and stays under 24 is told once that Auto is smoother.
+- **Miss Janet's van** (her own wish on Facebook): `src/janetvan.js` in the AppalachianTrail repo.
+- Rent at home only runs while you are at home, never on the trail.
+
 ## Still open
 - The door fix (panels across doorways) is only in Miles From Home, not yet in Born To Live.
 - High western slopes (PCT, CDT) look plain compared with the Appalachian Trail. Speed on phones was never measured by us, only judged by the owner.

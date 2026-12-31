@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url)), root = resolve(here, '..'), root0 = resolve(process.argv[2] || join(root, '../AppalachianTrail')), LIVE = !!process.env.LIVE, DIR = LIVE ? 'miles' : 'preview', out = join(root, DIR), NOW = new Date().toISOString(), VER = `v${NOW.slice(0, 10).replaceAll('-', '.')}.${NOW.slice(11, 13)}${NOW.slice(14, 16)}`;
 import { beauty, jungle } from './beauty.mjs';
 import { walk, walkPage } from './walk.mjs';
+import { smooth } from './smooth.mjs';
 const { build } = createRequire(join(root0, 'package.json'))('esbuild'); mkdirSync(out, { recursive: true });
 const swap = (t, a, b) => { if (!(a instanceof RegExp ? a.test(t) : t.includes(a))) throw Error('The trail or the game changed, this is no longer there: ' + String(a).slice(0, 90)); return t.replace(a, typeof b === 'string' ? () => b : b); };
 
@@ -20,10 +21,11 @@ const parts = []; for (const [ID, [repo, tileDirs, BL]] of Object.entries(TRAILS
 const b64 = (f) => rd(join(at, 'data', f)).toString('base64');
 const blobs = 'export default ' + JSON.stringify(Object.fromEntries(Object.entries(BL).map(([k, f]) => [k, b64(f)])));
 const tiles = tileDirs.map((d) => readdirSync(join(at, 'data', d)).map((f) => f.slice(0, -4)).join(' ')).join('|'), assets = JSON.parse(rd(join(at, 'offline.json'), 'utf8')).v;
+const carry = (t) => swap(t, 'if (!out.hiker && !Object.keys(out.hikes).length)', "if (isObj(j.born) && isObj(j.born.s)) out.born = { n: text(String(j.born.n || '')).slice(0, 24), s: j.born.s };\n  if (!out.hiker && !Object.keys(out.hikes).length)");
 const EDIT = {
   'main.js': (t) => {
     t = swap(t, "new THREE.WebGLRenderer({ canvas: $('view'), antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: TEST })", 'window.__btl.renderer');
-    t = swap(t, "import { Person } from './people/person.js';", "import { BornPerson as Person } from '@btl/born-person.js';\nimport { bornLook, bornStart } from '@btl/born-hike.js';\nimport '@btl/born-fly.js';");
+    t = swap(t, "import { Person } from './people/person.js';", "import { BornPerson as Person } from '@btl/born-person.js';\nimport { bornLook, bornStart } from '@btl/born-hike.js';\nimport '@btl/born-fly.js';\nimport '@btl/born-lean.js';");
     if (!LIVE) t = swap(t, /\|\| \(PREVIEW && localStorage\.getItem\((?:'\w+-hike-v1'|KEY \+ 'hike-v1')\)\) \|\| 'null'\);/, "|| 'null');");                 // a hike of its own, not a copy of the one in the trail game
     t = swap(t, "if (!S.look) S.look = defaultLook();\n  const spec", 'if (!S.mfh) { if (S.look) S.look0 = S.look; S.mfh = 1; } S.look = bornLook(S.look);\n  const spec');
     t = swap(t, "if (!TRAILER) wearHiker(S, HERE); S.look = modernise(S.look || defaultLook());", 'bornStart(S); if (!S.mfh) { if (S.look) S.look0 = S.look; S.mfh = 1; } S.look = bornLook(S.look);');
@@ -62,7 +64,10 @@ const EDIT = {
   'newver.js': (t) => LIVE ? swap(t, "fetch('sw.js?t='", "fetch(window.__btl.site + 'sw.js?t='").replace("fetch('news.json?t='", "fetch(window.__btl.site + 'news.json?t='").replaceAll("'./'", 'window.__btl.site') : t,
   'offline.js': (t) => { if (!LIVE) return t; if (!/import \{[^}]*\bBASE\b[^}]*\} from '\.\/util\.js'/.test(t)) t = swap(t, /import \{([^}]*)\} from '\.\/util\.js'/, (m, a) => `import { BASE, ${a.trim()} } from './util.js'`); t = swap(t, "fetch('offline.json')", "fetch(BASE + 'offline.json')"); return swap(t, "addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));", 'if (window.__bip) { ask = window.__bip; }'); },
   // linked devices follow the hiker they were linked for (moved.js)
-  'link.js': (t) => LIVE ? swap(t, 'const L = get(KEY); return L?.k ? L : null; };', 'const L = get(KEY); return L?.k && window.__btl.linkMine() ? L : null; };') : t,
+  'link.js': (t) => LIVE ? swap(swap(t, 'const b = gather(false); if (!b) return null;', 'const b = gather(false); if (!b) return null; delete b.born;'), 'const L = get(KEY); return L?.k ? L : null; };', 'const L = get(KEY); return L?.k && window.__btl.linkMine() ? L : null; };') : t,
+  // a file or code made here carries the character itself; a file opened from the menu on the trail also dresses whoever walks there (bring.js)
+  'backup.js': (t) => { t = swap(t, "if (s.k) b.spirit = s; }", "if (s.k) b.spirit = s; } { const q = window.__btl?.me?.(); if (q) b.born = q; }"); t = carry(t);
+    return swap(t, 'const done = { ...(get(\'trails-done\') || {}) };', "if (pick.hiker && (b.born || b.hiker)) set['mfh-wear'] = JSON.stringify({ born: b.born, look: b.hiker?.look, name: b.hiker?.name });\n  const done = { ...(get('trails-done') || {}) };"); },
   'myhiker.js': (t) => swap(t, 'export function wearHiker(S, here) {', 'export function wearHiker(S, here) { return false;'),
   'flight.js': (t) => swap(t, 'const FLY = {', 'const FLY = { person: { v: 15, top: 92, turn: 1.15, glide: 0.95 },'),
   'hikers.js': (t) => {
@@ -71,7 +76,7 @@ const EDIT = {
     return swap(t, '{ b: S().visit.beast,', "{ b: S().visit.beast === 'person' ? 'eagle' : S().visit.beast,");                                               // the live trail games do not know a flying person: they see an eagle
   }
 };
-for (const B of [beauty(swap), jungle(swap, ID), walk(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
+for (const B of [beauty(swap), jungle(swap, ID), walk(swap), smooth(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
 const plug = { name: 'born-to-live', setup(b) {
   b.onResolve({ filter: /^three$/ }, () => ({ path: join(here, 'src/three-shim.cjs') }));
   b.onResolve({ filter: /^@at\// }, (a) => ({ path: join(at, 'src', a.path.slice(4)) })); b.onResolve({ filter: /^@btl\// }, (a) => ({ path: join(here, 'src', a.path.slice(5)) }));
@@ -95,6 +100,11 @@ game = swap(game, '<meta charset="utf-8">', '<meta charset="utf-8">\n' + (LIVE ?
 game = swap(game, "u.uAmt.value=S[n+'Amt']; if(c==='shoes'", "u.uAmt.value=S[n+'Amt']; if(g.e.rag) u.uRg.value.set(S[n+'Amt']>.05&&S[n+'C2']&&S[n+'C2']!==DEF[n+'C2']?S[n+'C2']:g.e.rag); if(c==='shoes'");
 game = swap(game, "' and their life?'", "', their life and all their hikes?'");
 game = swap(game, '<title>Born To Live</title>', LIVE ? '<title>Born To Live</title>' : '<title>Born To Live (trails preview)</title>');
+// the light version of body and clothes serves on the trail too (born-lean.js says from how far)
+game = swap(game, 'if(!World.on||!sm.lite||!k()) return;', 'if(!(World.on||window.__btl?.on)||!sm.lite||!k()) return;'); game = swap(game, 'o.onBeforeRender=on(()=>Cam.d>6);', 'o.onBeforeRender=on(()=>window.__btl?.on?__btl.far>__btl.liteAt:Cam.d>6);');
+// hiker files and codes of the trail games are welcome wherever a character file is (bring.js; the reader is a file of its own, fetched when needed)
+game = swap(game, "window.__app={VERSION,", "window.__app={DEF,migrate,VERSION,"); game = swap(game, "read(t){ t=(t||'').trim();", "read(t){ t=(t||'').trim(); { const q=window.__btl?.trailFile?.(t); if(q) return q; }"); game = swap(game, "ld.onclick=()=>{ try{ const o=", "ld.onclick=()=>{ try{ { const q=__btl.trailFile(ta.value.trim()); if(q) return __btl.fromFile(q); } const o="); game = swap(game, "got(c){ ", "got(c){ if(c.trail) return __btl.fromFile(c); ");
+{ const r = await build({ entryPoints: [join(here, 'src/files.js')], bundle: true, minify: true, format: 'iife', write: false, loader: { '.json': 'json' }, legalComments: 'none', define: { __PREVIEW__: 'false', __OWN__: '[]', __ASSETS__: '""', __TILES__: '""' }, plugins: [{ name: 'reader', setup(b) { b.onResolve({ filter: /^three$/ }, () => ({ path: join(here, 'src/three-shim.cjs') })); b.onResolve({ filter: /^@at\// }, (a) => ({ path: join(root0, 'src', a.path.slice(4)) })); b.onLoad({ filter: /AppalachianTrail[\\/]src[\\/]backup\.js$/ }, (a) => { const t = rd(a.path, 'utf8'); return { contents: swap(t, 'if (!out.hiker && !Object.keys(out.hikes).length)', "if (isObj(j.born) && isObj(j.born.s)) out.born = { n: text(String(j.born.n || '')).slice(0, 24), s: j.born.s };\n  if (!out.hiker && !Object.keys(out.hikes).length)"), loader: 'js' }; }); } }] }); wr(join(out, 'files.js'), r.outputFiles[0].text); }
 // two shops of their own on the shopping floor, for everything a hiker needs. Their shelves are the trail's own gear list
 game = swap(game, "depot:['Quick Post','market','post'],", "depot:['Quick Post','market','post'],outfit:['Long Trail Outfitters','market','outfit'],resupply:['The Resupply','market','resupply'],");
 game = swap(game, "const Look={\n", "const Look={\n  outfit:[[C_.pin,1],[C_.gn.map(q=>q*.75),14],[1,.86,.62],1.1,[1,.62,.2]], resupply:[[C_.te,13],[C_.pin,14],[1,.90,.70],1.15,[.6,1,.35]],\n");
@@ -132,7 +142,7 @@ const G = await build({ entryPoints: [resolve(root0, '../CDT/src/gear.js')], bun
 const kit = (k) => { const s = { food: 0, water: 0 }; G.preset(s, k); return G.ITEMS.filter((i) => s.gear[i.id].on).map((i) => [i.id, s.gear[i.id].v]); };
 const gear = { items: G.ITEMS, notes: Object.fromEntries(Object.entries(G.PICKS).map(([k, p]) => [k, p.note])), pics: Object.keys(G.PICKS), pocket: [...G.PACKLESS_OK], caps: G.CAPS, bottle: G.BOTTLE.cost, kits: { budget: kit('budget'), standard: kit('standard') } };
 const stamp = parts.reduce((h, x) => h.update(x), createHash('sha256')).digest('hex').slice(0, 10), i = game.lastIndexOf('</body>');
-game = game.slice(0, i) + `<script>window.__trailV='${stamp}'; window.__trailDir='${DIR}/'; window.__trailBase='../AppalachianTrail/';window.__trailGear=${JSON.stringify(gear)};</script>\n<script>${rd(join(here, 'src/host.js'), 'utf8')}</script>\n<script>${LIVE ? rd(join(here, 'src/home.js'), 'utf8').replaceAll('-hike-v1-btl', '-hike-v1') : rd(join(here, 'src/home.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/moved.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/pals.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/lineup.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/ui.js'), 'utf8')}</script>\n` + game.slice(i);
+game = game.slice(0, i) + `<script>window.__trailV='${stamp}'; window.__trailDir='${DIR}/'; window.__trailBase='../AppalachianTrail/';window.__trailGear=${JSON.stringify(gear)};</script>\n<script>${rd(join(here, 'src/host.js'), 'utf8')}</script>\n<script>${LIVE ? rd(join(here, 'src/home.js'), 'utf8').replaceAll('-hike-v1-btl', '-hike-v1') : rd(join(here, 'src/home.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/moved.js'), 'utf8')}</script>\n<script>${LIVE ? rd(join(here, 'src/bring.js'), 'utf8') : rd(join(here, 'src/bring.js'), 'utf8').replaceAll("'-hike-v1'", "'-hike-v1-btl'")}</script>\n<script>${rd(join(here, 'src/pals.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/lineup.js'), 'utf8')}</script>\n<script>${rd(join(here, 'src/ui.js'), 'utf8')}</script>\n` + game.slice(i);
 // this version is a hiking game with a name of its own (owner, 2026-12-29). GAME stays: it is the mark inside saved character files, so characters can move between the two games
 const NAME = 'Miles From Home';
 game = swap(game, '<h1>Born To Live</h1>', `<h1>${NAME}<small>Walk America’s great trails</small></h1>`);

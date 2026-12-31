@@ -4,7 +4,7 @@
 
 <meta name="theme-color" content="#14201a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CDT Hike">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="game-version" content="v2026.12.30.1603">
+<meta name="game-version" content="v2026.12.31.0131">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#14201a;font:14px/1.35 system-ui,sans-serif;color:#f3efe2;user-select:none;-webkit-user-select:none}
 canvas#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
@@ -406,7 +406,7 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
       <a class="coffee" href="https://buymeacoffee.com/Tonyispht" target="_blank" rel="noopener"><i>☕</i>Buy me a coffee</a>
       </div>
       <details><summary>Keys and touch controls</summary><p>Tap the mile number to hide or show the details. Drag to look around; scroll or pinch to move the camera in and out. Keys: W A S D walk anywhere, Space auto walk on the trail, hold Shift to run and tap it twice to sprint, R auto run, ↓ turn around, ← → look, V camera, U ukulele, B headlamp, F full screen. The stick walks you anywhere, on or off the trail; watch out for cliffs. ▶ Walk follows the trail by itself.</p></details>
-      <details><summary>Version v2026.12.30.1603 and credits</summary><p style="opacity:.65">Version v2026.12.30.1603. Trail line, section points and water caches: Continental Divide Trail Coalition (2026). National park campsites: National Park Service. Other camps are quiet, level spots found on the survey map, and some desert stock tanks are placed by estimate. Ground: USGS 1 m lidar, true to scale, with USGS 3DEP and Terrain Tiles farther out. Trees: canopy heights (Meta and World Resources Institute, CC BY 4.0), aerial photos (USDA NAIP), vegetation and species maps (LANDFIRE, US Forest Service). Horizon pictures: USGS and EOX Sentinel-2 cloudless. Streams: USGS National Hydrography. Fires: National Interagency Fire Center. Roads: Overture Maps, © OpenStreetMap contributors. Place names: USGS GNIS. Plants, stones and textures partly from Poly Haven and ambientCG (CC0). Hikers, prices and logbook entries are made up. A game, not a navigation aid.</p></details>
+      <details><summary>Version v2026.12.31.0131 and credits</summary><p style="opacity:.65">Version v2026.12.31.0131. Trail line, section points and water caches: Continental Divide Trail Coalition (2026). National park campsites: National Park Service. Other camps are quiet, level spots found on the survey map, and some desert stock tanks are placed by estimate. Ground: USGS 1 m lidar, true to scale, with USGS 3DEP and Terrain Tiles farther out. Trees: canopy heights (Meta and World Resources Institute, CC BY 4.0), aerial photos (USDA NAIP), vegetation and species maps (LANDFIRE, US Forest Service). Horizon pictures: USGS and EOX Sentinel-2 cloudless. Streams: USGS National Hydrography. Fires: National Interagency Fire Center. Roads: Overture Maps, © OpenStreetMap contributors. Place names: USGS GNIS. Plants, stones and textures partly from Poly Haven and ambientCG (CC0). Hikers, prices and logbook entries are made up. A game, not a navigation aid.</p></details>
     </div>
   </div>
 </div>
@@ -434,10 +434,10 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
     <button id="goSec" class="modecard sec"><b>🧩 Section Hike</b><span>All the challenge of a Real Hike on one stretch of the trail, from a weekend to a few weeks.</span></button>
   </div>
   <div class="choices"><button id="backupBtn" data-backup title="Back up or load a hiker">💾 Back up</button><button data-report title="Report a problem">🐞 Report</button><button data-donor title="Donor rewards">💛 Donors</button><button data-qr title="QR code for a friend">📱 QR</button></div>
-  <small class="ver">v2026.12.30.1603</small>
+  <small class="ver">v2026.12.31.0131</small>
 </div>
-<div id="devTag">In development · v2026.12.30.1603</div>
-<div id="loading"><h2>Continental Divide Trail</h2><div class="bar"><i id="loadBar"></i></div><div class="msg" id="loadMsg">Lacing up boots…</div><small style="opacity:.5">v2026.12.30.1603</small></div>
+<div id="devTag">In development · v2026.12.31.0131</div>
+<div id="loading"><h2>Continental Divide Trail</h2><div class="bar"><i id="loadBar"></i></div><div class="msg" id="loadMsg">Lacing up boots…</div><small style="opacity:.5">v2026.12.31.0131</small></div>
 
 
 <style>/* what does not belong on a trail inside Born To Live: other trails, a second character maker, ready-made hikers */
@@ -522,4 +522,9 @@ body.foot #steer :is(#stBack,#campPill){position:static!important;transform:none
 .btl #chips{width:max-content;max-width:100%;align-self:center}@media (orientation:landscape) and (max-height:520px){.btl #chips{align-self:end;justify-self:start}}
 /* the stick looks and answers as it does at home: orange when running, a glow when sprinting */
 #stick:not(.rest){width:116px;height:116px;margin:-58px 0 0 -58px}#stick:not(.rest) i{width:50px;height:50px;margin:-25px}#stick.run i{background:var(--acc)!important}#stick.spr{border-color:transparent!important;box-shadow:inset 0 0 0 2.5px var(--acc),0 0 22px #ff7a5c88!important}#stick.spr i{box-shadow:0 0 16px #ff7a5c}
+
+/* miles walked today, under the mile (a player's wish, 2026-12-30) */
+#mile .tdy{display:block;font-size:12.5px;line-height:1.2;font-weight:600;margin-top:2px;opacity:.95}
+/* on a computer the keys walk (W A S D): the resting stick is small, faint and at the very bottom, out of the way of the hiker (a player's report, 2026-12-30). It still works with the mouse */
+.pc body.foot #stick.rest{width:40px;height:40px;margin:0 0 0 -20px;opacity:.38}@media (orientation:landscape) and (max-height:520px){.pc body.foot #stick.rest{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 2px)}}.pc body.foot #stick.rest i{width:18px;height:18px;margin:-9px}
 </style></body></html>

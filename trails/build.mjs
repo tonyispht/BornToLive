@@ -11,6 +11,7 @@ import { beauty, jungle } from './beauty.mjs';
 import { walk, walkPage } from './walk.mjs';
 import { smooth, LAMPS } from './smooth.mjs';
 import { brush } from './brush.mjs';
+import { wing } from './wing.mjs';
 import { stream } from './stream.mjs';
 const { build } = createRequire(join(root0, 'package.json'))('esbuild'); mkdirSync(out, { recursive: true });
 const swap = (t, a, b) => { if (!(a instanceof RegExp ? a.test(t) : t.includes(a))) throw Error('The trail or the game changed, this is no longer there: ' + String(a).slice(0, 90)); return t.replace(a, typeof b === 'string' ? () => b : b); };
@@ -79,7 +80,7 @@ const EDIT = {
     return swap(t, '{ b: S().visit.beast,', "{ b: S().visit.beast === 'person' ? 'eagle' : S().visit.beast,");                                               // the live trail games do not know a flying person: they see an eagle
   }
 };
-for (const B of [beauty(swap), jungle(swap, ID), walk(swap), smooth(swap), brush(swap), stream(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
+for (const B of [beauty(swap), jungle(swap, ID), walk(swap), smooth(swap), brush(swap), stream(swap), wing(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
 const met = new Set();          // the files whose edits were really made
 const plug = { name: 'born-to-live', setup(b) {
   b.onResolve({ filter: /^three$/ }, () => ({ path: join(here, 'src/three-shim.cjs') }));

@@ -144,3 +144,11 @@ Every named hiker has one body only (`hiker(id)` is kept and used again). `momen
 
 ## FPS counter (2026-12-31)
 `src/fps.js` also says the graphics level that runs and `(Auto)`: `makeFps(sel, label)`, label read at every count. Tests: `trails/tests/fpsq.py`, `owner.py`.
+
+## The developer flies as at home (2026-12-31)
+`trails/wing.mjs` (build edits) and `src/born-wing.js` (the rules of `Fly` in `src/app.js`). 🦸 `#selfFly`, only with the owner key: up at once, hover, a light push drifts, a full push flies off; Climb, Dive, Hover, Boost, Land. The hike waits (`visit`), nothing counts. Never mention it in news or on the Trailhead. Left out: passing out in thin air. Test: `trails/tests/selffly.py`.
+
+## Report AT-24 (goofus, 2026-12-31)
+- `↩ Trail` (roam.auto) at a cliff: `backToPath()` instead of `startFall`. Hospital: `relieved(S)`.
+- Roads: `roads.shoulder()` + `keepLeft()` walk on the left shoulder where the trail runs along a paved road; `traffic.js` cars wait 1.4 s, move over, then pass (no more rolling back).
+- `sitOut()` at shelters in rain or snow, A.T. and Florida. Tests: `at24t.py cliff|hospital|rain|road`, `cars.mjs`.

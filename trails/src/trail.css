@@ -39,7 +39,7 @@
 .btl #title{background:linear-gradient(#0c0c0e59,#0c0c0ed9)}.btl #title h1{text-shadow:0 4px 24px #000!important;font-weight:700!important;letter-spacing:-.02em!important}.btl #title .modecard{background:#1c1c1fe6!important;border:1px solid var(--hair)!important;border-radius:18px!important}
 .btl #loading{background:linear-gradient(#1c1c1f,#0c0c0e)!important}.btl #loading h2{text-shadow:none!important}.btl #loading .bar i{background:var(--grad)!important}
 /* on the trail */
-.btl #ctrl button,.btl #chips span,.btl #steer button,.btl :is(#waveBar,#visitBar,#beastBar) button,.btl :is(#full,#fullBtn,#lampBtn,#lastBeast){background:#161618b8!important;border:1px solid #ffffff24!important;color:#fff!important}
+.btl #ctrl button,.btl #chips span,.btl #steer button,.btl :is(#waveBar,#visitBar,#beastBar) button,.btl :is(#full,#fullBtn,#lampBtn,#lastBeast,#selfFly){background:#161618b8!important;border:1px solid #ffffff24!important;color:#fff!important}
 .btl #ctrl #walk{background:var(--grad)!important;color:var(--on)!important;border:0!important;font-weight:700}
 .btl #steer button.on,.btl #ctrl button.on{background:#ff7a5ccc!important;color:var(--on)!important}.btl #steer :is(#townBtn,#roadBtn){border-color:#ffd08a!important}.btl #steer #waterBtn{border-color:#66c8ff!important;background:#173b52cc!important}
 .btl #waveBar .pal{border-color:var(--acc)!important}
@@ -97,3 +97,7 @@ body.foot #steer :is(#stBack,#campPill){position:static!important;transform:none
 @media (max-height:560px){.btl #menu .opt{padding:2px 7px;gap:1px}.btl #menu .opt>span{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.btl #menu .opt select,.btl #menu .opt input[type=range]{min-height:28px;height:28px}.btl #menu .sets{gap:5px}}
 /* a notice while the menu is open, phone sideways: one line at the bottom, not a curtain over the menu */
 @media (orientation:landscape) and (max-height:600px){.btl body:has(#menu:not(.hidden)) #toast{top:auto!important;bottom:4px!important;left:50%!important;max-width:60vw!important}}
+
+/* the developer's own flight (wing.mjs) */
+#selfFly{position:fixed;right:max(8px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 168px);width:50px;height:38px;padding:0;font-size:20px;line-height:1;pointer-events:auto;z-index:3;border-radius:12px;opacity:.9}#selfFly.hidden,body.clean #selfFly,body:has(.modal:not(.hidden)) #selfFly{display:none}body.cine #selfFly{opacity:0;pointer-events:none}
+@media (orientation:portrait),(min-height:521px){#beastBar.self button:nth-child(5){grid-column:3}}

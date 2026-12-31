@@ -22,3 +22,5 @@ Python with playwright and Chrome (software rendering, slow: one trail start tak
 - `partner.py <trail> <mile just before a shelter> <friend id> dev|old [stay]`: a hiking partner must never sit or lose the pack while walking; with `stay` also sits at the fire and walks on with you.
 - `fpsq.py`: the FPS counter's text for every graphics choice.
 - `donfix.py`: the owner's all-trails page when the donor list stumbles.
+- `selffly.py [trail] [mile]`: the developer's own flight, every move, and that the hike did not change.
+- `at24t.py cliff|hospital|rain|road [mile]`, `cars.mjs`: report AT-24.

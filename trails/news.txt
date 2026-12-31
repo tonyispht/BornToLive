@@ -1,2 +1,1 @@
-🌿 Bushes, ferns and grass move when you walk through them, and swing back behind you
-🔢 The version number on the loading screen and in the menu now changes with every update, so you can see that you have the newest one
+✥ Move the buttons: the wave and talk bar and the line about what is ahead now go right to the edge of the screen. No more empty space around them

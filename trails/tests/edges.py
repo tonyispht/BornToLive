@@ -1,0 +1,15 @@
+import sys; sys.path.insert(0,'/home/claude/t')
+from base import *
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=ARGS)
+    for w,h,touch in [(1366,650,False),(412,800,True),(844,390,True)]:
+        L=LOOKS['Ridge runner']; c,g=page(b,w,h,touch,{'at-hike-v1':hike('at',s=341.9*MI,hiked=341.9*MI,look=L,day=60,hour=11),'at-net':'0'}); walk(g)
+        g.evaluate("""()=>{ const w=document.querySelector('#waveBar'); window.__wb=w.innerHTML; w.classList.remove('hidden'); w.style.cssText+=';display:flex!important'; if(!w.querySelector('button:not(.hidden)')) w.innerHTML='<button>🤝 With Maple ✕</button><button>👋 Wave to Maple</button><button>💬 Talk</button><button>😊</button>'; __btl.ui.edit(); }"""); g.wait_for_timeout(2500)
+        r=g.evaluate("""()=>[...document.querySelectorAll('.uiB')].map(b=>{ const e=document.querySelector(b.dataset.s),k=e.getBoundingClientRect(); let l=1e9,t=1e9,R=-1e9,B=-1e9; const cs=getComputedStyle(e), own=cs.backgroundColor!=='rgba(0, 0, 0, 0)'||cs.backgroundImage!=='none'||cs.borderTopWidth!=='0px'||e.tagName==='CANVAS'; const add=q=>{ if(q.width<1||q.height<1) return; l=Math.min(l,q.left);t=Math.min(t,q.top);R=Math.max(R,q.right);B=Math.max(B,q.bottom); }; (function f(n){ for(const x of n.childNodes){ if(x.nodeType===3){ if(x.data.trim()){ const a=document.createRange(); a.selectNodeContents(x); [...a.getClientRects()].forEach(add); } } else if(x.nodeType===1){ const s=getComputedStyle(x); if(s.display==='none'||s.visibility==='hidden') continue; if(s.backgroundColor!=='rgba(0, 0, 0, 0)'||['CANVAS','SVG','IMG'].includes(x.tagName.toUpperCase())) add(x.getBoundingClientRect()); f(x); } } })(e); return [b.dataset.s,own?'solid':'CLEAR',...[k.left,k.top,k.width,k.height].map(Math.round),'spare l/t/r/b',...[l-k.left,t-k.top,k.right-R,k.bottom-B].map(Math.round)].join(' '); })""")
+        say(w,h); print('\n'.join(x for x in r if '#next' in x or '#waveBar' in x))
+        def rect(s): return g.evaluate("s=>{const k=document.querySelector(s).getBoundingClientRect();return [k.left,k.top,k.right,k.bottom].map(Math.round)}",s)
+        g.evaluate("document.querySelector('#uiCard').style.top='20%'")
+        for s,x,y in [('#waveBar',0,h*.55),('#waveBar',w,h*.55),('#waveBar',w,h),('#waveBar',0,0),('#next',w,h*.4),('#next',0,h*.65)]:
+            k=rect(s); cx=(k[0]+k[2])/2; cy=(k[1]+k[3])/2; g.evaluate("([s])=>{const b=[...document.querySelectorAll('.uiB')].find(b=>b.dataset.s===s); b.style.zIndex=9}",[s]); g.mouse.move(cx,cy); g.mouse.down(); g.mouse.move(cx+20,cy+20 if cy<h/2 else cy-20); g.mouse.move(x,y,steps=3); g.mouse.up(); g.wait_for_timeout(500); print('   drag',s,'to',(round(x),round(y)),'->',rect(s),flush=True)
+        g.screenshot(path=f'/home/claude/t/pad-{w}.png'); a=[rect('#waveBar'),rect('#next')]; g.evaluate("document.querySelector('[data-u=done]').click()"); g.wait_for_timeout(1500); print('   after Done same:',a==[rect('#waveBar'),rect('#next')],g.evaluate("localStorage.getItem('mfh-ui')")); c.close()
+    b.close()

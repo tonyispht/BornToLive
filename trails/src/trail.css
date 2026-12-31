@@ -85,3 +85,6 @@ body.foot #steer :is(#stBack,#campPill){position:static!important;transform:none
 #mile .tdy{display:block;font-size:12.5px;line-height:1.2;font-weight:600;margin-top:2px;opacity:.95}
 /* on a computer the keys walk (W A S D): the resting stick is small, faint and at the very bottom, out of the way of the hiker (a player's report, 2026-12-30). It still works with the mouse */
 .pc body.foot #stick.rest{width:40px;height:40px;margin:0 0 0 -20px;opacity:.38}@media (orientation:landscape) and (max-height:520px){.pc body.foot #stick.rest{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 2px)}}.pc body.foot #stick.rest i{width:18px;height:18px;margin:-9px}
+/* no box wider than what is in it, or it cannot be put at the edge of the screen (a player's video, 2026-12-30) */
+.btl #waveBar{width:max-content;max-width:min(calc(100vw - 156px),420px)}@media (min-width:900px) and (min-height:521px){.btl #waveBar{max-width:min(calc(100vw - 200px),900px)}}
+.btl #next{width:fit-content;max-width:100%;box-sizing:border-box}

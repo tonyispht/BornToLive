@@ -5,9 +5,13 @@
 //   2.5 seconds they were shown whether that was done or not: the page stood still until it was. They are now made ready ahead of time, and nobody is shown too early
 // - every other hiker was put together in one go (0.2 s on a fast computer, a second or more on a phone), a dozen of them in the first minute. Now it is done in small steps
 const YIELD = 'yield; ';
+// fires and lamps without a light of their own, see src/steady.js. The names of the files that have some (not every trail has all of them)
+export const LAMPS = ['build.js', 'depot.js', 'stores.js', 'damascus.js', 'townlife.js'];
+const lamps = (t) => (/new THREE\.(Point|Spot)Light\(/.test(t) ? "import { PointLamp, SpotLamp } from '@btl/steady.js';\n" + t.replace(/new THREE\.(Point|Spot)Light\(/g, 'new $1Lamp(') : t);
 export const smooth = (swap) => {
   const before = (t, line) => swap(t, line, YIELD + line);
   return {
+    ...Object.fromEntries(LAMPS.map((f) => [f, lamps])),
     'people/person.js': (t) => {
       t = swap(t, '  build() {\n    const T0', '  // later: only begun here, and finished step by step by warm() in crowd.js\n  build() { if (this.opts.later) { this.opts.later = false; this.steps = this.making(); return; } for (const _ of this.making()); }\n  *making() {\n    const T0');
       for (const l of ['const young = (look.age ?? 30) < 18;', 'const N = bodyNormals(P);', 'let Nc = N;', 'let Pc = P;', 'const rig = this.rig = new THREE.Group();', 'if (barefoot) shoeTop = 9;', 'if (bib || tucked || early) dressTop();', 'if (tall) shoeG = LY.fit(', 'if (!bib && !tucked && !early) dressTop();', "sew(shoeG, 'shoes',", "sew(botG, 'bottom',", "sew(topG, 'top',", 'const cloth = { Q: LY.skin', 'if (use.hip) sew(', 'const TAILS = {', 'if (use.beard && !muffled)', "const hat = look.hat?.kind;\n", 'const pics = skinPictures(full,', 'const bg = new THREE.BufferGeometry(), NR', 'if (!shoeIt && !barefoot) for (const m of buildShoes', 'const lay = this.lay = pack', 'if (pack && pack.kind', 'this.gait = new Gait(this);']) t = before(t, l);
@@ -31,7 +35,8 @@ export const built = (id)`);
     },
     'main.js': (t) => {
       t = swap(t, 'farLights.sun.castShadow = false;', "farLights.sun.castShadow = false; window.__btl.soon = (x) => ease.soon(x);");
-      t = t.replaceAll('post.render(scene, camera', "(window.__btl.lean?.(camera, cfg.quality), post).render(scene, camera");
+      t = swap(t, 'scene.add(camera);', 'scene.add(camera); steadyLights(scene);'); t = swap(t, 'import ', "import { steady, steadyLights } from '@btl/steady.js';\nimport ");
+      t = t.replaceAll('post.render(scene, camera', "(steady(scene, camera), window.__btl.lean?.(camera, cfg.quality), post).render(scene, camera");
       // the card waits, with the page alive, until everything in its picture is ready to be drawn
       t = swap(t, 'const heroCopy = portrait();', 'for (const t0 = performance.now(); ease.left && performance.now() - t0 < 8000;) await new Promise((r) => setTimeout(r, 60)); await new Promise((r) => setTimeout(r, 60)); if ($(\'boardBox\').classList.contains(\'hidden\')) return;\n  const heroCopy = portrait();');
       // miles walked since the day began (a player's wish, 2026-12-30). days.js notes the miles at every new day: at midnight and at every night slept

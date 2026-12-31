@@ -12,3 +12,7 @@ Python with playwright and Chrome (software rendering, slow: one trail start tak
 - `report.py`: a problem report with the interface in its picture; the report is caught on this machine and never sent.
 - `edges.py`: empty space around everything movable, and dragging to the edges on three screen sizes.
 - `van.py 119.341,10`: Miss Janet’s van and its whole menu. `cpu.py new`: script time of one picture. `picture.py new high 0.19`: triangles, passes and drawing time of one picture (compare versions only on the same machine).
+- `stutter.py 0.23 75 2 run [pct]`: how many pictures took much longer than their neighbours while walking or running on High, and how many drawing programs were built on the way (should be 0 to 3). Compare versions on the same machine only. `hitch.py 0.23 90 2 high walk`: the same with the reason for every long picture (build with `DEV=1` for readable names).
+- `grown.py cdt 900.2`: sprint 40 seconds, then a picture; the woods must be complete. `fire.py new at 2.7955`: a shelter fire at night.
+- This machine's Chrome cannot build drawing programs in the background (no KHR_parallel_shader_compile), so one new animal may still cost a long wait here. Phones usually can.
+- The clones must carry their exact names (`CDT`, not `cdt`): the build finds the files to edit by them, and stops when the edits were not made.

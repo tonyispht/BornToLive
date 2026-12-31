@@ -9,8 +9,9 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url)), root = resolve(here, '..'), root0 = resolve(process.argv[2] || join(root, '../AppalachianTrail')), LIVE = !!process.env.LIVE, DIR = LIVE ? 'miles' : 'preview', out = join(root, DIR), NOW = new Date().toISOString(), VER = `v${NOW.slice(0, 10).replaceAll('-', '.')}.${NOW.slice(11, 13)}${NOW.slice(14, 16)}`;
 import { beauty, jungle } from './beauty.mjs';
 import { walk, walkPage } from './walk.mjs';
-import { smooth } from './smooth.mjs';
+import { smooth, LAMPS } from './smooth.mjs';
 import { brush } from './brush.mjs';
+import { stream } from './stream.mjs';
 const { build } = createRequire(join(root0, 'package.json'))('esbuild'); mkdirSync(out, { recursive: true });
 const swap = (t, a, b) => { if (!(a instanceof RegExp ? a.test(t) : t.includes(a))) throw Error('The trail or the game changed, this is no longer there: ' + String(a).slice(0, 90)); return t.replace(a, typeof b === 'string' ? () => b : b); };
 
@@ -19,6 +20,7 @@ const TRAILS = { at: ['AppalachianTrail', ['vista', 'hz'], { path: 'path.dat', n
   ft: ['FloridaTrail', [], { path: 'path.dat', nearHead: 'near.bin', near: 'near.dat', farHead: 'far.bin', far: 'far.dat', people: 'people.bin', habHead: 'hab.bin', farHab: 'farhab.dat' }] };
 const ONLY = process.env.ONLY?.split(',');          // ONLY=at,pct builds just these (the others stay as they were built last)
 const parts = []; for (const [ID, [repo, tileDirs, BL]] of Object.entries(TRAILS)) { const at = resolve(root0, '..', repo); if (ONLY && !ONLY.includes(ID)) { parts.push(rd(join(out, ID + '.js')), rd(join(out, ID + '.html'))); continue; }
+for (const f of readdirSync(join(at, 'src')).filter((f) => f.endsWith('.js') && !LAMPS.includes(f) && f !== 'main.js')) if (/new THREE\.(Point|Spot)Light\(/.test(rd(join(at, 'src', f), 'utf8'))) throw Error(`${repo}/src/${f} brings a light of its own: add it to LAMPS in smooth.mjs, see src/steady.js`);
 const b64 = (f) => rd(join(at, 'data', f)).toString('base64');
 const blobs = 'export default ' + JSON.stringify(Object.fromEntries(Object.entries(BL).map(([k, f]) => [k, b64(f)])));
 const tiles = tileDirs.map((d) => readdirSync(join(at, 'data', d)).map((f) => f.slice(0, -4)).join(' ')).join('|'), assets = JSON.parse(rd(join(at, 'offline.json'), 'utf8')).v;
@@ -77,14 +79,16 @@ const EDIT = {
     return swap(t, '{ b: S().visit.beast,', "{ b: S().visit.beast === 'person' ? 'eagle' : S().visit.beast,");                                               // the live trail games do not know a flying person: they see an eagle
   }
 };
-for (const B of [beauty(swap), jungle(swap, ID), walk(swap), smooth(swap), brush(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
+for (const B of [beauty(swap), jungle(swap, ID), walk(swap), smooth(swap), brush(swap), stream(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
+const met = new Set();          // the files whose edits were really made
 const plug = { name: 'born-to-live', setup(b) {
   b.onResolve({ filter: /^three$/ }, () => ({ path: join(here, 'src/three-shim.cjs') }));
   b.onResolve({ filter: /^@at\// }, (a) => ({ path: join(at, 'src', a.path.slice(4)) })); b.onResolve({ filter: /^@btl\// }, (a) => ({ path: join(here, 'src', a.path.slice(5)) }));
   b.onLoad({ filter: /data[\\/]blobs\.js$/ }, () => ({ contents: blobs, loader: 'js' })); b.onResolve({ filter: /data\/blobs\.js$/ }, () => ({ path: join(at, 'data/blobs.js') }));
-  b.onLoad({ filter: new RegExp(repo + '[\\\\/]src[\\\\/](people[\\\\/])?[a-z]+\\.js$') }, (a) => { const f = EDIT[a.path.split(/[\\/]src[\\/]/).pop().replace(/\\/g, '/')]; return f ? { contents: f(rd(a.path, 'utf8')), loader: 'js' } : undefined; });
+  b.onLoad({ filter: new RegExp(repo + '[\\\\/]src[\\\\/](people[\\\\/])?[a-z]+\\.js$') }, (a) => { const k = a.path.split(/[\\/]src[\\/]/).pop().replace(/\\/g, '/'), f = EDIT[k]; if (f) met.add(k); return f ? { contents: f(rd(a.path, 'utf8')), loader: 'js' } : undefined; });
 } };
 const made = await build({ entryPoints: [join(at, 'src/main.js')], bundle: true, minify: !process.env.DEV, format: 'iife', write: false, loader: { '.json': 'json' }, legalComments: 'none', plugins: [plug], define: { __PREVIEW__: LIVE ? 'false' : '"btl"', __OWN__: '[]', __ASSETS__: JSON.stringify(assets), __TILES__: JSON.stringify(tiles) } });
+for (const k of ['main.js', 'world.js', 'util.js', 'materials.js', 'build.js']) if (!met.has(k)) throw Error(`${repo}: the edits to ${k} were not made. Is the folder called exactly ${repo}?`);
 const js = made.outputFiles[0].text; wr(join(out, ID + '.js'), js);
 let page = rd(join(at, 'src/page.html'), 'utf8'); if (existsSync(join(at, 'src/trail/page.json'))) { const T = JSON.parse(rd(join(at, 'src/trail/page.json'), 'utf8')); page = page.replace(/%(NAME|SHORT|TITLE|SOUTH|NORTH|TOTAL|HARD|BLURB|CREDITS|DESC)%/g, (_, k) => T[k]); }
 page = page.replaceAll('%ICONS%', '').replaceAll('%VERSION%', LIVE ? VER : 'preview').replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<link[^>]*>/g, '');

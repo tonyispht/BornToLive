@@ -1,2 +1,3 @@
 🥾 Smoother walking: the game no longer stands still for a moment when a shelter comes near or falls behind
 🌲 The woods ahead now grow bit by bit while you walk, so there are fewer small stutters, on all four trails
+🌳 Fixed: trees no longer turn up or grow in front of you while you walk

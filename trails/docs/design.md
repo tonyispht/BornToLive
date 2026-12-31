@@ -152,3 +152,10 @@ Every named hiker has one body only (`hiker(id)` is kept and used again). `momen
 - `↩ Trail` (roam.auto) at a cliff: `backToPath()` instead of `startFall`. Hospital: `relieved(S)`.
 - Roads: `roads.shoulder()` + `keepLeft()` walk on the left shoulder where the trail runs along a paved road; `traffic.js` cars wait 1.4 s, move over, then pass (no more rolling back).
 - `sitOut()` at shelters in rain or snow, A.T. and Florida. Tests: `at24t.py cliff|hospital|rain|road`, `cars.mjs`.
+
+## Cat hole, cinema, body in the air, weight (2026-12-31)
+- `src/cathole.js` (all four): hole, tool, dirt, `censor()` (blur over the hips), `makeView()` (film). `catHole()` in main.js runs it. Test: `cat.py trowel|stick squat|view [mile] [trail]`.
+- Developer's cinema: 🛠 > 🎥 Cinema. `trails/reel.mjs` (tie-in) + `src/born-reel.js` (places, moods, shots). Runs on a copy of the hike with `S.visit`, nothing is saved; two quick taps or Esc end it. Test: `reel.py [trail] [places] p`.
+- In the air: `src/born-air.js` makes copies of home's `Fly` and uses its poses, for the developer (`born-fly.js`) and for other players' bodies (`born-flyers.js`). The room sends an eagle with `fl: 1`, name and look; older games show the eagle. Needs `worker/trail.js` of 2026-12-31 on the servers. Test: `flyers.py`.
+- Weight: `bornWeight()`/`weigh()` in `born-hike.js`: the creator's pounds are the trail's `S.bw0`; a change at home moves the whole record. Test: `lbs.py`.
+- Florida has no `land.js`: heights there are `D.demFar`, cover is `D.habAt`.

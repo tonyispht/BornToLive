@@ -52,7 +52,7 @@ export function makeSelf(F, floor, X) {
       const hv = Math.hypot(vx, vz), sp = Math.hypot(hv, F.vy), k = (r) => 1 - Math.exp(-dt * r), fw = ss(1.2, 7, hv); F.speed = sp; F.v = go ? V : hv; F.pitch += ((sp > 1 ? Math.asin(cl(F.vy / sp, -1, 1)) * fw * 0.9 : 0) - F.pitch) * k(3);
       const u = go ? cl(F.yv / 1.15, -1, 1) : 0; F.yr += (u - F.yr) * k(2.3); lean += (cl(u * 0.6 + (u - F.yr) * 0.75, -1, 1) - lean) * k(8); F.roll += (-lean * lerp(0.7, 1, ss(16, 30, sp)) * fw - F.roll) * k(7);
       const r = ss(45, 115, sp); F.rush += (r - F.rush) * k(4); F.boom *= Math.exp(-dt * 3.2); if (sp > 88 && !F.burst) F.burst = F.boom = F.bang = 1; if (sp < 58) F.burst = 0;
-      F.launch = 0; F.air = { perch: 0, flap: 0, soar: fw, dive: ss(16, 30, sp) * fw, brake: 0.42 * (1 - fw), launch: 0, roll: F.roll, pitch: F.pitch }; F.mode = 'fly';
+      F.launch = 0; F.air = { perch: 0, flap: 0, soar: fw, dive: ss(16, 30, sp) * fw, brake: 0.42 * (1 - fw), launch: 0, roll: F.roll, pitch: F.pitch, lean, hv, sp }; F.mode = 'fly';
     }
   };
   function touch() { const p = path; F.yaw = F.face ?? F.yaw; F.y = floor(F.x, F.z); fall(); F.mode = 'ground'; F.air = { perch: 0, flap: 0, soar: 0, dive: 0, brake: 0, launch: 0, roll: 0, pitch: 0 }; F.landed = p ? { path: true } : null; X.sound('arustle', 1.1, 0.4); }

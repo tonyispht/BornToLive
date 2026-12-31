@@ -78,7 +78,7 @@ function follow(P, M, st) {
 export function wear(P, dt, st = {}) {
   light(); const v = st.speed || 0, F = (P.tumble ??= new Fall()); F.tick(P, dt, st); Move.m = 0; Move.p = null; Move.face = Move.to = 0; S.idle = 1;
   H.wear = (M) => {
-    follow(P, M, st); if (F.on) F.wear(M);
+    follow(P, M, st); if (F.on) F.wear(M); st.over?.(M);
     // hair, beard, skirts and soft parts feel how fast the hiker goes
     Move.speed = Math.min(v, 6) / Char.k; Move.m = Math.min(1, v / 1.2); Move.r = st.run ? 1 : 0; Move.ph = P.gait.phase;
   };

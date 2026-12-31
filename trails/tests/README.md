@@ -24,3 +24,4 @@ Python with playwright and Chrome (software rendering, slow: one trail start tak
 - `donfix.py`: the owner's all-trails page when the donor list stumbles.
 - `selffly.py [trail] [mile]`: the developer's own flight, every move, and that the hike did not change.
 - `at24t.py cliff|hospital|rain|road [mile]`, `cars.mjs`: report AT-24.
+- `cat.py`, `reel.py`, `flyers.py`, `lbs.py`: cat hole, cinema, a flying player seen by others, weight (see design.md, 2026-12-31).

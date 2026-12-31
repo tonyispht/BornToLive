@@ -20,7 +20,12 @@ function wear(S, c) {
   S.water = all ? Math.min(S.waterCap, Gear.packless(S) ? Gear.PACKLESS_WATER : 99) : S.water; S.food = (S.food || 0) + c.food; S.kits = Math.min(6, (S.kits || 0) + c.kits); S.cash = (S.cash || 0) + c.cash; if (all && !c.cont) S.cash0 = c.cash;
   Gear.charged(S);
 }
+// the weight in the creator is the weight on the trail (a player's 130 lb hiker weighed 193, 2026-12-31). Changed at home during a hike, it changes there too, and what was lost or won on the way stays
+const pounds = () => { const { S: C, Char } = H.app; return Math.round((C.wtSep ? +C.wtOwn : Char.lbs) || 0); };
+export const bornWeight = (S, guess) => { const w = pounds(); return w >= 60 ? (S.bwC = w) : guess; };
+function weigh(S) { const w = pounds(); if (!(w >= 60) || !S.bw || Math.abs((S.bwC || 0) - w) < 2) return; const d = w - S.bw0; for (const k of ['bw', 'bw0', 'bwLo', 'bwHi', 'bwShown', 'bwMark']) if (S[k]) S[k] += d; for (const x of S.bwLog || []) x[1] = Math.round((x[1] + d) * 10) / 10; S.bwC = w; }
 export function bornStart(S) {
+  weigh(S);
   if (!S.name && H.name) S.name = H.name;
   const c = H.carried?.(); if (H.start === 'continue' && c?.cont) { wear(S, c); H.applied = 1; }
   H.outfit = (t) => { const k = H.carried?.(); if (H.start === 'scratch' && k && !k.cont) { wear(t, k); } else delete t.scratch; H.onTrail?.(); };

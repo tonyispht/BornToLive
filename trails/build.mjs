@@ -12,6 +12,7 @@ import { walk, walkPage } from './walk.mjs';
 import { smooth, LAMPS } from './smooth.mjs';
 import { brush } from './brush.mjs';
 import { wing } from './wing.mjs';
+import { reel, reelCss } from './reel.mjs';
 import { stream } from './stream.mjs';
 const { build } = createRequire(join(root0, 'package.json'))('esbuild'); mkdirSync(out, { recursive: true });
 const swap = (t, a, b) => { if (!(a instanceof RegExp ? a.test(t) : t.includes(a))) throw Error('The trail or the game changed, this is no longer there: ' + String(a).slice(0, 90)); return t.replace(a, typeof b === 'string' ? () => b : b); };
@@ -29,8 +30,9 @@ const carry = (t) => swap(t, 'if (!out.hiker && !Object.keys(out.hikes).length)'
 const EDIT = {
   'main.js': (t) => {
     t = swap(t, "new THREE.WebGLRenderer({ canvas: $('view'), antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: TEST })", 'window.__btl.renderer');
-    t = swap(t, "import { Person } from './people/person.js';", "import { BornPerson as Person } from '@btl/born-person.js';\nimport { bornLook, bornStart } from '@btl/born-hike.js';\nimport '@btl/born-fly.js';\nimport '@btl/born-lean.js';");
+    t = swap(t, "import { Person } from './people/person.js';", "import { BornPerson as Person } from '@btl/born-person.js';\nimport { bornLook, bornStart, bornWeight } from '@btl/born-hike.js';\nimport '@btl/born-fly.js';\nimport '@btl/born-lean.js';");
     if (!LIVE) t = swap(t, /\|\| \(PREVIEW && localStorage\.getItem\((?:'\w+-hike-v1'|KEY \+ 'hike-v1')\)\) \|\| 'null'\);/, "|| 'null');");                 // a hike of its own, not a copy of the one in the trail game
+    t = swap(t, '= startWeight(S.look); S.bwT', '= bornWeight(S, startWeight(S.look)); S.bwT');
     t = swap(t, "if (!S.look) S.look = defaultLook();\n  const spec", 'if (!S.mfh) { if (S.look) S.look0 = S.look; S.mfh = 1; } S.look = bornLook(S.look);\n  const spec');
     t = swap(t, "if (!TRAILER) wearHiker(S, HERE); S.look = modernise(S.look || defaultLook());", 'bornStart(S); if (!S.mfh) { if (S.look) S.look0 = S.look; S.mfh = 1; } S.look = bornLook(S.look);');
     t = swap(t, 'player.group.rotation.x = fall ? fall.roll : 0;', '');
@@ -73,14 +75,17 @@ const EDIT = {
   'backup.js': (t) => { t = swap(t, "if (s.k) b.spirit = s; }", "if (s.k) b.spirit = s; } { const q = window.__btl?.me?.(); if (q) b.born = q; }"); t = carry(t);
     return swap(t, 'const done = { ...(get(\'trails-done\') || {}) };', "if (pick.hiker && (b.born || b.hiker)) set['mfh-wear'] = JSON.stringify({ born: b.born, look: b.hiker?.look, name: b.hiker?.name });\n  const done = { ...(get('trails-done') || {}) };"); },
   'myhiker.js': (t) => swap(t, 'export function wearHiker(S, here) {', 'export function wearHiker(S, here) { return false;'),
+  'net.js': (t) => { t = swap(t, 'b, o, y, hm, dn], near) =>', 'b, o, y, hm, dn, fl], near) =>'); t = swap(t, 'dn: !!dn, at:', 'dn: !!dn, fl: !!fl, at:'); return swap(t, 'o: m.o, y: m.y });', 'o: m.o, y: m.y, ...(m.fl ? { fl: 1, look: trim(m.look) } : {}) });'); },
+  'others.js': (t) => { t = swap(t, "import * as THREE from 'three';", "import * as THREE from 'three';\nimport { makeFlyers } from '@btl/born-flyers.js';"); t = swap(t, "q.kind !== 'beast' && Math.abs(", "q.kind !== 'beast' && q.kind !== 'flyer' && Math.abs("); t = swap(t, 'ids = new Set([...near,', 'ids = new Set([...near,'); t = swap(t, '  return {\n    spots:', '  const flyers = makeFlyers({ scene, groundH, drawnH, camera, label });\n  return {\n    flyers, spots:'); return swap(t, /tick\(dt, list, you, night\) \{\n/, "tick(dt, list, you, night) {\n      flyers.tick(dt, list.filter((q) => q.kind === 'flyer'), you, spot);\n"); },
   'flight.js': (t) => swap(t, 'const FLY = {', 'const FLY = { person: { v: 15, top: 92, turn: 1.15, glide: 0.95 },'),
   'hikers.js': (t) => {
     t = swap(t, "(isDonor() && KINDS[k].g === 'bird')", "(isDonor() && KINDS[k].g === 'bird' && !KINDS[k].me)");                                // flying as yourself is the developer's; donors keep every bird
     t = swap(t, "Object.entries(KINDS).filter(([, q]) => q.g === 'bird').map(([k, q])", "Object.entries(KINDS).filter(([, q]) => q.g === 'bird' && !q.me).map(([k, q])");
-    return swap(t, '{ b: S().visit.beast,', "{ b: S().visit.beast === 'person' ? 'eagle' : S().visit.beast,");                                               // the live trail games do not know a flying person: they see an eagle
+    t = swap(t, '{ b: S().visit.beast, name: S().name || \'Hiker\', look: null,', "{ b: S().visit.beast === 'person' ? 'eagle' : S().visit.beast, fl: S().visit.beast === 'person' ? 1 : 0, name: S().name || 'Hiker', look: S().visit.beast === 'person' ? S().look : null,");      // who has an older game sees an eagle; everyone else the flying hiker (born-flyers.js)
+    return swap(t, 'if (p.b) { r.push({', "if (p.b && p.fl && Math.abs(p.s - S().s) < 3000 && !p.look && (asked.get(p.id) || 0) < Date.now() - 8000) { asked.set(p.id, Date.now()); N.askLook(p.id); } if (p.b && p.fl && p.look) { r.push({ id: 'p:' + p.id, kind: 'flyer', name: p.name, sub: '', s: p.s, d: 1, o: p.o, y: p.y, v: p.v, look: p.look, p }); continue; } if (p.b) { r.push({");
   }
 };
-for (const B of [beauty(swap), jungle(swap, ID), walk(swap), smooth(swap), brush(swap), stream(swap), wing(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
+for (const B of [beauty(swap), jungle(swap, ID), walk(swap), smooth(swap), brush(swap), stream(swap), wing(swap), reel(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
 const met = new Set();          // the files whose edits were really made
 const plug = { name: 'born-to-live', setup(b) {
   b.onResolve({ filter: /^three$/ }, () => ({ path: join(here, 'src/three-shim.cjs') }));
@@ -95,7 +100,7 @@ let page = rd(join(at, 'src/page.html'), 'utf8'); if (existsSync(join(at, 'src/t
 page = page.replaceAll('%ICONS%', '').replaceAll('%VERSION%', LIVE ? VER : 'preview').replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<link[^>]*>/g, '');
 page = walkPage(swap, page); page = swap(page, '<div class="opt"><span>Time of day', '<div class="opt"><span>Rain clothes</span><select id="rainSel"><option value="auto">On when it rains</option><option value="on">Always on</option><option value="off">Stay in the pack</option></select></div>\n      <div class="opt"><span>Which one</span><select id="rainWhat"><option value="jacket">Rain jacket</option><option value="poncho">Poncho</option><option value="bags">Trash bag</option></select></div>\n      <div class="opt"><span>Its color</span><select id="rainCol"></select></div>\n      <div class="opt"><span>Umbrella</span><select id="umbSel"><option value="auto">Up in rain and hot sun</option><option value="on">Always up</option><option value="off">Stay in the pack</option></select></div>\n      <div class="opt"><span>Carried</span><select id="umbHow"><option value="pack">Clipped to the pack</option><option value="hand">In my hand</option></select></div>\n      <div class="opt"><span>Umbrella color</span><select id="umbCol"></select></div>\n      <div class="opt"><span>Time of day'); page = swap(page, '<button id="lunchMenu">', '<button id="btlTrails"><i>🧭</i>Switch trail</button>\n      <button id="btlPals"><i>🧑‍🤝‍🧑</i>Friends</button>\n      <button id="btlGo"><i>🏠</i>Go home</button>\n      <button id="lunchMenu">');
 page = swap(page, '<button class="mX" data-close', '<button id="btlHikers" type="button">\u2190 My hikers</button><button class="mX" data-close');      // back to the character screen (owner, 2026-12-29)
-page = page.replace('</body>', `<style>${rd(join(here, 'src/trail.css'), 'utf8')}</style></body>`); wr(join(out, ID + '.html'), page); parts.push(js, page); console.log(ID, (js.length / 1e6).toFixed(1) + ' MB'); }
+page = page.replace('</body>', `<style>${rd(join(here, 'src/trail.css'), 'utf8')}${reelCss}</style></body>`); wr(join(out, ID + '.html'), page); parts.push(js, page); console.log(ID, (js.length / 1e6).toFixed(1) + ' MB'); }
 
 /* ---------- the game's own page, with a way in ---------- */
 let game = rd(join(root, 'index.html'), 'utf8');

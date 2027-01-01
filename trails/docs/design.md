@@ -181,3 +181,5 @@ At a camp of your own `tucked()` is true from the night card until morning (not 
 
 ## What is new for those who were away (2026-12-31)
 `trails/src/whatsnew.js`: localStorage `mfh-seen` = the version whose news was read, shared by all four trails; news.json is fetched from `B.site` (the page has another base). Each news.json batch repeats news.txt, so items in batches at or before `seen` are left out (newver.js too). Test: since.py. Letters: `src/letters.js`, S.post. Trail fund: `trails/src/fund.js`, btl.hike `p.fund`. Pace: `hsSel` in main.js (AT-29), test pace.py.
+
+**Headlamp button (2026-12-31, owner's report):** a 44 px square: picture, Off/Low/Med/High, and a bar for the charge. The wide one with the percentage covered the animal button and the messages. Test: `lampbtn.py`.

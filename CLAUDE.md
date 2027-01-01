@@ -20,7 +20,7 @@ Clone the four trail repos side by side (`AppalachianTrail`, `PCT`, `CDT`, `Flor
 3. Write what is new for players in `trails/news.txt` (one line each, an emoji first).
 4. Commit and push this repo to `main`, wait until `miles/version.txt` is online.
 5. `node trails/deploy.mjs <folder with the four repos>` writes `index.html`, `sw.js`, `manifest.webmanifest`, `news.json` into each. Commit and push all four to `main`.
-6. Update the Trailhead (`trailhead/` in AppalachianTrail, how-to in its CLAUDE.md), make an ad image for each new feature, and give the owner the links.
+6. Update the Trailhead (`trailhead/` in AppalachianTrail, how-to in its CLAUDE.md), make an ad image for each new feature, and give the owner the links. **Every ad image shows the version of the game it was made for** (owner's rule, 2027-01-01: "so the web app and everyone else seeing them can know which version number the update was for"): the build's number for Miles From Home, `VERSION` for Born To Live. `trails/tests/ads.py` prints it beside the game's name; do the same in any other ad picture.
 **Version (owner's rule, 2026-12-30): every update gets a new number that players can see.** The build stamps it (date and time, UTC) on the loading screen, in the menu, `version.txt`, `sw.js` and the page's `game-version`; the deploy puts it in `news.json` and `trailhead/stats.json`. So never publish without steps 2 and 5, and check the loading screen. Born To Live has its own number (`VERSION` in `src/app.js`, `version.json`): raise it with every update of that game.
 Order matters: the pages in the trail repos load `/BornToLive/miles/<trail>.js`.
 

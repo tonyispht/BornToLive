@@ -4,7 +4,7 @@ Python with playwright and Chrome (software rendering, slow: one trail start tak
 - `mv3.py`: a full device, switching hikers with 3.4 MB of photos, the earlier version and back, a new device.
 - `sw3.py`: somebody with the old game installed gets the new one, then plays without a connection.
 - `pal3.py`, `palc.py` (with `dbgL.py`): friends on the trail and at a shelter fire.
-- `life.py <script>`: the home and city part. `cal.py`: the calendar. `ads.py`: the ad pictures.
+- `life.py <script>`: the home and city part. `cal.py`: the calendar. `ads.py`: the ad pictures, each with the game's version beside its name (owner's rule, 2027-01-01).
 - `looks.json`: every ready-made hiker of the earlier games, to see how their looks come over.
 - `files.py`: hiker files, codes and a new phone. `all4.py`: every trail starts, miles today, a backup from the menu on the trail. `pauses.py 8132`: pauses while walking, drawing switched off, processor slowed four times. All use `base.py`.
 - `plants.py at 341.9 med d 14`: walk into the undergrowth and photograph the plants giving way.

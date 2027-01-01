@@ -23,17 +23,17 @@ with sync_playwright() as p:
     if 'ask' in PART:
         at(12.5); need('noon: no offer',wait(True,6),False)
         at(S0-0.7,3.14); need('low sun behind you: no offer',wait(True,6),False)
-        at(S0-0.7); need('sunset in your eyes: an offer',wait(True)); g.wait_for_timeout(700); g.screenshot(path=f'sh_{T}_ask.png',timeout=200000)
+        g.evaluate("document.querySelector('#menuBtn').click()"); at(S0-0.7); need('the menu is open: no offer',wait(True,6),False); g.keyboard.press('Escape'); need('sunset in your eyes: an offer',wait(True)); g.wait_for_timeout(700); g.screenshot(path=f'sh_{T}_ask.png',timeout=200000)
         if up(): g.click('#shadeAsk .no')
         need('not now: it goes away',wait(False,5)); need('and is not worn',sh()['worn'],False); need('the same evening it does not ask again',wait(True,8),False)
     if 'wear' in PART:
         at(R0+0.8,0,10); need('next sunrise: an offer',wait(True)); 
-        if up(): g.click('#shadeAsk .yes')
+        g.evaluate("(()=>{const o=document.querySelector('#shadeAsk'),p=__btl.app.Char.slots.pack;window.__pk=p?p.group.map(x=>x.visible):[]})()"); g.keyboard.press('g')      # the key for it
         need('yes: it goes away',wait(False,5))
         for i in range(40):
             if (sh() or {}).get('drawn'): break
             g.wait_for_timeout(500)
-        s=sh(); need('worn',s['worn']); need('drawn on the hiker',s['drawn']); need('no tint seen from behind',round(s['tint'],2),0)
+        s=sh(); need('no second pack',g.evaluate("(()=>{const p=__btl.app.Char.slots.pack;return JSON.stringify(p?p.group.map(x=>x.visible):[])===JSON.stringify(window.__pk)&&!(p&&p.group.some(x=>x.visible))})()")); need('worn',s['worn']); need('drawn on the hiker',s['drawn']); need('no tint seen from behind',round(s['tint'],2),0)
         g.evaluate("document.querySelector('#viewBtn').click()"); g.wait_for_timeout(6000); need('through your own eyes the glare is softer',sh()['tint']>0.6); 
         need('the character itself is unchanged',g.evaluate("JSON.stringify(__btl.code)"),own)
         at(12.5,0,10)
@@ -45,6 +45,10 @@ with sync_playwright() as p:
         hk=json.loads(g.evaluate(f"(__btl.trail.save(),localStorage.getItem('{T}-hike-v1'))")); need('nothing new in the hike',[k for k in hk['S'] if 'shade' in k.lower() or 'glass' in k.lower()],[])
     if 'menu' in PART:
         g.evaluate("(()=>{const s=document.querySelector('#shadeSel');s.value='off';s.onchange()})()"); at(S0-0.7,0,11); need('switched off: no offer',wait(True,6),False)
-        g.evaluate("(()=>{const s=document.querySelector('#shadeSel');s.value='auto';s.onchange()})()"); g.wait_for_timeout(8000); need('by themselves: worn without asking',[sh()['worn'],up()],[True,False])
+        g.evaluate("(()=>{const s=document.querySelector('#shadeSel');s.value='auto';s.onchange()})()"); 
+        for i in range(120):      # a second of the game can be half a minute here
+            if sh()['worn'] or up(): break
+            g.wait_for_timeout(500)
+        need('by themselves: worn without asking',[sh()['worn'],up()],[True,False])
         need('the choice is kept',g.evaluate("localStorage.getItem('mfh-shades')"),'auto')
     print(T,'FAILED: '+', '.join(bad) if bad else 'all passed'); b.close(); sys.exit(1 if bad else 0)

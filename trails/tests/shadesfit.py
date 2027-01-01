@@ -9,7 +9,8 @@ with sync_playwright() as p:
     g.goto(R+'PCT/news.json'); g.evaluate("o=>{for(const k in o)localStorage.setItem(k,o[k])}",{'at-hike-v1':clear(hike('at',s=255.5*MI,hiked=9*MI,look=LOOKS['Ridge runner'],day=7,hour=19.3)),'at-net':'0','trails-fps':'1','adminKey':'x','trails-last-animal':'eagle'}); g.goto(R+pg+'q=low'); g.wait_for_function("window.__btl&&__btl.ready"); g.wait_for_timeout(1500); walk(g)
     for d,(n,w,h) in enumerate((('side',780,360),('phone',412,760),('deck',1280,800))):
         g.set_viewport_size({'width':w,'height':h}); g.evaluate("d=>{const S=__btl.trail.S();S.day=10+d;S.hour=19.3}",d); g.wait_for_timeout(1500); g.evaluate("__btl.shades.face(0)")
-        for i in range(60):
+        for i in range(300):
+            if i and not i%150 and not g.evaluate("!!document.querySelector('#shadeAsk')"): g.evaluate("()=>{const S=__btl.trail.S();S.day+=3;S.hour=19.3}"); g.wait_for_timeout(1500); g.evaluate("__btl.shades.face(0)")      # a wet day: try another
             if g.evaluate("!!document.querySelector('#shadeAsk')"): break
             g.wait_for_timeout(400)
         g.wait_for_timeout(900); say(n,g.evaluate(UNDER)); g.screenshot(path=f'fit_{n}.png',timeout=200000)

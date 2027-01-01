@@ -6,7 +6,7 @@ export const shades = (swap) => ({
   face: (turn) => { const d = ATM.uSunDir.value, y = Math.atan2(-d.x, -d.z) + turn; if (!roam) startRoam(y); if (roam) { roam.auto = false; roam.yaw = heading = y; yawOff = 0; } else yawOff = y - heading; pitchOff = 0; } });
 function shadesTick(dt) {
   const own = started && !S.visit && !S.fest && !trailerOn && !reel && !beastNow() && !watchNow() && !flight.air, first = cfg.view === 'first';
-  shades.tick(dt, { free: own && mode === 'hike' && !townWalk && !townScene && !bath && !fall && !rescue && !clean && !swimOn, quiet: toastT <= 0, first: own && first && (mode === 'hike' || mode === 'event'), yaw: first ? heading + yawOff : heading, x: P.x, z: P.z, eye: groundH(P.x, P.z) + 1.6, groundH });
+  shades.tick(dt, { free: own && mode === 'hike' && !townWalk && !townScene && !bath && !fall && !rescue && !clean && !swimOn, box: !!document.querySelector('.modal:not(.hidden)'), quiet: toastT <= 0, first: own && first && (mode === 'hike' || mode === 'event'), yaw: first ? heading + yawOff : heading, x: P.x, z: P.z, eye: groundH(P.x, P.z) + 1.6, groundH });
 }
 makeFps($('fpsSel'),`);
     t = swap(t, 'miceTick(dt); breathe(dt, curSpeed > 0.2);', 'miceTick(dt); breathe(dt, curSpeed > 0.2); shadesTick(dt);');

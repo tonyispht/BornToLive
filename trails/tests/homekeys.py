@@ -1,0 +1,13 @@
+from base import *
+# homebird.py: birds at home. Nobody without a right sees the button; a donor turns into a bird, flies, lands on a bough, takes off, lands on the ground, and is himself again
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=ARGS); c=b.new_context(viewport={'width':412,'height':760},has_touch=True,service_workers='block'); c.route('**/*',lambda r: r.fulfill(path='/home/claude/dev/BornToLive/miles/index.html',content_type='text/html') if '8132/AppalachianTrail/?' in r.request.url else ok(r)); g=c.new_page(); g.set_default_timeout(280000); g.on('pageerror',lambda e:say('ERR',str(e)[:200],(e.stack or '')[:400]))
+    g.goto(R+'AppalachianTrail/?q=low'); g.wait_for_function("window.__btl&&__btl.ready"); g.wait_for_timeout(2500); J=g.evaluate; say('ready')
+    J("(async()=>{const A=__btl.app;const T=A.Town;if(!T.load())T.begin();T.T.money=900;T.save();__btl.lineupOff?.();const W=A.World;localStorage.setItem('btl.jungle',JSON.stringify({x:W.trail(-70),z:-70,f:3.14,h:10}));await W.enter('trail');window.__in=1})()"); g.wait_for_function("window.__in",timeout=270000); g.wait_for_timeout(2000); J("(()=>{const W=__btl.app.World;W.cine=null;document.body.classList.remove('film');W.pos.x=W.trail(-70);W.pos.z=-70;document.querySelector('dialog[open]')?.close()})()"); g.wait_for_timeout(3000)
+    st="(()=>{const A=__btl.app,M=__btl.bird,F=A.Fly,W=A.World;return {deep:!!A.Deep.on,cine:!!W.cine,kind:M.kind,on:F.on,st:F.state,go:F.go,alt:+F.alt.toFixed(1),sp:+(F.sp||0).toFixed(1),perch:!!M.perch,way:M.way&&+M.way.t.toFixed(2),btn:getComputedStyle(document.querySelector('#aBird')).display,cam:+A.Cam.d.toFixed(2),body:document.body.className,pos:[W.pos.x,W.gy,W.pos.z].map(v=>+v.toFixed(1))}})()"
+    def shot(n): J("document.querySelector('dialog[open]')?.close()"); g.wait_for_timeout(6000); g.screenshot(path=n+'.png',timeout=200000)
+    run=lambda s: J("s=>{const W=__btl.app.World,M=__btl.app.Move;for(let t=0;t<s;t+=.05){const e=Math.atan2(Math.sin(M.to-M.face),Math.cos(M.to-M.face));M.face+=e*.3;W.step(.05)}}",s)
+    say('home',J(st))
+    pass
+    def go(k,n=6000): a=J("[__btl.app.World.pos.x,__btl.app.World.pos.z,__btl.app.Cam.t.th]"); g.keyboard.down(k); g.wait_for_timeout(n); z=J("[__btl.app.World.pos.x,__btl.app.World.pos.z,__btl.app.Cam.t.th]"); g.keyboard.up(k); g.wait_for_timeout(1200); return [round(((a[0]-z[0])**2+(a[1]-z[1])**2)**.5,2),round(z[2]-a[2],2)]
+    J("document.querySelector('dialog[open]')?.close()"); say('[metres, view]'); [say(k,go(k)) for k in ['ArrowUp','ArrowLeft','w','q']]; J("__btl.turn.setKeys(0)"); J("document.querySelector('dialog[open]')?.close()"); [say('off',k,go(k)) for k in ['ArrowUp','ArrowLeft','d']]; b.close()

@@ -101,3 +101,7 @@ body.foot #steer :is(#stBack,#campPill){position:static!important;transform:none
 /* the developer's own flight (wing.mjs) */
 #selfFly{position:fixed;right:max(8px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 168px);width:50px;height:38px;padding:0;font-size:20px;line-height:1;pointer-events:auto;z-index:3;border-radius:12px;opacity:.9}#selfFly.hidden,body.clean #selfFly,body:has(.modal:not(.hidden)) #selfFly{display:none}body.cine #selfFly{opacity:0;pointer-events:none}
 @media (orientation:portrait),(min-height:521px){#beastBar.self button:nth-child(5){grid-column:3}}
+
+/* notices stay out of the middle (owner, 2027-01-01): small, see-through, at the left edge below the trail's own lines. They can still be moved or hidden in Screen */
+.btl #toast{left:max(10px,env(safe-area-inset-left));top:calc(204px + env(safe-area-inset-top));transform:none;text-align:left;max-width:min(240px,54vw)!important;background:#1416188a!important;border-color:#ffffff14!important;text-shadow:0 1px 3px #000c!important;font-size:13.5px!important;padding:6px 11px!important}.btl #toast small{font-size:11.5px!important;color:#fff!important;opacity:.88}
+@media (orientation:landscape) and (max-height:520px){.btl #toast{left:auto!important;right:calc(64px + env(safe-area-inset-right));top:calc(60px + env(safe-area-inset-top))!important;max-width:34vw!important;padding:4px 10px!important}}

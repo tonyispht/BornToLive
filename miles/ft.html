@@ -4,7 +4,7 @@
 
 <meta name="theme-color" content="#14201a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="A.T. Hike">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="game-version" content="v2027.01.01.1354">
+<meta name="game-version" content="v2027.01.01.1504">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#14201a;font:14px/1.35 system-ui,sans-serif;color:#f3efe2;user-select:none;-webkit-user-select:none}
 canvas#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
@@ -405,7 +405,7 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
       <a class="coffee" href="https://buymeacoffee.com/Tonyispht" target="_blank" rel="noopener"><i>☕</i>Buy me a coffee</a>
       </div>
       <details><summary>Keys and touch controls</summary><p>Tap the mile number to hide or show the details. Drag to look around; scroll or pinch to move the camera in and out. Keys: W A S D walk anywhere, Space auto walk on the trail, hold Shift to run and tap it twice to sprint, R auto run, ↓ turn around, ← → look, V camera, U ukulele, B headlamp, F full screen. Hold ◀ ▶ to leave the trail and explore the woods; watch where you step.</p></details>
-      <details><summary>Version v2027.01.01.1354 and credits</summary><p style="opacity:.65">Version v2027.01.01.1354. Trail line, campsites and gateway towns: Florida Trail Association / USDA Forest Service GIS and the 2024 Data Book mileages. Plants, swamps and shorelines: Florida land cover map (FWC and FNAI). Elevation: 3DEP via AWS Terrain Tiles, at true height. Streams: USGS. Road crossings: US Census. The route follows the usual thru-hike: west of Lake Okeechobee, east of Orlando, with the 2026 detour at the Miami Canal. Water levels, hikers and logbook entries are made up. A game, not a navigation aid.</p></details>
+      <details><summary>Version v2027.01.01.1504 and credits</summary><p style="opacity:.65">Version v2027.01.01.1504. Trail line, campsites and gateway towns: Florida Trail Association / USDA Forest Service GIS and the 2024 Data Book mileages. Plants, swamps and shorelines: Florida land cover map (FWC and FNAI). Elevation: 3DEP via AWS Terrain Tiles, at true height. Streams: USGS. Road crossings: US Census. The route follows the usual thru-hike: west of Lake Okeechobee, east of Orlando, with the 2026 detour at the Miami Canal. Water levels, hikers and logbook entries are made up. A game, not a navigation aid.</p></details>
     </div>
   </div>
 </div>
@@ -433,10 +433,10 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
     <button id="goSec" class="modecard sec"><b>🧩 Section Hike</b><span>All the challenge of a Real Hike on one stretch of the trail, from a weekend to a few weeks.</span></button>
   </div>
   <div class="choices"><button id="backupBtn" data-backup title="Back up or load a hiker">💾 Back up</button><button data-report title="Report a problem">🐞 Report</button><button data-donor title="Donor rewards">💛 Donors</button><button data-qr title="QR code for a friend">📱 QR</button></div>
-  <small class="ver">v2027.01.01.1354</small>
+  <small class="ver">v2027.01.01.1504</small>
 </div>
-<div id="devTag">In development · v2027.01.01.1354</div>
-<div id="loading"><h2>Florida Trail</h2><div class="bar"><i id="loadBar"></i></div><div class="msg" id="loadMsg">Lacing up boots…</div><small style="opacity:.5">v2027.01.01.1354</small></div>
+<div id="devTag">In development · v2027.01.01.1504</div>
+<div id="loading"><h2>Florida Trail</h2><div class="bar"><i id="loadBar"></i></div><div class="msg" id="loadMsg">Lacing up boots…</div><small style="opacity:.5">v2027.01.01.1504</small></div>
 
 
 <style>/* what does not belong on a trail inside Born To Live: other trails, a second character maker, ready-made hikers */
@@ -542,4 +542,8 @@ body.foot #steer :is(#stBack,#campPill){position:static!important;transform:none
 /* the developer's own flight (wing.mjs) */
 #selfFly{position:fixed;right:max(8px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 168px);width:50px;height:38px;padding:0;font-size:20px;line-height:1;pointer-events:auto;z-index:3;border-radius:12px;opacity:.9}#selfFly.hidden,body.clean #selfFly,body:has(.modal:not(.hidden)) #selfFly{display:none}body.cine #selfFly{opacity:0;pointer-events:none}
 @media (orientation:portrait),(min-height:521px){#beastBar.self button:nth-child(5){grid-column:3}}
+
+/* notices stay out of the middle (owner, 2027-01-01): small, see-through, at the left edge below the trail's own lines. They can still be moved or hidden in Screen */
+.btl #toast{left:max(10px,env(safe-area-inset-left));top:calc(204px + env(safe-area-inset-top));transform:none;text-align:left;max-width:min(240px,54vw)!important;background:#1416188a!important;border-color:#ffffff14!important;text-shadow:0 1px 3px #000c!important;font-size:13.5px!important;padding:6px 11px!important}.btl #toast small{font-size:11.5px!important;color:#fff!important;opacity:.88}
+@media (orientation:landscape) and (max-height:520px){.btl #toast{left:auto!important;right:calc(64px + env(safe-area-inset-right));top:calc(60px + env(safe-area-inset-top))!important;max-width:34vw!important;padding:4px 10px!important}}
 body.reel>*:not(#view):not(#reelVeil){visibility:hidden!important;opacity:0!important}body.reel>*:not(#view):not(#reelVeil) *{visibility:hidden!important}#reelVeil{position:fixed;inset:0;background:#000;z-index:99999;pointer-events:none}</style></body></html>

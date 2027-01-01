@@ -1,0 +1,2 @@
+rsync -a --delete --exclude .git --exclude miles --exclude preview /home/claude/BornToLive/ /home/claude/dev/BornToLive/ 2>/dev/null || cp -r /home/claude/BornToLive/trails /home/claude/dev/BornToLive/
+cp /home/claude/BornToLive/index.html /home/claude/dev/BornToLive/; cp /home/claude/BornToLive/src/* /home/claude/dev/BornToLive/src/; cd /home/claude/dev/BornToLive; DEV=1 LIVE=1 ONLY=${1:-at} node trails/build.mjs /home/claude/AppalachianTrail 2>&1 | cut -c1-400

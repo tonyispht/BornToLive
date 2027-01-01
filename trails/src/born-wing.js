@@ -20,7 +20,8 @@ export function makeSelf(F, floor, X) {
       const top = Math.min(lerp(52, 110, ss(6, 240, F.alt)) + lerp(0, 190, ss(8, 190, F.alt)), lerp(75, 150, ss(60, 320, F.alt)));
       // the push of the stick, seen from the picture: ahead (-sin, -cos), right (cos, -sin)
       const sx = -Math.sin(inp.view) * inp.y + Math.cos(inp.view) * inp.x, sz = -Math.cos(inp.view) * inp.y - Math.sin(inp.view) * inp.x, a = push ? Math.atan2(-sx, -sz) : F.face; let tx = 0, ty = 0, tz = 0, resp = 2.8;
-      if (st === 'fly' && !go && m > 0.84 && inp.y > 0.55 && !inp.keys) { if ((held += dt) > 0.16) dash(a); } else held = 0;
+      // a full push ahead for a moment starts the flight. Keys and a direction pad a little longer: a tap still drifts (owner's Steam Deck, 2027-01-01)
+      if (st === 'fly' && !go && m > 0.84 && inp.y > 0.55) { if ((held += dt) > (inp.keys ? 0.45 : 0.16)) dash(a); } else held = 0;
       if (st === 'up') { ty = 3.2; if (t > 1.1 || F.alt > 2.6) st = 'fly'; }
       if (go) {
         const sh = (u) => { const q = Math.abs(u); return q < 0.07 ? 0 : Math.sign(u) * Math.pow((q - 0.07) / 0.93, 1.45); }; let x = sh(cl(inp.x, -1, 1)), y = sh(cl(inp.y, -1, 1)); if (gt < 0.6 && y > 0 && inp.inv) y = 0; if (inp.inv) y = -y; if (inp.climb) y = 1; if (inp.dive) y = -1;

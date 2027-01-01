@@ -7,15 +7,11 @@
    Nothing here is saved. The page keeps books of its own (bf~, see build.py).
    ============================================================ */
 const Bonfire={
-  R:6.2, o:null, parts:[], cols:[], fl:0, WATT:3.5, REACH:2.8, went:0,
-  /* ---- the place: level, dry, clear of trunks, off the paths, away from the lounge and the studio. The same spot for everybody. */
-  ok(x,z,R){ const W=World; if(!Camp.clear(x,z,1.6)) return false; for(const r of [R*.5,R-.7]) for(let k=0;k<10;k++){ const a=k*.6283+r; if(!Camp.clear(x+Math.sin(a)*r,z+Math.cos(a)*r,.9)) return false; }
-    if(W.pd(x,z)<R+1.5) return false; try{ if(Lounge.close(x,z,44)||Lodge.near(x,z,34)) return false; }catch(e){} return true; },
-  find(){ const W=World, az=-46, ax=W.trail(az)+17; for(const R of [6.2,5.4,4.6]){ let best=null; for(let r=0;r<150;r+=2.5){ const n=Math.max(1,Math.round(r*6.283/3.2)); for(let k=0;k<n;k++){ const a=k/n*6.283,x=ax+Math.sin(a)*r,z=az+Math.cos(a)*r; if(!this.ok(x,z,R)) continue;
-          let lo=1e9,hi=-1e9,y=0; for(let q=0;q<9;q++){ const g=q?W.raw(x+Math.sin(q*.785)*R,z+Math.cos(q*.785)*R):W.raw(x,z); lo=Math.min(lo,g); hi=Math.max(hi,g); y+=g/9; } if(hi-lo>2.2) continue; const s=r+(hi-lo)*9; if(!best||s<best.s) best={s,x,z,y,R}; }
-        if(best&&best.s<r) break; } if(best) return best; } return null; },
+  R:6.2, o:null, pad:null, parts:[], cols:[], fl:0, WATT:3.5, REACH:2.8, went:0,
+    /* on the beach (owner, 2027-01-01: "I want the bonfire on the beach"): on the deep sand behind the loungers, the same spot for everybody */
+  find(){ const W=World,B=Beach,z=B.Z0+14,x=B.edge(z)+23.5,R=this.R; let y=0; for(let q=0;q<9;q++) y+=(q?W.raw(x+Math.sin(q*.785)*R*.7,z+Math.cos(q*.785)*R*.7):W.raw(x,z))/9; return {x,z,y,R,beach:1}; },
   /* the ground is levelled under the ring and the earth is trodden bare */
-  dirt(){ const W=World,o=this.o,D=o.R+6; if(!W.ch) return; const s=16*W.LAT; for(const k of [...W.ch.keys()]){ const [i,j]=k.split(',').map(Number); if(Math.abs((i+.5)*s-o.x)<s/2+D&&Math.abs((j+.5)*s-o.z)<s/2+D) W.ch.delete(k); } for(const k of [...W.cells.keys()]){ const [i,j]=k.split(',').map(Number); if(Math.abs((i+.5)*W.CELL-o.x)<D+4&&Math.abs((j+.5)*W.CELL-o.z)<D+4) W.cells.delete(k); } W._a=null; W._si=null; W.laid=null; },
+  dirt(o=this.o,D=o.R+6){ const W=World; if(!W.ch) return; const s=16*W.LAT; for(const k of [...W.ch.keys()]){ const [i,j]=k.split(',').map(Number); if(Math.abs((i+.5)*s-o.x)<s/2+D&&Math.abs((j+.5)*s-o.z)<s/2+D) W.ch.delete(k); } for(const k of [...W.cells.keys()]){ const [i,j]=k.split(',').map(Number); if(Math.abs((i+.5)*W.CELL-o.x)<D+4&&Math.abs((j+.5)*W.CELL-o.z)<D+4) W.cells.delete(k); } W._a=null; W._si=null; W.laid=null; },
   raise(){ if(this.o) return true; const o=this.find(); if(!o){ console.warn('bonfire: no place found'); return false; } this.o=o; this.dirt(); this.build(); return true; },
   /* ---- the fire: river stones in a ring, split logs stood up against each other and burnt black, a bed of embers */
   pyre(){ const C=Camp,g=C.mesh(),W=World,R=W.rng(19,4,33), char=(...a)=>{ const u0=g.u.length; C.rod(g,...a); for(let q=u0;q<g.u.length;q+=2){ g.u[q]*=3; g.u[q+1]*=4.5; } };
@@ -31,13 +27,14 @@ const Bonfire={
     const spark=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:`attribute float sd; uniform vec4 uAt; uniform float uG,uT; uniform vec3 uP,uCam; varying vec2 vQ; varying float vA; void main(){ float r=fract(sd*41.3), f=fract(uT*(.13+.16*r)+sd*7.), a=sd*61.; vec3 p=uAt.xyz-uP+vec3(cos(a)*(.25+f*1.1)+sin(uT*1.7+a)*.45*f+f*f*1.1,.9+f*(4.2+5.5*r),sin(a)*(.25+f*1.1)+cos(uT*1.4+a)*.45*f+f*f*.4); vec4 v=viewMatrix*vec4(p,1.); float s=(.010+.014*r)*(1.-.5*f); v.xy+=position.xy*s/.5; vQ=position.xy; vA=smoothstep(1.,.30,f)*step(.25,fract(sd*17.+floor(uT*(.13+.16*r)+sd*7.)*.618))*clamp(uG*2.-1.,0.,1.); gl_Position=projectionMatrix*v; }`,fragmentShader:`varying vec2 vQ; varying float vA; void main(){ gl_FragColor=vec4(vec3(1.,.42,.08)*vA*6.*smoothstep(.5,.1,length(vQ)),1.); }`}); spark.uniforms={...U,...base};
     const smoke=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`attribute float sd; uniform vec4 uAt; uniform float uG,uT; uniform vec3 uP; varying vec2 vQ; varying float vA,vS,vF; void main(){ float f=fract(uT*.055+sd), r=.75+f*3.4; vec3 p=uAt.xyz-uP+vec3(f*f*3.2+sin(uT*.4+sd*9.)*.35*f,2.6+f*11.,f*1.1+cos(uT*.33+sd*7.)*.35*f); vec4 v=viewMatrix*vec4(p,1.); float a=sd*20.+uT*.10, c=cos(a),s=sin(a); v.xy+=position.xy*r*2.; vQ=mat2(c,-s,s,c)*position.xy; vS=sd; vF=f; vA=smoothstep(0.,.14,f)*smoothstep(1.,.35,f)*clamp(uG*2.-1.,0.,1.); gl_Position=projectionMatrix*v; }`,fragmentShader:`varying vec2 vQ; varying float vA,vS,vF; uniform sampler2D tN; uniform vec3 uAmb,uSunC; uniform float uT; void main(){ float r=length(vQ)*2., n=texture2D(tN,vQ*.16+vS*3.+uT*.01).r*.6+texture2D(tN,vQ*.4-vS).g*.4; float a=smoothstep(1.,.15,r+(n-.5)*.9)*vA*.15; vec3 lit=vec3(.50,.17,.04)*smoothstep(.45,0.,vF)*.55; gl_FragColor=vec4(uAmb*.26+uSunC*.022+lit,a); }`}); smoke.uniforms={...U,...base};
     for(const [m,q,z] of [[smoke,quad(16,1,1,1),8],[flame,quad(15,FW,FH),9],[spark,quad(110,1,1,1),10]]){ const x=new T.Mesh(q,m); x.frustumCulled=false; x.userData.noAO=true; x.renderOrder=z; o.add(x); } return o; },
-  floor(){ const C=Camp,g=C.mesh(),W=World,R=this.o.R+.12, rim=a=>R*(1+.028*Math.sin(a*5+.7)+.02*Math.sin(a*11+2.)+.012*Math.sin(a*23)); /* stays on the levelled ground, so no edge stands up */ C.sheet(g,(a,c)=>{ const t=a*6.2832,r=rim(t)*c; return [Math.cos(t)*r,.034-.030*c*c*c,Math.sin(t)*r]; },72,14,5,(a,c)=>{ const r=c*R, n=W.n(Math.cos(a*6.2832)*r*1.3+40,Math.sin(a*6.2832)*r*1.3+9,61), ash=1-W.ss(1.7,2.9,r+n*.8), out=W.ss(R*.72,R,r+n*.9), k=.78+.44*n; return [lerp(lerp(.40,.20,ash),.20,out)*k,lerp(lerp(.31,.19,ash),.21,out)*k,lerp(lerp(.23,.18,ash),.13,out)*k]; },null,1,1); const m=C.done(g); m.castShadow=false; m.renderOrder=-1; return m; },
+  /* the sand is burnt grey round the stones */
+  floor(){ const C=Camp,g=C.mesh(),W=World,R=3.1, rim=a=>R*(1+.07*Math.sin(a*5+.7)+.05*Math.sin(a*11+2.)+.03*Math.sin(a*23)); C.sheet(g,(a,c)=>{ const t=a*6.2832,r=rim(t)*c; return [Math.cos(t)*r,.030-.028*c*c*c,Math.sin(t)*r]; },64,10,5,(a,c)=>{ const r=c*R, n=W.n(Math.cos(a*6.2832)*r*1.6+40,Math.sin(a*6.2832)*r*1.6+9,61), out=W.ss(1.5,R,r+n*.9), k=.80+.40*n; return [lerp(.26,.74,out)*k,lerp(.25,.67,out)*k,lerp(.23,.53,out)*k]; },null,1,1); const m=C.done(g); m.castShadow=false; m.renderOrder=-1; return m; },
   build(){ const W=World,o=this.o; for(const m of this.parts){ m.parent?.remove(m); m.traverse(q=>q.geometry?.dispose()); } this.parts=[]; this.cols=[];
     const put=(m,x,z,rot)=>{ m.userData.at.set(x,o.y,z,rot); m.userData.g=1; m.userData.uG.value=1; this.parts.push(m); W.group.add(m); };
     put(this.floor(),o.x,o.z,0); put(this.pyre(),o.x,o.z,0); this.cols.push([o.x,o.z,1.75,0]);
     /* logs all the way round, with a way in left open */
-    const RB=o.R-1.9, n=Math.max(5,Math.floor(6.2832*RB/2.95)), gap=1; this.RB=RB; this.door=0;
-    for(let i=gap;i<n;i++){ const a=(i+.5-gap/2)/n*6.2832+(W.h(i,7,51)-.5)*.10, rr=RB+(W.h(i,3,52)-.5)*.5, x=o.x+Math.sin(a)*rr, z=o.z+Math.cos(a)*rr; put(Camp.log(),x,z,a+(W.h(i,9,53)-.5)*.22); for(const u of [-.8,-.4,0,.4,.8]) this.cols.push([x+Math.cos(a)*u,z-Math.sin(a)*u,.16,0]); }
+    const RB=o.R-1.9, n=Math.max(5,Math.floor(6.2832*RB/2.95)), gap=1, A0=-Math.PI/2; this.RB=RB; this.door=A0; /* the way in faces the sea */
+    for(let i=gap;i<n;i++){ const a=A0+(i+.5-gap/2)/n*6.2832+(W.h(i,7,51)-.5)*.10, rr=RB+(W.h(i,3,52)-.5)*.5, x=o.x+Math.sin(a)*rr, z=o.z+Math.cos(a)*rr; put(Camp.log(),x,z,a+(W.h(i,9,53)-.5)*.22); for(const u of [-.8,-.4,0,.4,.8]) this.cols.push([x+Math.cos(a)*u,z-Math.sin(a)*u,.16,0]); }
     this.grp=W.group; this.addCols(); },
   addCols(){ if(!this.o) return; const C=Camp.cols; if(C.some(q=>q.bf)) return; for(const q of this.cols){ const c=q.slice(); c.bf=1; C.push(c); } },
   /* ---- every picture: the flicker, and the firelight when this is the nearest fire */
@@ -49,8 +46,27 @@ const Bonfire={
   go(hour=22.6){ const W=World; if(!W.on||W.busy) return false; if(!this.raise()) return false; const o=this.o, a=this.door, r=this.RB+1.7; for(const f of [()=>Deep.quit(),()=>Beach.off(),()=>Lodge.off(),()=>Lounge.off(),()=>Camp.stand(),()=>Fly.on&&Fly.drop()]) try{ f(); }catch(e){}
     W.pos.x=o.x+Math.sin(a)*r; W.pos.z=o.z+Math.cos(a)*r; W.walk(0,0); W.gy=W.floor(W.pos.x,W.pos.z); W.go=null; Move.face=Move.to=a+Math.PI; Move.m=0; Object.assign(Cam.t,{th:a+.55,ph:.13,d:5.2}); Cam.th=Cam.t.th; Cam.ph=.13; Cam.d=5.2; W.near_=undefined; if(hour!==null) W.hour=hour; try{ W.layFar(1); }catch(e){} this.went=1; return true; }
 };
-/* ---- hooks: the engine is not edited, only wrapped (and one line about plants, in build.py) */
-{ const raw=World.raw; World.raw=function(x,z){ let y=raw.call(this,x,z); const o=Bonfire.o; if(o){ const q=Math.hypot(x-o.x,z-o.z), pr=o.R+.6; if(q<pr+3) y=lerp(y,o.y,this.ss(pr+3,pr,q)); } return y; };
+/* ============================================================
+   A LARGER BEACH AND A LARGER BAR (owner, 2027-01-01: "make the beach larger and make a larger tiki bar thing").
+   The beach is the engine's own (Beach). Here its shape is given again with more room: the sand reaches further inland where the valley
+   is wide (up to 31 m instead of 19; the hillside behind begins later), and 12 m further along the shore at both ends. Beyond that the trail
+   comes too close to the water, so the ends keep their shape. The bar is the engine's own too, built 1.6 times as wide (Beach.HS, build.py).
+   ============================================================ */
+Object.assign(Beach,{ HS:1.6, L:26,
+  D(z){ return clamp(World.trail(z)-this.edge(z)-8,46,60); },            /* where the hillside is the valley's own again */
+  F(z){ return 19+(this.D(z)-46)*.85; },                                /* how far inland the sand lies level */
+  bank(z){ const a=Math.abs(z-this.Z0); return a>80?0:World.ss(80,58,a); },
+  k(x,z){ const a=Math.abs(z-this.Z0); if(a>9000) return 0; const e=this.edge(z)-x; if(e<=0) return 0; const l=82+.95*Math.max(0,e-24); return World.ss(l+38,l-22,a); },
+  macro(x,z,y){ const W=World,E=this.edge(z); if(x<E){ const k=this.k(x,z); if(k<=0) return y; let b=Math.max(-140,this.bed(E-x,z)); if(!this.noI&&E-x>120) b=Math.max(b,this.sea(z)+this.isl(x,z)); return lerp(y,b,k); }
+    const b=this.bank(z),u=x-E,D=this.D(z),F=this.F(z); if(b<=0||u>D) return y; const T=W.trail(z),g=Math.max(4,T-E),t=D/g,H=W.rl(z)+.12+(W.th(z)-W.rl(z)-.12)*(W.ss(0,.84,t)*.92+.08*W.ss(0,.25,t)), s=W.rl(z)+Math.min(u,19)*.062+Math.max(0,u-19)*.028, r=clamp((u-F)/(D-F),0,1); return lerp(y,lerp(s,H,lerp(r,W.ss(0,1,r),.6)),b); },
+  sand(x,z){ const E=this.edge(z); if(x<E-90){ if(x<E-700) return 0; const h=this.isl(x,z); return h<-3?0:World.ss(2.5,1.7,h+(World.n(x*.13,z*.13,33)-.5)*1.2); } const a=Math.abs(z-this.Z0); if(a>132) return 0; const n=World.n(x*.11,z*.11,33)*7, d=this.F(z)-19; return x>=E?World.ss(78,62,a)*World.ss(26+d,17+d,x-E+n-3):this.k(x,z)*World.ss(90,60,E-x); },
+  bare(x,z){ const u=x-this.edge(z); return u<0?this.k(x,z)>.08:u<this.D(z)-4&&this.bank(z)>.25; },
+  /* the palms stand clear of the bar and of the fire */
+  palms(){ return this._pl??=[[15.5,-33,1.0,2.9],[12,-27.5,.86,3.5],[27,-25,1.12,2.7],[29,-6,.95,3.3],[12.5,3,1.05,3.0],[31,1,.9,2.6],[13,28,1.1,3.4],[13.5,-40,1.15,2.6],[22,-32,1.2,3.6],[30,-15,.85,2.5],[32,-27,1.1,3.2],[33,9,1.2,2.8],[11,24.5,.82,3.3],[20,33,1.15,2.7],[27,38,.95,3.5],[11,36,.88,2.9],[33,25,1.0,3.1],[24,-41,1.0,3.0],[31,32,1.1,2.8]].map(([u,dz,k,r])=>{ const z=this.Z0+dz; return [this.edge(z)+u,z,k,r]; }); } });
+/* ---- hooks: the engine is not edited, only wrapped (and a few lines in build.py) */
+{ const raw=World.raw; World.raw=function(x,z){ let y=raw.call(this,x,z); const o=Bonfire.o; if(o){ const q=Math.hypot(x-o.x,z-o.z), pr=o.R+.6; if(q<pr+3) y=lerp(y,o.y,this.ss(pr+3,pr,q)); } const h=Bonfire.pad; if(h){ const q=Math.hypot(x-h.x,z-h.z); if(q<h.R+3.5) y=lerp(y,h.y,this.ss(h.R+3.5,h.R,q)); } return y; };
+  /* level sand under the wide bar, so its floor neither floats nor sinks */
+  const place=Beach.place; Beach.place=function(){ const had=this.hut; place.call(this); if(!had&&this.hut&&this.HS>1){ const h=this.hut; Bonfire.pad={x:h.x,z:h.z,y:h.y,R:3.6*this.HS+.8}; Bonfire.dirt(h,Bonfire.pad.R+6); } };
   const step=Camp.step; Camp.step=function(dt){ step.call(this,dt); Bonfire.step(dt); };
   /* firelight on the hiker: the camp's own rule, with the distances of a fire this size */
   const glow=Camp.glow; Camp.glow=function(){ const u=World.U.uFire.value,k=Bonfire.mine&&World.U.uFireR?Bonfire.REACH:1; if(k===1) return glow.call(this); const x=u.x,y=u.y,z=u.z; u.x/=k; u.y/=k; u.z/=k; try{ return glow.call(this); } finally { u.x=x; u.y=y; u.z=z; } };

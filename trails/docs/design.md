@@ -178,3 +178,6 @@ At a camp of your own `tucked()` is true from the night card until morning (not 
 
 ## Realism (2026-12-31)
 `src/realism.js` and `src/ache.js` are the same file in all four trail repos. ache.js: S.ache {k,s,h}, used by U.speedFactor (slow) and U.rest (heal). realism.js: slips on worn shoes, boxes from home (S.mail, the post office in moments.js hands them out), layers on cold climbs, `senseSite` for a camp site (active.sense), `hitch` (thumb() in trailui.js calls it, main.js `thumb` poses the hiker on the shoulder), eye shine. AT and Florida: `isDry` in trailui.js; a dry creek is not drawn (creeks.js `dry`). `canWalk` in campgames.js replaces the drawn canister map. Before every release run trails/tests/names.sh: esbuild does not complain about a name that does not exist, and two of those broke Florida on 2026-12-31.
+
+## What is new for those who were away (2026-12-31)
+`trails/src/whatsnew.js`: localStorage `mfh-seen` = the version whose news was read, shared by all four trails; news.json is fetched from `B.site` (the page has another base). Each news.json batch repeats news.txt, so items in batches at or before `seen` are left out (newver.js too). Test: since.py. Letters: `src/letters.js`, S.post. Trail fund: `trails/src/fund.js`, btl.hike `p.fund`. Pace: `hsSel` in main.js (AT-29), test pace.py.

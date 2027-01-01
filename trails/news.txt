@@ -1,3 +1,13 @@
+🛠️ Fixed: the Florida Trail stuttered or froze beside paved roads. Sorry about that
+🛢️ Carry your bear canister out into the woods yourself and find a good place for it
+👍 Hitchhike for real: stand by the road, make a sign, smile, and try not to smell
+🦵 Knees, shoulders and shins get sore. Lighten your pack, use poles, stretch or rest
+📦 Pack boxes at home and mail them to the towns ahead (🎒 pack)
+👀 At night, eyes look back at your headlamp. And the ground glitters
+👟 Worn-out shoes slip
+⛺ Look up before you pitch: dead limbs, cold hollows, windy ridges and damp creek sides all matter
+🏜️ Small springs can run dry. Watch for notes from other hikers
+🧥 Take a layer off before a cold climb, or be soaked at the top
 ⛺ Crawl in for the night and you are really in bed: in your tent, your hammock, or out under the stars in your sleeping bag
 🐛 Fixed: you were invisible at the bathroom in the morning at camp. You now also walk well away from your tent before you dig
 🧭 A compass along the top of the screen. The orange mark shows the way your hike goes, and turns red if you walk back the way you came. Switch it off in ☰ > Screen

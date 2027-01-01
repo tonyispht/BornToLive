@@ -175,3 +175,6 @@ Every named hiker has one body only (`hiker(id)` is kept and used again). `momen
 
 ## In bed (2026-12-31)
 At a camp of your own `tucked()` is true from the night card until morning (not on a zero day by daylight). `active.tuck(group, height)` in wildcamp.js lays the hiker in the bag (`K.bagAt`, kept by `sleepingBag`), `st.bed` in people/anim.js folds the hands (2 = bent in a hammock). A bathroom visit from the morning card or a camp panel runs as mode `event`, or the hiker is not drawn. `intoWoods()` puts a cat hole 64 to 88 m from your own camp and walks you back. Tests: trails/tests/bed.py, cathome.py.
+
+## Realism (2026-12-31)
+`src/realism.js` and `src/ache.js` are the same file in all four trail repos. ache.js: S.ache {k,s,h}, used by U.speedFactor (slow) and U.rest (heal). realism.js: slips on worn shoes, boxes from home (S.mail, the post office in moments.js hands them out), layers on cold climbs, `senseSite` for a camp site (active.sense), `hitch` (thumb() in trailui.js calls it, main.js `thumb` poses the hiker on the shoulder), eye shine. AT and Florida: `isDry` in trailui.js; a dry creek is not drawn (creeks.js `dry`). `canWalk` in campgames.js replaces the drawn canister map. Before every release run trails/tests/names.sh: esbuild does not complain about a name that does not exist, and two of those broke Florida on 2026-12-31.

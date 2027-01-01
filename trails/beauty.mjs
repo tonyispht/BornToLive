@@ -44,7 +44,7 @@ export const beauty = (swap) => ({
     // fuller crowns: near the hiker every spray of leaves is a third larger, around its own twig
     t = swap(t, 'transformed = aGrow.xyz + (transformed - aGrow.xyz)*(aGrow.w > 0.0 ? mix(1.0, aGrow.w, g)', 'transformed = aGrow.xyz + (transformed - aGrow.xyz)*(aGrow.w > 0.0 ? mix(1.34, max(aGrow.w, 1.15), g)');
     // leaves between the camera and the hiker, or right at the lens, draw back into their twigs instead of being dotted away: sunlit dots looked like a pattern in the light
-    t = swap(t, "LOD_V.replace('attribute', 'uniform float uTime, uWind, uLodK;", "LOD_V.replace('attribute', 'uniform vec3 uSeeP; uniform float uSee; varying float vSeen; uniform float uTime, uWind, uLodK;");
+    t = swap(t, "LOD_V.replace('attribute', 'uniform float uTime, uWind, uGust, uLodK;", "LOD_V.replace('attribute', 'uniform vec3 uSeeP; uniform float uSee; varying float vSeen; uniform float uTime, uWind, uGust, uLodK;");
     t = swap(t, '      transformed *= vSize;\n      float sway', `      { bool spray = aGrow.w != 1.0; vec3 C = vec3(0.0); vSeen = spray ? 1.0 : 0.0;
         #ifdef USE_INSTANCING
           C = (modelMatrix*(instanceMatrix*vec4(spray ? aGrow.xyz : vec3(0.0),1.0))).xyz; vSeen = 1.0; if (!spray) C.y += 0.35;

@@ -98,8 +98,8 @@ body.foot #steer :is(#stBack,#campPill){position:static!important;transform:none
 /* a notice while the menu is open, phone sideways: one line at the bottom, not a curtain over the menu */
 @media (orientation:landscape) and (max-height:600px){.btl body:has(#menu:not(.hidden)) #toast{top:auto!important;bottom:4px!important;left:50%!important;max-width:60vw!important}}
 
-/* the developer's own flight (wing.mjs) */
-#selfFly{position:fixed;right:max(8px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 168px);width:50px;height:38px;padding:0;font-size:20px;line-height:1;pointer-events:auto;z-index:3;border-radius:12px;opacity:.9}#selfFly.hidden,body.clean #selfFly,body:has(.modal:not(.hidden)) #selfFly{display:none}body.cine #selfFly{opacity:0;pointer-events:none}
+/* the developer's own flight (wing.mjs), beside the last animal, because full screen stands under that one (owner's Steam Deck, 2027-01-01) */
+#selfFly{position:fixed;right:calc(max(8px,env(safe-area-inset-right)) + 56px);top:calc(env(safe-area-inset-top) + 126px);width:50px;height:38px;padding:0;font-size:20px;line-height:1;pointer-events:auto;z-index:3;border-radius:12px;opacity:.9}#selfFly.hidden,body.clean #selfFly,body:has(.modal:not(.hidden)) #selfFly{display:none}body.cine #selfFly{opacity:0;pointer-events:none}
 @media (orientation:portrait),(min-height:521px){#beastBar.self button:nth-child(5){grid-column:3}}
 
 /* notices stay out of the middle (owner, 2027-01-01): small, see-through, at the left edge below the trail's own lines. They can still be moved or hidden in Screen */

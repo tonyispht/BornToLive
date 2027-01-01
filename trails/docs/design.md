@@ -166,3 +166,9 @@ Every named hiker has one body only (`hiker(id)` is kept and used again). `momen
 - `src/magic.js`: `magicOf(e)` = the kind at a place, `stall()`, `meet()`.
 - `supplies.js`: `share()`, past 20% of body weight a pack costs more; `S.fresh` = miles of fresh legs after a zero. New gear ids: bugs, beacon, gaiters, comfort, salts.
 - Test: `body.py breath|gear|storm|magic <kind>`. Publishing: `tests/pub.py <file.json> build|push`.
+
+## Compass, camp games, jokes, hidden camps (2026-12-31)
+- `trails/compass.mjs` + `src/born-compass.js`: bearing of the view; orange = `dirAt(S.s)`, off the path the nearest point of it. `body.cmpOn` moves the top of the HUD down.
+- `src/campgames.js` (all four): `stoveGame`, `hangGame3D`, tied in through `stage()` in main.js (`[data-bath=cg:*]`, `bath.game`). `stage().room()` clears trees and brush round the throw (`clears` with `all` and `keep`). Once per meal time (`S.stoveAt`). Tests: `games.py stove perfect|over|early|bang [stove]`, `games.py hang <power> <side>`.
+- `src/jests.js` (all four): `jestLine` (smell, gear, bad advice), hunger sights, the squirrel, hidden camps (`campAt(k)`, one per 7 miles at most, built with `buildWild`), `awkward()`. Test: `jests.py camp|thief|food|lines`.
+- Test folder link `serve2/BornToLive` must point to the dev build, or the live code is tested (`pub.py build` turns it back).

@@ -16,7 +16,7 @@ export const wearer = () => now;
 
 /* ---------- the materials join the trail's weather, haze and shade ---------- */
 const ENV = []; let envK = -1;
-function join(m) {
+export function join(m) {
   if (!m || m.userData.trail || !m.isMeshStandardMaterial) return; m.userData.trail = 1; m.fog = false;
   const inner = m.onBeforeCompile, key = m.customProgramCacheKey.call(m), air = {}; atmo(air, 'person-btl');
   m.onBeforeCompile = function (s, r) {

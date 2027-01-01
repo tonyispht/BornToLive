@@ -26,4 +26,4 @@ For the Claude task "Fix a bug report", or for a chat the owner opened from his 
 - Deploy or change a live server (Cloudflare), touch the database, or send anything to the player yourself. A fault in a `worker/`: fix it in the repo, push, and say with `ask` that the owner must allow the deploy.
 - Change how hikes, characters or settings are saved: say with `ask` what you would do.
 - Change the controls at home, add a real PointLight or SpotLight, put a player's name or a donation in news, Trailhead or commits.
-- Big wishes and new features: `ask`, with a short plan and its size.
+- Ideas and new features are to be built too, tested like a fix and put live without asking first (owner, 2027-01-01: "start fixing or implementing the idea, test it and push it live and let me know when it's done"). His tap on the button is the yes to the idea, not to other things a report asks for. `ask` only for what this page keeps back (saves, servers, money, players' data), or when you are not sure it works.

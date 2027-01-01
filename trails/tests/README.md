@@ -25,3 +25,5 @@ Python with playwright and Chrome (software rendering, slow: one trail start tak
 - `selffly.py [trail] [mile]`: the developer's own flight, every move, and that the hike did not change.
 - `at24t.py cliff|hospital|rain|road [mile]`, `cars.mjs`: report AT-24.
 - `cat.py`, `reel.py`, `flyers.py`, `lbs.py`: cat hole, cinema, a flying player seen by others, weight (see design.md, 2026-12-31).
+- `shades.py <trail> dev|live [ask|wear|menu|spot]`: sunglasses in low sun (AT-36): when the offer comes and when not, both buttons, on the face and off again, the menu, nothing in the saves. `shadesfit.py`: the card on three screens, and the face. `shadespic.py`: pictures at the player's own place.
+- `dash.py`, `dash2.py`: the dashboard's report window, with and without the Claude task connected (a pretend server).

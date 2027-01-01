@@ -15,6 +15,7 @@ import { wing } from './wing.mjs';
 import { reel, reelCss } from './reel.mjs';
 import { compass } from './compass.mjs';
 import { bonk } from './bonk.mjs';
+import { shades } from './shades.mjs';
 import { movie, movieCss, moviePage } from './movie.mjs';
 import { stream } from './stream.mjs';
 const { build } = createRequire(join(root0, 'package.json'))('esbuild'); mkdirSync(out, { recursive: true });
@@ -88,7 +89,7 @@ const EDIT = {
     return swap(t, 'if (p.b) { r.push({', "if (p.b && p.fl && Math.abs(p.s - S().s) < 3000 && !p.look && (asked.get(p.id) || 0) < Date.now() - 8000) { asked.set(p.id, Date.now()); N.askLook(p.id); } if (p.b && p.fl && p.look) { r.push({ id: 'p:' + p.id, kind: 'flyer', name: p.name, sub: '', s: p.s, d: 1, o: p.o, y: p.y, v: p.v, look: p.look, p }); continue; } if (p.b) { r.push({");
   }
 };
-for (const B of [beauty(swap), jungle(swap, ID), walk(swap), smooth(swap), brush(swap), stream(swap), wing(swap), reel(swap), compass(swap), movie(swap, ID), bonk(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
+for (const B of [beauty(swap), jungle(swap, ID), walk(swap), smooth(swap), brush(swap), stream(swap), wing(swap), reel(swap), compass(swap), movie(swap, ID), bonk(swap), shades(swap)]) { for (const k in B) { const f = EDIT[k]; EDIT[k] = f ? (t) => B[k](f(t)) : B[k]; } }
 const met = new Set();          // the files whose edits were really made
 const plug = { name: 'born-to-live', setup(b) {
   b.onResolve({ filter: /^three$/ }, () => ({ path: join(here, 'src/three-shim.cjs') }));

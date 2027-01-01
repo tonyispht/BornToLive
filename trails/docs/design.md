@@ -210,3 +210,12 @@ At a camp of your own `tucked()` is true from the night card until morning (not 
 - Server part live 2027-01-01 (owner's OK): ai-showcase-api 23960d7d, before it 9c687fd8.
 
 - **Flying with keys (2027-01-01, owner's Steam Deck):** forward held for 0.45 s on keys, a direction pad or a controller's stick starts the flight, on the trail (born-wing.js) and at home (build.mjs). It used to need the thumb stick or Shift, so a control pad only drifted. Tests `selfkeys.py`, `homefly.py`.
+
+**Movie mode (2027-01-01):** `trails/movie.mjs` (also the 🐞 button `#bugBtn` and the owner's 🛠 button in every browser that has his key). Runs on a copy of the hike that counts as a visit, like the cinema; nothing is saved while it plays (`save` returns). `movieTick` closes whatever opens. Even speed, no slopes, no breath; `slow.js` still holds it at 1×. How far it was watched: `trails-movie-<id>`. Test `movie.py <trail> <challenge|peaceful>`.
+- **Into a tree:** `trails/bonk.mjs` on the trail (uses `fall` with the mark `bonk`, no rescue) and `trails/src/hometree.js` at home. Sprinting, or flying as yourself faster than 4 m/s. Birds are left out. Tests `bonk.py`, `hometree.py`.
+- **Hover:** flying as yourself, nothing pushed for 0.25 s = hover at that height (born-wing.js, build.mjs for home). After Go it flies on by itself.
+- **Run button with keys:** `foot.gait` 0 walk, 1 run, 2 sprint (walk.mjs, `gaitNext`), only after walking with keys or a controller. Test `gait.py`.
+- **Stick on a computer:** off by default when the first pointer is a mouse (`KEYED` in ui.js), trail and home; `D.stick` 1 = switched on.
+- **See-through hole:** beauty.mjs, `sky.js` part: clear to 0.60 m, then a fade that grows with the distance. Dots repeat every 4 pixels and are marked with alpha 64; post.js averages them 4 by 4 inside `SEE.uScr`. Pictures `hole.py`.
+- **Fireflies:** `moteMat` shader in beauty.mjs: fade out from 4.2 to 1.6 m before the lens, each with its own rhythm. In a slow test browser the swarm needs many frames to reach the camera: see `fliesd.py`.
+- **Out of hospital:** `mended()` in main.js. Test `hosp.py`.

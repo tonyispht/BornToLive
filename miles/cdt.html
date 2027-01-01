@@ -4,7 +4,7 @@
 
 <meta name="theme-color" content="#14201a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CDT Hike">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="game-version" content="v2027.01.01.1555">
+<meta name="game-version" content="v2027.01.01.1821">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#14201a;font:14px/1.35 system-ui,sans-serif;color:#f3efe2;user-select:none;-webkit-user-select:none}
 canvas#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
@@ -354,6 +354,7 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
       <button id="journalBtn"><i>📓</i>Journal</button>
       <button id="planBtn"><i>🗓️</i>Planner</button>
       <button id="guideBtn"><i>🗺️</i>Camp guide</button>
+      <button id="movieBtn"><i>🍿</i>Movie mode</button>
       <button id="anyBtn"><i>✨</i>Any mile</button>
       <button id="birdBtn" class="hidden"><i>🦅</i>Be a bird</button>
       <button id="beastBtn" class="hidden mOwn"><i>🐾</i>Be an animal</button>
@@ -407,7 +408,7 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
       <a class="coffee" href="https://buymeacoffee.com/Tonyispht" target="_blank" rel="noopener"><i>☕</i>Buy me a coffee</a>
       </div>
       <details><summary>Keys and touch controls</summary><p>Tap the mile number to hide or show the details. Drag to look around; scroll or pinch to move the camera in and out. Keys: W A S D walk anywhere, Space auto walk on the trail, hold Shift to run and tap it twice to sprint, R auto run, ↓ turn around, ← → look, V camera, U ukulele, B headlamp, F full screen. The stick walks you anywhere, on or off the trail: a light push walks, a full push runs, well past the edge sprints. ☰ > Screen turns it off. Watch out for cliffs. ▶ Walk follows the trail by itself.</p></details>
-      <details><summary>Version v2027.01.01.1555 and credits</summary><p style="opacity:.65">Version v2027.01.01.1555. Trail line, section points and water caches: Continental Divide Trail Coalition (2026). National park campsites: National Park Service. Other camps are quiet, level spots found on the survey map, and some desert stock tanks are placed by estimate. Ground: USGS 1 m lidar, true to scale, with USGS 3DEP and Terrain Tiles farther out. Trees: canopy heights (Meta and World Resources Institute, CC BY 4.0), aerial photos (USDA NAIP), vegetation and species maps (LANDFIRE, US Forest Service). Horizon pictures: USGS and EOX Sentinel-2 cloudless. Streams: USGS National Hydrography. Fires: National Interagency Fire Center. Roads: Overture Maps, © OpenStreetMap contributors. Place names: USGS GNIS. Plants, stones and textures partly from Poly Haven and ambientCG (CC0). Hikers, prices and logbook entries are made up. A game, not a navigation aid.</p></details>
+      <details><summary>Version v2027.01.01.1821 and credits</summary><p style="opacity:.65">Version v2027.01.01.1821. Trail line, section points and water caches: Continental Divide Trail Coalition (2026). National park campsites: National Park Service. Other camps are quiet, level spots found on the survey map, and some desert stock tanks are placed by estimate. Ground: USGS 1 m lidar, true to scale, with USGS 3DEP and Terrain Tiles farther out. Trees: canopy heights (Meta and World Resources Institute, CC BY 4.0), aerial photos (USDA NAIP), vegetation and species maps (LANDFIRE, US Forest Service). Horizon pictures: USGS and EOX Sentinel-2 cloudless. Streams: USGS National Hydrography. Fires: National Interagency Fire Center. Roads: Overture Maps, © OpenStreetMap contributors. Place names: USGS GNIS. Plants, stones and textures partly from Poly Haven and ambientCG (CC0). Hikers, prices and logbook entries are made up. A game, not a navigation aid.</p></details>
     </div>
   </div>
 </div>
@@ -435,12 +436,13 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
     <button id="goSec" class="modecard sec"><b>🧩 Section Hike</b><span>All the challenge of a Real Hike on one stretch of the trail, from a weekend to a few weeks.</span></button>
   </div>
   <div class="choices"><button id="backupBtn" data-backup title="Back up or load a hiker">💾 Back up</button><button data-report title="Report a problem">🐞 Report</button><button data-donor title="Donor rewards">💛 Donors</button><button data-qr title="QR code for a friend">📱 QR</button></div>
-  <small class="ver">v2027.01.01.1555</small>
+  <small class="ver">v2027.01.01.1821</small>
 </div>
-<div id="devTag">In development · v2027.01.01.1555</div>
-<div id="loading"><h2>Continental Divide Trail</h2><div class="bar"><i id="loadBar"></i></div><div class="msg" id="loadMsg">Lacing up boots…</div><small style="opacity:.5">v2027.01.01.1555</small></div>
+<div id="devTag">In development · v2027.01.01.1821</div>
+<div id="loading"><h2>Continental Divide Trail</h2><div class="bar"><i id="loadBar"></i></div><div class="msg" id="loadMsg">Lacing up boots…</div><small style="opacity:.5">v2027.01.01.1821</small></div>
 
 
+<button id="bugBtn" type="button" data-report title="Report a problem" aria-label="Report a problem">🐞</button>
 <style>/* what does not belong on a trail inside Born To Live: other trails, a second character maker, ready-made hikers */
 [data-trails],#trailsBtn,#wearBtn,label:has(#su_pre),#devTag{display:none!important}
 .btlHome{background:#ff7a5c!important;color:#2a120b!important;border-color:transparent!important;font-weight:700;min-height:44px}
@@ -510,7 +512,7 @@ body:has(#menu:not(.hidden)) #toast{top:calc(env(safe-area-inset-top) + 34px)}@m
 .btl [data-fit="4"]:is(#arrive,#event,#camp){max-height:66dvh!important}}
 
 /* walk anywhere: the stick rests in the middle, the arrows are gone, and the way back to the camp sits above it */
-body.foot:not(.nostick) :is(#stL,#stR),.pc body.foot :is(#stL,#stR){display:none}body.foot:not(.nostick){--r:86px;--a:0px}.pc body.foot.nostick{--a:0px}body.foot:not(.nostick) #stick{display:block;border-color:#ffffff50;background:#1616188c}body.foot #stick.rest{opacity:.72}body.foot #stick:not(.rest){background:#161618a8}
+body.foot:not(.nostick) :is(#stL,#stR),:is(.pc body,body.keyed).foot :is(#stL,#stR){display:none}body.keyed.nostick :is(#stL,#stR){display:none}body.foot:not(.nostick){--r:86px;--a:0px}:is(.pc body,body.keyed).foot.nostick{--a:0px}body.foot:not(.nostick) #stick{display:block;border-color:#ffffff50;background:#1616188c}body.foot #stick.rest{opacity:.72}body.foot #stick:not(.rest){background:#161618a8}
 body.cine #stick,body.clean #stick,body.town #stick,body.foot:has(:is(#event,#arrive,#camp):not(.hidden)) #stick,body.foot:has(.modal:not(.hidden)) #stick{display:none!important}
 /* back to the trail, and the camp's menu: small round buttons in the left column, never over the hiker */
 body.foot #steer :is(#stBack,#campPill){position:static!important;transform:none!important;width:54px!important;height:54px!important;padding:0!important;border-radius:50%!important;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:0;font:600 19px/1 Figtree,system-ui,sans-serif!important;pointer-events:auto}
@@ -548,4 +550,6 @@ body.foot #steer :is(#stBack,#campPill){position:static!important;transform:none
 /* notices stay out of the middle (owner, 2027-01-01): small, see-through, at the left edge below the trail's own lines. They can still be moved or hidden in Screen */
 .btl #toast{left:max(10px,env(safe-area-inset-left));top:calc(204px + env(safe-area-inset-top));transform:none;text-align:left;max-width:min(240px,54vw)!important;background:#1416188a!important;border-color:#ffffff14!important;text-shadow:0 1px 3px #000c!important;font-size:13.5px!important;padding:6px 11px!important}.btl #toast small{font-size:11.5px!important;color:#fff!important;opacity:.88}
 @media (orientation:landscape) and (max-height:520px){.btl #toast{left:auto!important;right:calc(64px + env(safe-area-inset-right));top:calc(60px + env(safe-area-inset-top))!important;max-width:34vw!important;padding:4px 10px!important}}
-body.reel>*:not(#view):not(#reelVeil){visibility:hidden!important;opacity:0!important}body.reel>*:not(#view):not(#reelVeil) *{visibility:hidden!important}#reelVeil{position:fixed;inset:0;background:#000;z-index:99999;pointer-events:none}</style></body></html>
+body.reel>*:not(#view):not(#reelVeil){visibility:hidden!important;opacity:0!important}body.reel>*:not(#view):not(#reelVeil) *{visibility:hidden!important}#reelVeil{position:fixed;inset:0;background:#000;z-index:99999;pointer-events:none}body.movie>*:not(#view):not(#fade):not(#whiteout):not(#movieBar){visibility:hidden!important;opacity:0!important;pointer-events:none!important}body.movie>*:not(#view):not(#fade):not(#whiteout):not(#movieBar) *{visibility:hidden!important;pointer-events:none!important}body.movie:not(.movieBar) #view{cursor:none}
+#movieBar{display:none;position:fixed;z-index:40;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 8px);transform:translateX(-50%);gap:8px;padding:8px;border-radius:18px;background:rgba(12,20,15,.62)}body.movie.movieBar #movieBar{display:flex}#movieBar button{min-width:52px;height:48px;padding:0 12px;border-radius:12px;border:1px solid rgba(240,232,200,.3);background:rgba(10,16,12,.55);color:#f6ecc4;font:600 17px system-ui,sans-serif;white-space:nowrap}#movieBar [aria-pressed=true]{background:#f1d98c;color:#1d2417}
+#bugBtn{position:fixed;right:max(8px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 176px);z-index:3;width:44px;height:38px;padding:0;font-size:19px;line-height:1;border-radius:12px;border:1px solid rgba(240,232,200,.3);background:rgba(10,16,12,.5);opacity:.8;pointer-events:auto;touch-action:manipulation}body:has(:is(#devBtn,#lastBeast):not(.hidden)) #bugBtn{top:calc(env(safe-area-inset-top) + 222px)}@media (orientation:landscape) and (max-height:520px){#bugBtn,body:has(:is(#devBtn,#lastBeast):not(.hidden)) #bugBtn{top:calc(env(safe-area-inset-top) + 122px)}}body:has(#title:not(.hidden)) #bugBtn,body:has(#loading:not(.out)) #bugBtn,body:has(#creator) #bugBtn,body.cine #bugBtn,body.catview #bugBtn{opacity:0;pointer-events:none}</style></body></html>

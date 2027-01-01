@@ -3,6 +3,15 @@
 // crowns were thin; and sunbeams existed on Ultra only. Costs little: the beams are drawn at a quarter of the size, the rest is arithmetic already being done.
 export const beauty = (swap) => ({
   'main.js': (t) => {
+    // fireflies and the specks in the air: gone before they reach the lens (they grew into big bright lights there), and every firefly glows in its own time instead of all at once (owner, 2027-01-01)
+    t = swap(t, 'const motes = new THREE.Points(moteGeo, moteMat);', `const moteU = { uMt: { value: 0 }, uMn: { value: 0 } }; moteMat.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, moteU);
+  sh.vertexShader = 'uniform float uMt, uMn; varying float vMo;\\n' + sh.vertexShader.replace('#include <worldpos_vertex>', \`#include <worldpos_vertex>
+    { float md = -mvPosition.z, h = fract(sin(float(gl_VertexID)*12.9898 + 1.7)*43758.5453), p = fract(uMt*(0.20 + 0.17*h) + h*7.3); vMo = smoothstep(1.6, 4.2, md)*mix(1.0, smoothstep(0.0, 0.07, p)*(1.0 - smoothstep(0.18, 0.55, p)), uMn); gl_PointSize = min(gl_PointSize, scale*0.024); if (vMo < 0.004) gl_Position = vec4(0.0, 0.0, -9.0, 1.0); }\`);
+  sh.fragmentShader = 'varying float vMo;\\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );', 'vec4 diffuseColor = vec4( diffuse, opacity*vMo );'); };
+const motes = new THREE.Points(moteGeo, moteMat);`);
+    t = swap(t, 'moteMat.size = night > 0.5 ? 0.12 : 0.035;', 'moteMat.size = night > 0.5 ? 0.125 : 0.035; moteU.uMt.value = t; moteU.uMn.value = night > 0.5 ? 1 : 0;'); t = swap(t, 'night > 0.5 ? 0.55 + 0.4 * Math.sin(t * 2.2) :', 'night > 0.5 ? 0.95 :');
+    // where the see-through hole is on the screen, for the smoothing in post.js
+    t = swap(t, '  camera.updateMatrixWorld(); speedLook(dt, third);', '  camera.updateMatrixWorld(); speedLook(dt, third); { const v = SEE.uScr.value, k = SEE.uSee.value, L = camera.position.distanceTo(SEE.uSeeP.value); v.copy(SEE.uSeeP.value).project(camera); v.set(v.x / 2 + 0.5, v.y / 2 + 0.5, k > 0.5 && v.z < 1 && L > 1 ? Math.min(1.6, 3.2 * k / (2 * L * Math.tan(camera.fov * Math.PI / 360))) : 0); }');
     // strong sun, deep cool shade. By night everything stays as it was
     t = swap(t, 'if (!open) lights.hemi.intensity *= 1 + 0.3 * (1 - night);', 'const lush = (1 - night) * (1 - fogNow * 0.6) * (1 - rainA * 0.7); if (!open) lights.hemi.intensity *= lerp(1 + 0.3 * (1 - night), 0.95, lush); else lights.hemi.intensity *= 1 - 0.18 * lush; lights.sun.intensity *= 1 + 0.42 * lush;');
     t = swap(t, 'sunK * (open ? 0.12 : 0.42);', 'sunK * (open ? 0.14 : 0.5);');
@@ -13,6 +22,9 @@ export const beauty = (swap) => ({
     return swap(t, 'multiplyScalar(lights.sun.intensity * 0.24 * (1 - fogNow * 0.5));', 'multiplyScalar(lights.sun.intensity * 0.40 * (1 - fogNow * 0.5));');
   },
   'post.js': (t) => {
+    t = swap(t, 'float mo = 0.0;\n', 'float mo = 0.0, see = 0.0; if(scr.z > 0.0 && length((vUv-scr.xy)*vec2(aspect,1.0)) < scr.z){ vec4 q = 0.25*(texture2D(t,uvL+px*vec2(-0.5,-0.5)) + texture2D(t,uvL+px*vec2(1.5,-0.5)) + texture2D(t,uvL+px*vec2(-0.5,1.5)) + texture2D(t,uvL+px*vec2(1.5,1.5))); if(q.a > 3.5){ c = sane(q.rgb); see = 1.0; } }\n');
+    t = swap(t, "import { ATM } from './sky.js';", "import { ATM, SEE } from './sky.js';");
+    t = swap(t, 'if(s0.a > 1.95) c = reflection', 'if(s0.a > 1.95 && see < 0.5 && s0.a < 3.5) c = reflection'); t = swap(t, 'if(sharp > 0.0 && mo < 0.5)', 'if(sharp > 0.0 && mo < 0.5 && see < 0.5)'); t = swap(t, 'ultra: { value: 0 }, expo:', 'scr: SEE.uScr, ultra: { value: 0 }, expo:'); t = swap(t, 'vec3 film(vec3 c, float punch', 'uniform vec3 scr;\n      vec3 film(vec3 c, float punch');
     t = swap(t, 'this.vl = ultra ? new THREE.WebGLRenderTarget(Math.max(1, w >> 1), Math.max(1, h >> 1)', 'this.volMat.uniforms.steps.value = ultra ? 30 : 11; this.vl = ao ? new THREE.WebGLRenderTarget(Math.max(1, w >> (ultra ? 1 : 2)), Math.max(1, h >> (ultra ? 1 : 2))');
     t = swap(t, 'maxD: { value: 64 }', 'maxD: { value: 64 }, steps: { value: 30 }');
     t = swap(t, 'uniform float shOn, dens,', 'uniform float steps, shOn, dens,');
@@ -36,7 +48,13 @@ export const beauty = (swap) => ({
   'sky.js': (t) => {
     // trunks in the way: gone inside the hole, with only a thin edge of the old dots
     t = swap(t, 'float a = 1.0 - smoothstep(0.45, 0.8, length(vW - cameraPosition));', 'float a = 1.0 - smoothstep(0.50, 0.62, length(vW - cameraPosition));');
-    t = swap(t, 'a = max(a, min(1.0, 0.85*uSee)*(1.0 - smoothstep(0.4*uSee, 0.85*uSee, dist)));', 'a = max(a, 1.0 - smoothstep(0.60*uSee, 0.70*uSee, dist));');
+    // the hole is as wide as it was and then fades out slowly, no edge any more (owner, 2027-01-01). Close to the camera it stays narrow, or the whole screen would thin out
+    t = swap(t, 'a = max(a, min(1.0, 0.85*uSee)*(1.0 - smoothstep(0.4*uSee, 0.85*uSee, dist)));', 'float R0 = 0.60*uSee, R1 = 0.75*uSee + 1.75*smoothstep(0.0, 0.8, t/L), k = 1.0 - clamp((dist - R0)/(R1 - R0), 0.0, 1.0); a = max(a, k*k*(0.55 + 0.45*k));');
+    // what is left of a leaf or trunk in the fade is marked (alpha 64; water uses 2 to 3) and its dots repeat every 4 pixels: post.js averages exactly 4 by 4 of them there, and a smooth fade is left
+    t = swap(t, "export const SEE = { uSeeP:", "export const SEE = { uScr: { value: new THREE.Vector3() }, uSeeP:");
+    t = swap(t, "'uniform vec3 uSeeP; uniform float uSee;\\n'", "'uniform vec3 uSeeP; uniform float uSee; float seeA = 0.0;\\n'");
+    t = swap(t, 'if (a > 0.01 && fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(0.06711056,0.00583715)))) < a) discard; }', 'seeA = a; vec2 b4 = floor(mod(gl_FragCoord.xy, 4.0)), b2 = floor(b4*0.5), b1 = mod(b4, 2.0); float by = (4.0*mod(2.0*b1.x + 3.0*b1.y, 4.0) + mod(2.0*b2.x + 3.0*b2.y, 4.0) + 0.5)/16.0; if (a > 0.01 && by < a) discard; }');
+    t = swap(t, 'gl_FragColor.rgb = atmosphere(gl_FragColor.rgb, vW, cameraPosition);', "gl_FragColor.rgb = atmosphere(gl_FragColor.rgb, vW, cameraPosition);' + (seeThru && !mat.transparent ? ' if (seeA > 0.02) gl_FragColor.a = 64.0;' : '') + '");
     // a summer sky with blue in it
     t = swap(t, '[0.45, 0xc4daea, 0x4a82c8,', '[0.45, 0xb9d6ee, 0x3474c6,'); return swap(t, '[1.0, 0xb8d3ea, 0x3d76c2,', '[1.0, 0xa9cdee, 0x2a68c0,');
   },

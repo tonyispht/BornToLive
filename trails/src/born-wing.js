@@ -1,18 +1,18 @@
 // The developer's own flight on the trails, with the rules of flying at home (Fly in src/app.js; owner's wish, 2026-12-31): two ways to be in the air.
-// Hovering: a light push drifts, Climb and Dive go up and down. Flying (go): forward by itself, the stick only steers; let go and it levels out. A full push up for a moment, Go or Boost starts it.
+// Hovering: a light push drifts, Climb and Dive go up and down. Flying (go): forward by itself, the stick steers. Let go and you hover right there, at that height (owner, 2027-01-01). A full push up for a moment, Go or Boost starts it; after Go it flies on by itself.
 // Distances in metres, yaw as in flight.js: ahead is (-sin yaw, -cos yaw), a turn to the left is +. F.yaw is where the picture looks, F.face where the body looks.
 // Not taken over from home: passing out in thin air (trails climb mountains; the ceiling is 3500 m above the ground), and the very highest speed near the ground, because the land has to keep up.
 const ss = (a, b, v) => { const u = Math.min(1, Math.max(0, (v - a) / (b - a))); return u * u * (3 - 2 * u); }, lerp = (a, b, k) => a + (b - a) * k, cl = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const CEIL = 3500;
 export function makeSelf(F, floor, X) {
-  let st = '', go = 0, vx = 0, vz = 0, V = 0, t = 0, held = 0, gt = 0, rise = 0, about = 0, edge = -20, path = false, lean = 0, home = false;
-  const fall = () => { st = ''; go = 0; F.face = null; F.hover = false; F.boost = 0; F.v = F.speed = F.vy = F.pitch = F.roll = F.yv = F.yr = F.rush = F.boom = F.bang = F.burst = 0; vx = vz = V = 0; home = path = false; };
-  const dash = (a = F.face) => { if (go) return; go = 1; F.hover = false; F.yaw = F.face = a; V = Math.max(6, Math.hypot(vx, vz)); F.yv = F.pt = 0; gt = 0; rise = F.alt < 24 ? 1 : 0; };
+  let st = '', go = 0, vx = 0, vz = 0, V = 0, t = 0, held = 0, gt = 0, rise = 0, about = 0, edge = -20, path = false, lean = 0, home = false, cruise = false, loose = 0;
+  const fall = () => { st = ''; go = 0; F.face = null; F.hover = false; F.boost = 0; F.v = F.speed = F.vy = F.pitch = F.roll = F.yv = F.yr = F.rush = F.boom = F.bang = F.burst = 0; vx = vz = V = 0; home = path = cruise = false; loose = 0; };
+  const dash = (a = F.face) => { if (go) return; go = 1; cruise = false; loose = 0; F.hover = false; F.yaw = F.face = a; V = Math.max(6, Math.hypot(vx, vz)); F.yv = F.pt = 0; gt = 0; rise = F.alt < 24 ? 1 : 0; };
   const stop = () => { go = 0; F.hover = true; F.boost = 0; home = false; };
   const land = (p) => { if (X.waterAt(F.x, F.z).depth > 1 && !p) { X.toast('That is deep water', 'find dry ground to land', 3); return false; } st = 'land'; go = 0; F.boost = 0; F.hover = false; path = !!p; return true; };
   return {
     up(x, z, yaw) { if (F.mode === 'ground') { F.x = x; F.z = z; F.y = floor(x, z); F.yaw = yaw; } fall(); F.kind = 'person'; F.mode = 'fly'; F.face = F.yaw; F.hover = true; F.home = false; F.alt = 0; st = 'up'; t = 0; X.sound('arustle', 0.75, 0.5); },
-    hover(on = go) { if (on) stop(); else { st = 'fly'; dash(); } }, boost(v) { F.boost = v ? 1 : 0; if (v) { st = 'fly'; home = false; dash(); } }, land, turn() { if (go) about = Math.PI; else F.yaw = F.face = wrap(F.face + Math.PI); },
+    hover(on = go) { if (on) stop(); else { st = 'fly'; dash(); cruise = true; } }, boost(v) { F.boost = v ? 1 : 0; if (v) { st = 'fly'; home = false; dash(); } }, land, turn() { if (go) about = Math.PI; else F.yaw = F.face = wrap(F.face + Math.PI); },
     goHome() { st = 'fly'; home = true; dash(); }, off: fall,
     // inp: x right, y ahead (-1..1, as the thumb has it), climb, dive (held buttons), view (which way the picture looks), inv, keys (a keyboard drifts at a walk), solid(x, z) trunks and walls
     step(dt, inp) {
@@ -23,6 +23,7 @@ export function makeSelf(F, floor, X) {
       // a full push ahead for a moment starts the flight. Keys and a direction pad a little longer: a tap still drifts (owner's Steam Deck, 2027-01-01)
       if (st === 'fly' && !go && m > 0.84 && inp.y > 0.55) { if ((held += dt) > (inp.keys ? 0.45 : 0.16)) dash(a); } else held = 0;
       if (st === 'up') { ty = 3.2; if (t > 1.1 || F.alt > 2.6) st = 'fly'; }
+      if (go && !home && !about && !cruise && !F.boost && !push && !inp.climb && !inp.dive) { if ((loose += dt) > 0.25) stop(); } else loose = 0;
       if (go) {
         const sh = (u) => { const q = Math.abs(u); return q < 0.07 ? 0 : Math.sign(u) * Math.pow((q - 0.07) / 0.93, 1.45); }; let x = sh(cl(inp.x, -1, 1)), y = sh(cl(inp.y, -1, 1)); if (gt < 0.6 && y > 0 && inp.inv) y = 0; if (inp.inv) y = -y; if (inp.climb) y = 1; if (inp.dive) y = -1;
         if (x || y) { home = false; if (x) about = 0; }
@@ -45,7 +46,8 @@ export function makeSelf(F, floor, X) {
         if (st === 'fly' && F.alt < 0.14 && inp.dive && t > 1.6 && X.waterAt(F.x, F.z).depth < 0.9) return touch();
       }
       if (st === 'land') { ty = -Math.min(38, 1.1 + F.alt * 0.75); resp = 3; if (push && !path) { tx = -Math.sin(a) * m * 3; tz = -Math.cos(a) * m * 3; F.face += wrap(a - F.face) * (1 - Math.exp(-dt * 7)); } if (inp.climb) { st = 'fly'; F.hover = true; path = false; } else if (F.alt < 0.12) { if (X.waterAt(F.x, F.z).depth > 1) { st = 'fly'; F.hover = true; X.toast('That is deep water', 'find dry ground to land', 3); } else return touch(); } }
-      const e = 1 - Math.exp(-dt * resp); vx += (tx - vx) * e; vz += (tz - vz) * e; F.vy += (ty - F.vy) * e; let nx = F.x + vx * dt, nz = F.z + vz * dt;
+      const e = 1 - Math.exp(-dt * resp); vx += (tx - vx) * e; vz += (tz - vz) * e; F.vy += (ty - F.vy) * (st === 'fly' && !go && !push && !inp.climb && !inp.dive && !home ? 1 - Math.exp(-dt * 9) : e); let nx = F.x + vx * dt, nz = F.z + vz * dt;
+      if (F.alt < 50 && inp.hit && Math.hypot(vx, vz) > 4 && inp.hit(F.x, F.y, F.z, vx * dt, vz * dt)) { F.bonk = { x: F.x, z: F.z, vx, vz, vy: F.vy }; return; }      // into a tree (bonk.mjs)
       if (F.alt < 12 && inp.solid) [nx, nz] = inp.solid(nx, nz);
       if (go && !X.known(nx - Math.sin(F.yaw) * 400, nz - Math.cos(F.yaw) * 400)) { if (t - edge > 14) { edge = t; X.toast('The edge of the map', 'nothing is mapped beyond here, so you turn back', 5); } home = false; about ||= Math.PI; }
       F.x = nx; F.z = nz; F.y += F.vy * dt; const g = floor(nx, nz); if (F.y < g + 0.05) { F.y = g + 0.05; if (F.vy < 0) F.vy = 0; } if (F.y > here + CEIL) F.y = here + CEIL; F.alt = F.y - g;

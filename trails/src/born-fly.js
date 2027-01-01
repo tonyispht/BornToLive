@@ -12,10 +12,10 @@ function make() {
     group, body, bird: true, tip: null,
     update(dt, o) {
       const P = wearer(); if (!P) return; if (held !== P) { held = P; P.lent = me; } if (Stage.char.parent !== lean) lean.add(Stage.char);
-      const a = o.air, up = !!a && !a.perch, h = !up && o.pose === 'sit' ? 1 : 0; fly.feed(dt, { up, hv: up ? a.hv || 0 : 0, sp: up ? a.sp || 0 : 0, pitch: up ? a.pitch : 0, roll: up ? a.roll : 0, lean: up ? a.lean || 0 : 0 });
+      const K = globalThis.__btl.bonk, a = o.air, up = !K && !!a && !a.perch, h = !K && !up && o.pose === 'sit' ? 1 : 0; fly.feed(dt, { up, hv: up ? a.hv || 0 : 0, sp: up ? a.sp || 0 : 0, pitch: up ? a.pitch : 0, roll: up ? a.roll : 0, lean: up ? a.lean || 0 : 0 });
       Person.prototype.update.call(P, dt, { speed: up ? 0 : (o.speed || 0), run: (o.speed || 0) > 2.6, sit: h });
       lean.position.set(0, 0, 0); lean.rotation.set(0, 0, 0); body.position.y = 0; group.rotation.z = 0; Stage.char.updateMatrix(); lean.children[0].position.y = Char.off;
-      wear(P, dt, { speed: up ? 1.5 : o.speed || 0, air: fly.w > 0.02 ? 1 : 0, sit: h, over: (M) => fly.wear(M, dt) });
+      wear(P, dt, { fall: K || null, speed: up ? 1.5 : o.speed || 0, air: fly.w > 0.02 && !K ? 1 : 0, sit: h, over: (M) => fly.wear(M, dt) });
     },
     dispose() { const P = held; group.removeFromParent(); if (P) { P.lent = null; P.group.add(Stage.char); Stage.char.position.y = Char.off; } held = null; }
   };

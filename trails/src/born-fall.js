@@ -29,7 +29,7 @@ export class Fall {
   get on() { return this.air > 0 || this.lie > 0; }
   tick(P, dt, st) {
     const f = st.fall, ko = !!st.ko && !f, any = !!f || ko; if (!ready) return; if (any && !this.was) { prepare(); Act.fit(); Act.set('idle', 'idle', 0, 60); this.t = this.down = 0; } this.was = any; this.t += dt; this.ko = ko; this.f = f;
-    const flying = f && !f.landed; this.air = go(this.air, flying ? 1 : 0, dt, flying ? 0.28 : 0.4); this.lie = go(this.lie, f?.landed || ko ? 1 : 0, dt, ko ? 0.3 : 0.45); if (!any && !this.on) return;
+    const flying = f && !f.landed; this.air = go(this.air, flying ? 1 : 0, dt, flying ? 0.28 : 0.4); this.lie = go(this.lie, f?.landed || ko ? 1 : 0, dt, ko ? 0.3 : this.soft && !f ? 0.9 : 0.45); if (f) this.soft = !!f.bonk;      // out of a knock on a tree: up again without hurry if (!any && !this.on) return;
     if (f?.landed) Act.set('ko', 'ko', 0, 14); else if (ko) this.t < 0.85 ? Act.set('pr', 'pr', 0, 6) : Act.set('ko', 'ko', 0, 4.6);
     this.flat = go(this.flat, f?.landed || (ko && this.t > 0.95) ? 1 : 0, dt, 0.4);
     // on the ground the body lies along the slope, not into it

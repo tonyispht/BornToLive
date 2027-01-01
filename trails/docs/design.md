@@ -183,3 +183,11 @@ At a camp of your own `tucked()` is true from the night card until morning (not 
 `trails/src/whatsnew.js`: localStorage `mfh-seen` = the version whose news was read, shared by all four trails; news.json is fetched from `B.site` (the page has another base). Each news.json batch repeats news.txt, so items in batches at or before `seen` are left out (newver.js too). Test: since.py. Letters: `src/letters.js`, S.post. Trail fund: `trails/src/fund.js`, btl.hike `p.fund`. Pace: `hsSel` in main.js (AT-29), test pace.py.
 
 **Headlamp button (2026-12-31, owner's report):** a 44 px square: picture, Off/Low/Med/High, and a bar for the charge. The wide one with the percentage covered the animal button and the messages. Test: `lampbtn.py`.
+
+**Slow down for (2026-12-31, AT-31):** `slow.js`, the same in all four. `cfg.see` = what is checked; `kindOf` sorts the animals. Overlooks hold 1x from 34 m before to 12 m after, animals and people 9 s each, butterflies 7 s and then 75 s rest. In ☰ > Screen (`#sightBtn`). Test `slow.py`.
+
+**Footbridges (AT-30):** decks under 40 m are drawn nearly straight, the mapped line bends. `D.decks` makes `pathPos` follow the deck while a bridge stands, for walkers, passers-by and other players alike. `bridgeoff.mjs` counts the bridges where line and deck differ, `bridge.py <trail> <mile> <length>` walks one both ways. Florida's decks follow the path already.
+
+**Fireflies:** only on the AT and in Florida, and not under 45 °F.
+
+**Four hikers at once (owner only, never in the news):** `AppalachianTrail/four/index.html`, reached from 👥 Hikers and the watch bar. Each view is the whole game in a frame with `?pane=n`; `trails/src/pane.js` runs first and seals it off: writes go to a list in memory, nothing but the trail socket reaches a server, no sound, 12 pictures a second on touch screens, textures at most 512. It joins as a silent watcher (`z`), so the server needs no change. Views load one after another. When the graphics memory runs out the page goes on with two, then one. About 250 MB of graphics memory and 250 MB of script memory each. Test `four.py` (8 GB without a graphics card cannot hold four).

@@ -10,6 +10,7 @@ Owner: tonyispht. Two games live in this repo.
 ## Folders
 - `trails/src/`: our modules. `steady` (a fixed number of lights: never add a real PointLight or SpotLight, see design.md, Stutters) · `early` (storage prefixes) · `host` (start a trail, menus) · `home` (gear, packing, going home, switching hikers safely) · `moved` (bringing over trail players) · `lineup` (campfire character screen) · `pals` + `born-pals` (friends who hike along) · `bring` + `files` (hiker files and codes of the trail games) · `born-lean` (what of the hiker is drawn) · `born-*` (the character, rain clothes, umbrella, falls, flying on the trail) · `ui` (scale, moving and hiding buttons, stick on or off, the Screen tab) · `shops` · `sw` (service worker).
 - `trails/build.mjs`, `walk.mjs` (walk anywhere), `beauty.mjs` (the jungle's look), `smooth.mjs` (no freezes, miles today), `brush.mjs` (plants give way to the hiker), `stream.mjs` (the woods grow a little in every picture): edits applied to the trail repos' `src/` while bundling. `swap()` stops the build when the text it looks for is gone.
+- `bonfire/`: a gathering place with a big fire, still being built on a test page of its own (`bonfire/README.md`). Not part of either game yet.
 - `preview/`: test build, https://tonyispht.github.io/BornToLive/preview/ , with books of its own. `miles/`: the live build.
 
 ## Build and publish

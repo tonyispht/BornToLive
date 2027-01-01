@@ -1,3 +1,5 @@
+⛺ Crawl in for the night and you are really in bed: in your tent, your hammock, or out under the stars in your sleeping bag
+🐛 Fixed: you were invisible at the bathroom in the morning at camp. You now also walk well away from your tent before you dig
 🧭 A compass along the top of the screen. The orange mark shows the way your hike goes, and turns red if you walk back the way you came. Switch it off in ☰ > Screen
 🔥 Light your stove yourself: open the gas, spark it at the right moment, and turn it off before the pot boils over. Mind your eyebrows
 🐻 The bear hang is now your own hiker throwing a real line over a real limb

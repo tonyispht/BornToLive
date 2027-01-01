@@ -172,3 +172,6 @@ Every named hiker has one body only (`hiker(id)` is kept and used again). `momen
 - `src/campgames.js` (all four): `stoveGame`, `hangGame3D`, tied in through `stage()` in main.js (`[data-bath=cg:*]`, `bath.game`). `stage().room()` clears trees and brush round the throw (`clears` with `all` and `keep`). Once per meal time (`S.stoveAt`). Tests: `games.py stove perfect|over|early|bang [stove]`, `games.py hang <power> <side>`.
 - `src/jests.js` (all four): `jestLine` (smell, gear, bad advice), hunger sights, the squirrel, hidden camps (`campAt(k)`, one per 7 miles at most, built with `buildWild`), `awkward()`. Test: `jests.py camp|thief|food|lines`.
 - Test folder link `serve2/BornToLive` must point to the dev build, or the live code is tested (`pub.py build` turns it back).
+
+## In bed (2026-12-31)
+At a camp of your own `tucked()` is true from the night card until morning (not on a zero day by daylight). `active.tuck(group, height)` in wildcamp.js lays the hiker in the bag (`K.bagAt`, kept by `sleepingBag`), `st.bed` in people/anim.js folds the hands (2 = bent in a hammock). A bathroom visit from the morning card or a camp panel runs as mode `event`, or the hiker is not drawn. `intoWoods()` puts a cat hole 64 to 88 m from your own camp and walks you back. Tests: trails/tests/bed.py, cathome.py.

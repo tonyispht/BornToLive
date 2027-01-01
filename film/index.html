@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>Film studio · Miles From Home</title>
+<style>
+:root{--coral:#ff7a5c;--ink:#f4f1ea;--dim:#b9b5ac;--card:#1c1c1fe6;--ff:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.4 var(--ff);overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#game{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}
+#veil{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:40;transition:opacity .45s linear}
+#block{position:fixed;inset:0;z-index:50;display:none;touch-action:none}
+body.rolling #block{display:block}
+#cap{position:fixed;left:50%;top:20%;transform:translate(-50%,-6px);z-index:45;pointer-events:none;opacity:0;transition:opacity .28s,transform .28s;text-align:center;width:max-content;max-width:min(460px,86vw);padding:9px 18px 10px;border-radius:18px;background:var(--card);border:1px solid #ff7a5c8c;box-shadow:0 6px 26px #0009,0 0 18px #ff7a5c2e}
+#cap.on{opacity:1;transform:translate(-50%,0)}
+#cap b{display:block;font-weight:700;font-size:clamp(16px,2.5vmax,21px);letter-spacing:-.01em}
+#cap span{display:block;color:var(--dim);font-size:clamp(12.5px,1.85vmax,15.5px);margin-top:1px}
+#cap.big{padding:14px 26px 16px}#cap.big b{font-size:clamp(22px,3.6vmax,32px)}#cap.big span{font-size:clamp(14px,2.1vmax,18px);margin-top:3px}
+#dot{position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;z-index:46;pointer-events:none;opacity:0;background:radial-gradient(circle,#fffd 0,#fff9 34%,#fff3 36%,#fff2 100%);border:2px solid #fffc;box-shadow:0 2px 12px #0008;transition:opacity .25s,width .12s,height .12s,margin .12s,background .12s;will-change:transform}
+#dot.on{opacity:.92}
+#dot.down{width:36px;height:36px;margin:-18px 0 0 -18px;background:radial-gradient(circle,#ff7a5cf2 0,#ff7a5cc0 40%,#fff5 44%,#fff3 100%)}
+#ring{position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;z-index:46;pointer-events:none;border:2px solid #fff;opacity:0}
+#ring.go{animation:ring .5s ease-out}
+@keyframes ring{0%{opacity:.85;scale:.6}100%{opacity:0;scale:2.1}}
+#clap{position:fixed;top:calc(env(safe-area-inset-top) + 34px);left:50%;transform:translateX(-50%);z-index:60;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff3d;background:#1c1c1fb8;color:#fff;font-size:19px;line-height:1;padding:0;cursor:pointer;opacity:.82}
+#clap{display:none}body.trail:not(.rolling):not(.start):not(.menu) #clap{display:block}
+.sheet{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:#000a;padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
+body.menu #menu,body.start #start{display:flex}
+body.start #start{background:radial-gradient(120% 90% at 50% 0,#2a1f1c 0,#121214 55%,#0b0b0c 100%)}
+.box{width:min(480px,100%);max-height:100%;overflow:auto;background:#1c1c1f;border:1px solid #ffffff24;border-radius:22px;padding:18px 18px 16px;box-shadow:0 18px 60px #000c}
+.box h1{margin:0 0 2px;font-size:22px;letter-spacing:-.01em}.box p{margin:6px 0 12px;color:var(--dim);font-size:14.5px}
+.box button{display:block;width:100%;min-height:52px;margin:8px 0 0;border-radius:16px;border:1px solid #ffffff2b;background:#26262a;color:var(--ink);font:600 16px var(--ff);text-align:left;padding:10px 16px;cursor:pointer}
+.box button small{display:block;font-weight:400;color:var(--dim);font-size:13px;margin-top:1px}
+.box button.go{background:var(--coral);border-color:var(--coral);color:#1a0f0c}.box button.go small{color:#3d1d14}
+.box .row{display:flex;gap:8px}.box .row button{text-align:center;padding:8px 6px;min-height:46px;font-size:14.5px}
+.box button.on{border-color:var(--coral);color:#ffd2c7}
+.box .note{font-size:13px;color:var(--dim);margin:12px 2px 0}
+#say{min-height:20px;color:#ffb39c;font-weight:600;font-size:14px;margin:8px 2px 0}
+</style>
+</head>
+<body class="start">
+<iframe id="game" title="Miles From Home" allow="fullscreen 'none'"></iframe>
+<div id="veil"></div>
+<div id="cap"><b></b><span></span></div>
+<div id="ring"></div><div id="dot"></div>
+<div id="block"></div>
+<button id="clap" title="Films" aria-label="Films">🎬</button>
+
+<div id="start" class="sheet"><div class="box">
+  <h1>🎬 Film studio</h1>
+  <p>Miles From Home plays here as it always does, with your own hikers and hikes. The 🎬 at the top starts a film that plays by itself, for you to record.</p>
+  <div id="trails"></div>
+  <div class="row"><button data-opt="full">⛶ Full screen</button></div>
+  <p class="note">Nothing of the game is changed by this page, and nothing in a film counts for your hike.</p>
+</div></div>
+
+<div id="menu" class="sheet"><div class="box">
+  <h1>🎬 Films</h1>
+  <p>Start your screen recorder, then pick one. It opens on black so the start is easy to cut. <b>Two quick taps end it.</b></p>
+  <button class="go" data-film="birds">🦅 Bird fly-through<small>Pick a bird, take off, steer, boost, dive, hover, land on a branch, fly far. About 2 minutes, wherever you stand.</small></button>
+  <button class="go" data-film="tour">🎞️ Game trailer walkthrough<small>Walking, the stick, famous places, weather and seasons, a shelter fire, pack and map, a bird. About 2½ minutes. The game starts afresh afterwards.</small></button>
+  <div class="row"><button data-opt="cap">Captions</button><button data-opt="dot">Finger</button><button data-do="full">⛶ Full screen</button></div>
+  <div class="row"><button data-do="trail">Other trail</button><button data-do="close">Close</button></div>
+  <div id="say"></div>
+  <p class="note">The bird film uses the place, light and weather you are in, and your own zoom. Woods nearby make the best landings.</p>
+</div></div>
+
+<script>
+'use strict';
+/* Film studio for Miles From Home (owner's tool). The game runs untouched in the frame below, from its real address, with the player's real saves.
+   A film presses the game's own buttons and moves its own stick; this page only adds the finger, the captions and the fades on top.
+   The one thing done to the game's code, in this tab only: its test handle is also given out in normal play (see expose), so a film can see where the branches are.
+   If a new build no longer fits that, films still run, with the 🌿 button for landings and without the far cut. */
+const $ = (id) => document.getElementById(id), fr = $('game'), veil = $('veil'), capEl = $('cap'), dot = $('dot'), ring = $('ring');
+const TRAILS = { at: ['AppalachianTrail', 'Appalachian Trail'], pct: ['PCT', 'Pacific Crest Trail'], cdt: ['CDT', 'Continental Divide Trail'], ft: ['FloridaTrail', 'Florida Trail'] };
+const ls = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
+const opt = { cap: ls.get('film-cap') !== '0', dot: ls.get('film-dot') !== '0', full: ls.get('film-full') !== '0' };
+const W = () => fr.contentWindow, D = () => fr.contentDocument, q = (s) => { try { return D()?.querySelector(s) || null; } catch { return null; } }, H = () => { try { return W()?.__film || null; } catch { return null; } };
+const shown = (e) => { if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && W().getComputedStyle(e).visibility !== 'hidden'; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, ease = (u) => u * u * (3 - 2 * u);
+
+/* ---------- the game in the frame ---------- */
+// its test handle, also in normal play: the same object, under another name, right where the game says it has started
+function expose(s) { const a = s.indexOf('window.__game={'); if (a < 0) return null; const e = s.indexOf(',window.__booted=', a); if (e < 0) return null; const k = s.indexOf('window.__booted=', e + 12); if (k < 0) return null; return s.slice(0, k) + 'window.__film=' + s.slice(a + 14, e) + ',' + s.slice(k); }
+const PLAIN = /[?&]plain\b/.test(location.search);      // film/?plain leaves the game's file as it is (films then run by what the screen says), to see how that goes
+const made = new Map();
+const patched = (url) => { if (!made.has(url)) made.set(url, fetch(url).then((r) => { if (!r.ok) throw Error('no'); return r.text(); }).then((s) => { const t = expose(s); if (!t) throw Error('fit'); return URL.createObjectURL(new Blob([t], { type: 'text/javascript' })); })); return made.get(url); };
+const mask = new Map();      // what the game reads from storage while a film runs (nothing is written): key -> value or null
+let frozen = null;           // a Map while a film runs that moves the hike about: the game's saves land here and are thrown away with it
+function hook(w) {
+  const d = Object.getOwnPropertyDescriptor(w.HTMLScriptElement.prototype, 'src');
+  Object.defineProperty(w.HTMLScriptElement.prototype, 'src', { configurable: true, enumerable: true, get() { return d.get.call(this); },
+    set(v) { if (PLAIN || !/(^|\/)miles\/(at|pct|cdt|ft)\.js(\?|$)/.test(String(v))) return d.set.call(this, v); const el = this; let url = String(v); try { url = new URL(v, el.ownerDocument.baseURI).href; } catch { /* as it is */ } let done = false; const put = (u) => { if (!done) { done = true; d.set.call(el, u); } }; setTimeout(() => put(v), 25000); patched(url).then(put, () => put(v)); } });      // never keeps the game waiting: after 25 s, or if anything fails, the game's own file is used
+  // storage: what a film wants the game to read (mask), and, while a film that moves the hike runs, a shelf of its own for everything the game saves (frozen)
+  const SP = w.Storage.prototype, gi = SP.getItem, si = SP.setItem, ri = SP.removeItem, real = w.localStorage;
+  SP.getItem = function (k) { if (this === real) { k = String(k); if (mask.has(k)) return mask.get(k); if (frozen?.has(k)) return frozen.get(k); } return gi.call(this, k); };
+  SP.setItem = function (k, v) { if (frozen && this === real) { frozen.set(String(k), String(v)); return; } return si.call(this, k, v); };
+  SP.removeItem = function (k) { if (frozen && this === real) { frozen.set(String(k), null); return; } return ri.call(this, k); };
+  // the same for the browser's small cupboards: asked to keep something, they answer and keep nothing
+  try { const IP = w.IDBObjectStore.prototype; for (const k of ['put', 'add', 'delete', 'clear']) { const o = IP[k]; IP[k] = function () { return frozen ? this.count() : o.apply(this, arguments); }; } } catch { /* no cupboards here */ }
+  // and nothing goes out to the servers meanwhile: no miles, no place in a room, no statistics
+  const of = w.fetch; w.fetch = function (u) { if (frozen) { try { if (new URL(typeof u === 'string' ? u : u.url, w.location.href).origin !== w.location.origin) return Promise.reject(new TypeError('Failed to fetch')); } catch { /* let the game have its own error */ } } return of.apply(this, arguments); };
+  try { const ws = w.WebSocket.prototype.send; w.WebSocket.prototype.send = function () { if (!frozen) return ws.apply(this, arguments); }; const sb = w.navigator.sendBeacon; if (sb) w.navigator.sendBeacon = function () { return frozen ? true : sb.apply(this, arguments); }; } catch { /* as it is */ }
+  const pc = w.Element.prototype.setPointerCapture; w.Element.prototype.setPointerCapture = function (id) { try { return pc.call(this, id); } catch { /* the film's finger is not a real one */ } };
+  w.addEventListener('keydown', (e) => { if (run && e.code === 'Escape') stop(); }, true);
+}
+setInterval(() => { let w; try { w = fr.contentWindow; if (!w || !w.HTMLScriptElement || !w.document || w.location.href === 'about:blank' || w.__filmHook) return; w.__filmHook = 1; } catch { return; } hook(w); }, 20);
+let trail = '';
+setInterval(() => { let on = false; try { on = !!W()?.__booted && shown(q('#walk')); } catch { /* between pages */ } document.body.classList.toggle('trail', on); }, 400);
+// the game may not take the whole screen for itself in here (it would cover the finger and the captions), so the studio does it for the whole page
+const full = (on) => { const d = document, e = d.documentElement; try { if (on && !d.fullscreenElement) (e.requestFullscreen || e.webkitRequestFullscreen)?.call(e, { navigationUI: 'hide' })?.catch?.(() => {}); else if (!on && d.fullscreenElement) d.exitFullscreen()?.catch?.(() => {}); } catch { /* this browser cannot */ } };
+function open(id) { if (!OWNER) return; trail = id; ls.set('film-trail', id); document.body.classList.remove('start', 'menu'); if (opt.full) full(true); fr.src = '/' + TRAILS[id][0] + '/'; }
+// The studio is the developer's: the same sign the game itself goes by for its owner tools. For anybody else there is only a way to the game
+const OWNER = !!ls.get('adminKey');
+if (OWNER) $('trails').innerHTML = Object.entries(TRAILS).map(([id, [, n]]) => `<button data-t="${id}" class="${id === (ls.get('film-trail') || 'at') ? 'go' : ''}">${n}</button>`).join('');
+else $('start').firstElementChild.innerHTML = '<h1>🎬 Film studio</h1><p>This page is the developer\u2019s tool for filming Miles From Home. The game itself is here:</p><a href="/AppalachianTrail/" style="color:#ff7a5c;font-weight:600">Play Miles From Home</a>';
+$('trails')?.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && OWNER) open(b.dataset.t); });
+$('start').addEventListener('click', (e) => { const b = e.target.closest('[data-opt]'); if (!b) return; const k = b.dataset.opt; opt[k] = !opt[k]; ls.set('film-' + k, opt[k] ? '1' : '0'); paint(); });
+
+/* ---------- a film: time, the finger, captions, fades ---------- */
+let run = null; const notes = [], note = (...a) => { notes.push([Math.round(performance.now()), ...a]); if (notes.length > 400) notes.shift(); };
+class Stop extends Error {}
+const alive = () => { if (!run || run.stop) throw new Stop(); };
+const sleep = (ms) => new Promise((ok, no) => { const t0 = performance.now(), f = () => { if (!run || run.stop) return no(new Stop()); performance.now() - t0 >= ms ? ok() : requestAnimationFrame(f); }; if (!run || run.stop) return no(new Stop()); requestAnimationFrame(f); });      // always at least one picture, so a move is drawn step by step
+async function until(fn, most = 10000, least = 0) { const t0 = performance.now(); for (;;) { await sleep(60); const dt = performance.now() - t0; let v = false; try { v = fn(); } catch { /* the page is between two states */ } if (dt >= least && v) return true; if (dt > most) return false; } }
+const fade = async (k, ms = 450) => { veil.style.transitionDuration = ms + 'ms'; veil.style.opacity = k; await sleep(ms + 40); };
+let capT = 0;
+function capTop() { const h = innerHeight, land = innerWidth > h; let y = 0; for (const s of ['#visitBar', '#flyTag']) { const e = q(s); if (shown(e)) { const r = e.getBoundingClientRect(); if (r.bottom < h * 0.36) y = Math.max(y, r.bottom); } } return Math.round(Math.max(y + 12, h * (land ? 0.17 : 0.15))); }
+async function cap(title, sub = '', big = false) { alive(); if (!opt.cap) return; if (capEl.classList.contains('on')) { capEl.classList.remove('on'); await sleep(200); } capEl.classList.toggle('big', big); capEl.firstChild.textContent = title; capEl.lastChild.textContent = sub; capEl.lastChild.style.display = sub ? '' : 'none'; capEl.style.top = (big ? Math.round(innerHeight * 0.3) : capTop()) + 'px'; capEl.classList.add('on'); }
+const capOff = () => capEl.classList.remove('on');
+// the finger
+const fin = { x: innerWidth / 2, y: innerHeight * 0.75, on: false };
+const place = () => { dot.style.transform = `translate(${fin.x}px,${fin.y}px)`; };
+async function reach(x, y, ms) { alive(); const x0 = fin.x, y0 = fin.y, d = Math.hypot(x - x0, y - y0); ms ??= clamp(d * 1.1, 260, 620); if (opt.dot && !fin.on) { fin.on = true; fin.x = x0; fin.y = y0; place(); dot.classList.add('on'); } const t0 = performance.now(); for (;;) { const u = Math.min(1, (performance.now() - t0) / ms), e = ease(u); fin.x = lerp(x0, x, e); fin.y = lerp(y0, y, e); place(); if (u >= 1) break; await sleep(0); } }
+function press(on) { dot.classList.toggle('down', on); if (on && opt.dot) { ring.style.transform = `translate(${fin.x}px,${fin.y}px)`; ring.classList.remove('go'); void ring.offsetWidth; ring.classList.add('go'); } }
+const rest = () => { fin.on = false; dot.classList.remove('on', 'down'); };
+// what the finger does reaches the game as a touch would
+const live = new Set();
+function pe(type, x, y, target, id = 771) { const w = W(), d = D(); if (!w || !d) return; const t = target && target.isConnected ? target : d.elementFromPoint(x, y) || d.body; if (type === 'pointerdown') live.add(id); else if (type !== 'pointermove') live.delete(id);
+  t.dispatchEvent(new w.PointerEvent(type, { bubbles: true, cancelable: true, composed: true, view: w, pointerId: id, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, screenX: x, screenY: y, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, width: 22, height: 22, pressure: type === 'pointerup' ? 0 : 0.5 })); }
+const mid = (e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+async function tap(what, { hold = 130, after = 0 } = {}) { alive(); const e = typeof what === 'string' ? q(what) : what; if (!shown(e)) return false; const [x, y] = mid(e); await reach(x, y); press(true); await sleep(hold); if (e.isConnected) e.click(); press(false); if (after) await sleep(after); return true; }
+async function holdOn(sel, ms) { alive(); const e = q(sel); if (!shown(e)) return false; const [x, y] = mid(e); await reach(x, y); press(true); pe('pointerdown', x, y, e, 772); try { await sleep(ms); } finally { pe('pointerup', x, y, D()?.body, 772); press(false); } return true; }
+async function tapAt(x, y) { alive(); const v = q('#view'); await reach(x, y); press(true); pe('pointerdown', x, y, v, 773); await sleep(110); pe('pointerup', x, y, v, 773); press(false); }
+// the stick: where it rests; moves are in parts of its reach, right and up positive
+const stickAt = () => { const s = q('#stick'); if (s) { const r = s.getBoundingClientRect(); if (r.width > 2) return [r.left + r.width / 2, r.top + r.height / 2]; } return [innerWidth / 2, innerHeight - 130]; };
+const thumb = { on: false, x0: 0, y0: 0, x: 0, y: 0 }, REACH = 50;
+async function thumbDown() { alive(); if (thumb.on) return; const [x, y] = stickAt(); await reach(x, y); press(true); pe('pointerdown', x, y, q('#view'), 774); Object.assign(thumb, { on: true, x0: x, y0: y, x, y }); await sleep(90); }
+async function push(rx, ry, ms = 320) { alive(); if (!thumb.on) await thumbDown(); const x1 = thumb.x0 + rx * REACH, y1 = thumb.y0 - ry * REACH, xa = thumb.x, ya = thumb.y, t0 = performance.now(); for (;;) { const u = Math.min(1, (performance.now() - t0) / ms), e = ease(u); thumb.x = lerp(xa, x1, e); thumb.y = lerp(ya, y1, e); fin.x = thumb.x; fin.y = thumb.y; place(); pe('pointermove', thumb.x, thumb.y, D().body, 774); if (u >= 1) break; await sleep(0); } }
+function thumbUp() { if (!thumb.on) return; thumb.on = false; pe('pointerup', thumb.x, thumb.y, D()?.body, 774); press(false); }
+async function drag(x0, y0, x1, y1, ms) { alive(); const v = q('#view'); await reach(x0, y0); press(true); pe('pointerdown', x0, y0, v, 775); const t0 = performance.now(); try { for (;;) { const u = Math.min(1, (performance.now() - t0) / ms), e = ease(u); fin.x = lerp(x0, x1, e); fin.y = lerp(y0, y1, e); place(); pe('pointermove', fin.x, fin.y, v, 775); if (u >= 1) break; await sleep(0); } } finally { pe('pointerup', fin.x, fin.y, v, 775); press(false); } }
+
+/* ---------- what the film can see of the game ---------- */
+const NAMES = { eagle: 'bald eagle', golden: 'golden eagle', redtail: 'red-tailed hawk', peregrine: 'peregrine falcon', vulture: 'turkey vulture', barred: 'barred owl', greathorn: 'great horned owl', barnowl: 'barn owl', raven: 'raven', bluejay: 'blue jay', cardinal: 'cardinal' };
+const SMALL = /peregrine|barnowl|raven|bluejay|cardinal/, BIRDS = ['eagle', 'golden', 'redtail', 'peregrine', 'vulture', 'barred', 'greathorn', 'barnowl', 'raven', 'bluejay', 'cardinal'];
+function now() {       // with the handle: the flight itself; without it: what the screen says
+  const h = H(), tag = q('#flyTag'), txt = shown(tag) ? tag.textContent : '', ft = +(/([\d,]+) ft up/.exec(txt)?.[1] || '0').replace(/,/g, ''), mph = +(/(\d+) mph/.exec(txt)?.[1] || 0), away = +(/([\d.]+) mi from/.exec(txt)?.[1] || 0);
+  if (h) { const F = h.flight.F; return { mode: F.mode, alt: F.alt, mph, away, kind: h.S.visit?.beast || '', hover: !!F.hover, boost: !!F.boost, hike: h.mode() === 'hike' }; }
+  const bar = q('#beastBar'), up = !!bar?.querySelector('[data-fly=boost]'), perch = /on a branch/.test(txt), name = (shown(q('#visitBar')) ? q('#visitBar b')?.textContent || '' : '').toLowerCase();
+  return { mode: perch ? 'perch' : up ? 'fly' : 'ground', alt: ft / 3.28084, mph, away, kind: Object.keys(NAMES).find((k) => NAMES[k] === name) || '', hover: /Fly on/.test(q('#walk')?.textContent || ''), boost: !!bar?.querySelector('[data-fly=boost].on'), hike: shown(q('#walk')) };
+}
+const isBird = () => shown(q('#beastBar')) && !!q('#beastBar [data-fly]');
+function project(p) { const c = H().camera, v = c.matrixWorldInverse.elements, P = c.projectionMatrix.elements, x = v[0] * p.x + v[4] * p.y + v[8] * p.z + v[12], y = v[1] * p.x + v[5] * p.y + v[9] * p.z + v[13], z = v[2] * p.x + v[6] * p.y + v[10] * p.z + v[14];
+  const cw = P[3] * x + P[7] * y + P[11] * z + P[15]; if (cw < 0.5) return null; const r = q('#view').getBoundingClientRect(); return { x: r.left + ((P[0] * x + P[4] * y + P[8] * z + P[12]) / cw + 1) / 2 * r.width, y: r.top + (1 - (P[1] * x + P[5] * y + P[9] * z + P[13]) / cw) / 2 * r.height, d: cw }; }
+// a branch worth pointing at: sturdy, in front, clear of the buttons, near enough to see the landing
+function branch() { const h = H(); if (!h) return null; const F = h.flight.F, big = !SMALL.test(F.kind), v = q('#view'), w = innerWidth, hh = innerHeight; let best = null, bs = 1e9;
+  for (const p of h.world.perches(F.x, F.z, 70)) { if (p.top || p.r < (big ? 0.024 : 0.012) || p.y - h.probe.ground(p.x, p.z) < 3) continue; const d3 = Math.hypot(p.x - F.x, p.y - F.y, p.z - F.z); if (d3 < 8 || d3 > 60) continue; const s = project(p); if (!s || s.x < w * 0.14 || s.x > w * 0.86 || s.y < hh * 0.12 || s.y > hh * 0.74) continue; if (D().elementFromPoint(s.x, s.y) !== v) continue;
+    const sc = Math.abs(d3 - 24) * 1.2 + Math.abs(s.x - w / 2) / w * 40 + Math.abs(s.y - hh * 0.34) / hh * 50 - Math.min(0.1, p.r) * 120 + Math.abs(p.y - F.y) * 0.6; if (sc < bs) { bs = sc; best = { x: s.x, y: s.y, p }; } }
+  return best; }
+// the owner's sheet of animals, shown the way a supporter sees it: the game's own words and its own bird buttons
+function birdSheet() { const b = q('#beastBox'); if (!b) return; const h2 = b.querySelector('h2'); if (!h2 || !/^🐾/.test(h2.textContent)) return; const zoo = [...b.querySelectorAll('.zoo')].find((z) => z.querySelector('[data-z=eagle]')); if (!zoo) return;
+  h2.textContent = '🦅 Pick a bird'; const p = b.querySelector('p'); if (p) p.textContent = 'Your own hike waits until you change back. Players near you see the bird with your trail name.';
+  for (const z of zoo.querySelectorAll('button')) if (!BIRDS.includes(z.dataset.z)) z.style.display = 'none';
+  for (const e of [...b.children]) { if (e === h2 || e === p || e === zoo || e.classList.contains('choices') || e.matches('button')) continue; if (!e.querySelector?.('[data-close]') || e.tagName === 'H3') e.style.display = 'none'; } }
+async function pick(kind, via) { alive(); if (!await tap(via, { after: 250 })) return false; if (!await until(() => shown(q('#beastBox [data-z=' + kind + ']')), 3000)) { birdSheet(); if (!shown(q('#beastBox [data-z=' + kind + ']'))) return false; } birdSheet(); capOff(); await sleep(1600); const ok = await tap('#beastBox [data-z=' + kind + ']'); if (!ok) return false; await until(() => !shown(q('#beastBox')) && isBird(), 6000); return true; }
+let style = null;
+function dress(on) { const d = D(); if (!d) return; style?.remove(); style = null; if (!on) return; style = d.createElement('style'); style.textContent = '#toast,#ownerChip,#devBar,#devBtn,#lastBeast,#selfFly,#fps,#gavePill,#tour{visibility:hidden!important}'; d.head.append(style); }
+
+/* ---------- the bird fly-through ---------- */
+// every part can begin by itself: it first makes sure of the bird and of being in the air
+async function bird(kind, via) { if (now().kind === kind) return true; return pick(kind, via || (isBird() ? '#visitBar [data-h=zoo]' : '#birdGo')); }
+async function aloft() { if (now().mode === 'fly' || now().mode === 'land') return; if (now().mode === 'perch' || q('#beastBar [data-fly=up]')) { await tap('#beastBar [data-fly=up]'); rest(); await until(() => now().mode === 'fly', 4000); await sleep(2600); } }
+const BIRD_FILM = [
+  ['title', async () => { await cap('🦅 Fly as a bird', 'Miles From Home', true); await fade(0, 900); await sleep(1900); }],
+  ['pick', async () => { await cap('🦅 Pick a bird', 'Tap the bird button. There are 11 to choose from.'); if (!await pick('eagle', '#birdGo')) throw Error('the 🦅 button is not there. Birds are for supporters and for you.'); await sleep(1600); }],
+  ['takeoff', async () => { await bird('eagle'); await cap('🪽 Take off', 'Tap the wing and up you go'); await tap('#beastBar [data-fly=up]'); rest(); await until(() => now().mode === 'fly', 4000); await sleep(3400); }],
+  ['steer', async () => { await bird('eagle'); await aloft(); await cap('👍 One thumb steers', 'Slide left or right and the bird leans into the turn'); await thumbDown(); await push(0.95, 0); await sleep(1900); await push(-0.95, 0, 520); await sleep(2300); await push(0, 0); await sleep(500); }],
+  ['climb', async () => { await aloft(); await cap('↕️ Up to climb, down to dive', 'Let go and it flies straight and level by itself'); await push(0, 1); await sleep(2700); await push(0, -0.85, 420); await sleep(1300); await push(0, 0, 250); thumbUp(); rest(); await sleep(1700); }],
+  ['boost', async () => { await aloft(); await cap('⚡ Hold for speed', 'Or tap it once to keep it on'); await holdOn('#beastBar [data-fly=boost]', 3600); rest(); await sleep(900); }],
+  ['dive', async () => { await cap('🐾 Change birds any time', 'Each one flies its own way'); if (!await bird('peregrine')) return; await sleep(700); await aloft();
+    await cap('💨 The big dive', 'Climb high, then hold the stick all the way down'); if (!now().boost) await tap('#beastBar [data-fly=boost]'); await thumbDown(); await push(0, 1); await until(() => now().alt > 250, 9000, 3000);
+    let top = 0; await push(0, -1, 380); await until(() => { top = Math.max(top, now().mph); return now().alt < 100; }, 8000, 1800); note('dive', top + ' mph'); await push(0, 0.62, 300); await until(() => { const F = H()?.flight.F; return F ? F.vy > -2 : false; }, 2600, 700); await push(0, 0, 300); thumbUp();       // out of it gently: the speed stays, the height does not come back
+    if (now().boost) await tap('#beastBar [data-fly=boost]'); rest(); await sleep(800); }],
+  ['hover', async () => { await aloft(); await cap('⏸ Hover', 'Stay in one place in the air. Drag to look around.'); await tap('#walk'); rest(); await sleep(1100);
+    { const x = innerWidth * 0.5, y = innerHeight * 0.36, k = Math.min(170, innerWidth * 0.28); await drag(x, y, x - k, y + 8, 1500); await sleep(350); await drag(x - k, y + 8, x + k * 0.55, y - 4, 2000); rest(); await sleep(700); }
+    if (now().hover) await tap('#walk'); rest(); await sleep(1200); }],
+  ['tree', async () => { await cap('🐾 A bird for the woods', 'Owls turn tightly between the trees'); await bird('greathorn'); await sleep(600); await aloft();
+    await cap('🌿 Land in a tree', 'Tap any branch you can see and you fly to it');
+    if (now().alt > 21) { await thumbDown(); if (now().alt > 50) { await push(0, -1); await until(() => now().alt < 46, 8000); } await push(0, -0.6); await until(() => now().alt < 19, 6000); await push(0, 0, 250); thumbUp(); rest(); }
+    let landed = false;
+    if (H()) for (let n = 0; n < 3 && !landed && now().mode === 'fly'; n++) { let b = null; await until(() => (b = branch()), 5000, n ? 0 : 500); if (!b) { note('no branch in sight'); break; } b = branch() || b; note('branch', Math.round(b.x) + ',' + Math.round(b.y) + ' r' + b.p.r.toFixed(3)); await tapAt(b.x, b.y); rest(); if (await until(() => now().mode !== 'fly', 700)) landed = await until(() => now().mode === 'perch', 11000); else note('the tap found no branch'); }
+    if (!landed && now().mode === 'fly') { note('the 🌿 button instead'); await tap('#beastBar [data-fly=branch]'); rest(); landed = await until(() => now().mode === 'perch', 11000); }
+    if (!landed) return note('no landing');
+    await sleep(1500); await cap('🔊 Call out', 'Every bird has its own voice'); await tap('#beastBar [data-act="0"]'); rest(); await sleep(2300);
+    await cap('🪽 Off again', '🌿 finds the nearest branch for you'); await tap('#beastBar [data-fly=up]'); await until(() => now().mode === 'fly', 4000); await sleep(2600);
+    if (await tap('#beastBar [data-fly=branch]')) { rest(); await until(() => now().mode === 'perch', 11000); await sleep(1500); } }],
+  ['far', async () => { await fade(1); capOff(); await pickQuiet('golden'); if (now().mode !== 'fly') { q('#beastBar [data-fly=up]')?.click(); await until(() => now().mode === 'fly', 4000); }
+    if (H()) { try { await away(1300); } catch (e) { if (e instanceof Stop) throw e; note('far', String(e)); } }
+    await sleep(600); await cap('🗺️ Fly as far as you like', 'The whole map is yours. Your hike waits where you left it.'); await fade(0, 700);
+    if (!now().boost) await tap('#beastBar [data-fly=boost]'); rest(); await sleep(1600); await thumbDown(); await push(0.7, -0.3); await sleep(2100); await push(-0.6, -0.3, 500); await sleep(2300); await push(0, 0, 300); thumbUp(); rest(); await sleep(1800); }],
+  ['home', async () => { await aloft(); await cap('↩ Trail', 'One tap and the bird flies back to the path'); if (now().boost) q('#beastBar [data-fly=boost]')?.click(); await tap('#stBack'); rest(); await sleep(3600);
+    if (now().mode !== 'ground') { await cap('⤵️ Land anywhere', 'Down on the ground, in the wild or on the trail'); await tap('#beastBar [data-fly=ground]'); rest(); await until(() => now().mode === 'ground', 14000); } await sleep(1400);
+    await cap('↩ Me', 'You are your hiker again, right where you left off'); await tap('#visitBar [data-h=home]'); rest(); await sleep(350); await fade(1, 350); await until(() => !isBird(), 5000); await sleep(1300); await fade(0, 600); await sleep(1800); }],
+  ['end', async () => { await cap('🦅 11 birds to fly', 'A thank-you for everyone who supports the game 💛', true); await sleep(3800); capOff(); await fade(1, 900); await sleep(500); }]
+];
+async function play(parts, from, X) { let on = !from; for (const [name, fn] of parts) { if (!on && name === from) on = true; if (!on) continue; alive(); note('part', name); await fn(X); } }
+const birds = async (from) => { if (from && from !== 'title') await fade(0, 500); await play(BIRD_FILM, from); };
+/* ---------- the trailer walkthrough ---------- */
+// Runs in the sandbox (see frozen): the hike is moved about freely, and afterwards the game starts again exactly as it was.
+const TR = { byId: () => TRAILS[trail] || TRAILS.at };
+const closeGame = () => { const d = D(); if (!d) return; const b = d.createElement('i'); b.setAttribute('data-close', ''); b.style.display = 'none'; d.body.append(b); b.click(); b.remove(); };
+// whatever stops the hiker on the way (a shelter, a stranger, a road) is waved through: the film has its own plans
+const calm = () => { try { if (shown(q('#arrive'))) q('#arrive [data-act=pass]')?.click(); if (shown(q('#camp'))) q('#campGo')?.click(); const e = q('#event'); if (shown(e)) [...e.querySelectorAll('button')].pop()?.click(); } catch { /* between two pictures */ } };
+let guard = 0; const guarded = (on) => { cancelAnimationFrame(guard); guard = 0; if (!on) return; const f = () => { if (!run || run.stop) return; if (!run.own) calm(); guard = requestAnimationFrame(f); }; guard = requestAnimationFrame(f); };
+// the day of the year, the hour by the sun (r sunrise, n noon, s sunset, + hours) and the weather, at a mile
+function mood(h, md, hr) { const S = h.S, [m, d] = md.split('-').map(Number), [y, m0, d1] = (S.start || '2027-05-05').split('-').map(Number), d0 = Math.round((h.trail.date() - Date.UTC(y, m0 - 1, d1, 12)) / 864e5); S.start = new Date(Date.UTC(y, m - 1, d - d0, 12)).toISOString().slice(0, 10); const sun = h.trail.sun(), k = /^([rsn])([+-][\d.]+)?$/.exec(hr); return ((k[1] === 'r' ? sun.rise : k[1] === 's' ? sun.set : (sun.rise + sun.set) / 2) + (+k[2] || 0) + 24) % 24; }
+// the hiker again, behind black, if the film was a bird
+async function me() { if (!isBird()) return; await fade(1, 350); capOff(); rest(); if (now().boost) q('#beastBar [data-fly=boost]')?.click(); q('#visitBar [data-h=home]')?.click(); await until(() => !isBird(), 5000); await sleep(700); }
+async function goTo(mi, md, hr, wx, yaw = 0, pitch = 0) { const h = H(); if (+veil.style.opacity < 1) await fade(1, 350); capOff(); rest(); calm(); closeGame(); h.walk(false); h.S.mode = 'peaceful'; mi = clamp(mi, 0.05, h.D.META.total - 0.05);
+  h.at(mi, { hour: 12, weather: wx }); const hour = mood(h, md, hr); Object.assign(h.S, { pee: Math.min(h.S.pee || 0, 14), poo: Math.min(h.S.poo || 0, 9), gutP: 0, gutB: 0, needT: null, energy: 100 });      // the jumps through the calendar are not hours on the trail
+  h.at(mi, { hour, weather: wx, yaw, pitch }); await sleep(400); await until(() => !h.LAND || h.LAND.ready(h.S.s), 6000); await sleep(1500); calm(); }
+const TOUR_FILM = [
+  ['title', async (X) => { await goTo(X.A.m, '05-22', 'r+0.55', 'clear', 2.75, 0.06); H().walk(true); await cap('Miles From Home', X.name + ', mile by real mile', true); await fade(0, 900); await sleep(4300); }],
+  ['walk', async (X) => { await goTo(X.B.m, '06-12', 'n-1.2', 'clear'); await fade(0, 500); await cap('▶ Walk', 'One tap, and the trail unfolds ahead of you'); await sleep(500); await tap('#walk'); rest(); await sleep(4600); }],
+  ['stick', async () => { await cap('🕹️ Or go your own way', 'The stick leads you anywhere, at a walk or at a run'); await thumbDown(); await push(0.45, 0.6, 350); await sleep(2300); await push(-0.5, 1.9, 450); await sleep(2600); await push(0, 0, 250); thumbUp(); rest(); await sleep(300); }],
+  ['look', async () => { await cap('👀 Look around', 'Drag to turn the view. Pinch to come closer.'); const x = innerWidth * 0.5, y = innerHeight * 0.38, k = Math.min(190, innerWidth * 0.3); await drag(x, y, x - k, y + 6, 1500); await sleep(300); await drag(x - k, y + 6, x + k * 0.6, y - 10, 2100); rest(); await sleep(500); }],
+  ['places', async (X) => { const P = [[X.C, '05-28', 'r+0.8', 'clear', 2.6], [X.D, '07-08', 's-1.1', 'clear', -0.75], [X.E, '06-18', 'n+1.5', 'clear', 3.05]]; let n = 0;
+    for (const [l, md, hr, wx, yaw] of P) { await goTo(l.m, md, hr, wx, yaw, 0.05); H().walk(true); await cap(l.n, n++ ? 'Mile ' + l.m.toLocaleString(undefined, { maximumFractionDigits: 1 }) : 'Real places, at their real miles and heights'); await fade(0, 500); await sleep(4200); } }],
+  ['weather', async (X) => { const P = [[X.D, '07-20', 'n+2.5', 'rain', 0.5, '🌧️ Real weather', 'Rain, fog and thunder come and go'], [X.B, '07-04', 's+1.5', 'clear', 0.4, '🌙 Day and night', 'Walk on by headlamp, or make camp']];
+    for (const [l, md, hr, wx, yaw, t, u] of P) { await goTo(l.m, md, hr, wx, yaw, 0.04); H().walk(true); await cap(t, u); await fade(0, 500); await sleep(4200); } }],
+  ['shelter', async (X) => { const h = H(), sh = X.sh; if (!sh) return; await goTo(sh.m - 0.03 * X.dir, '06-24', 's-0.5', 'clear', 0.5); run.own = true; delete h.S.done[sh.m]; h.walk(true); await cap('🛖 Real shelters', sh.n + ', mile ' + sh.m.toFixed(1)); await fade(0, 500);
+    if (!await until(() => shown(q('#arrive')), 13000, 2500)) { try { if (h.shelter) h.arrive(); } catch { /* not here */ } await until(() => shown(q('#arrive')), 2000); }
+    if (!shown(q('#arrive'))) { run.own = false; return note('no shelter panel'); } await sleep(2600);
+    if (await tap('#arrive [data-act=fire]')) { rest(); await cap('🔥 Sit by the fire', 'Trade stories with the hikers you meet'); await sleep(5200); capOff(); await tap('#campGo'); rest(); await sleep(600); } run.own = false; }],
+  ['pack', async (X) => { await goTo(X.B.m + 0.4, '06-14', 'n-0.5', 'clear', 0.3); await fade(0, 500); await cap('🎒 Your pack', 'Every item has a weight, and you carry it all'); await tap('#packBtn'); rest(); capOff(); await sleep(3400); closeGame(); await sleep(500);
+    await cap('🗺️ The whole trail', 'Where you are, what is ahead, how far you have come'); await tap('#statsBtn'); rest(); capOff(); await sleep(3400); closeGame(); await sleep(500); }],
+  ['bird', async () => { if (!shown(q('#birdGo'))) return; await cap('🦅 And you can fly', 'Eleven birds, a thank-you for supporters'); if (!await pick('eagle', '#birdGo')) return; await sleep(900); await tap('#beastBar [data-fly=up]'); rest(); await until(() => now().mode === 'fly', 4000); await sleep(2200); await thumbDown(); await push(0.8, 0.5); await sleep(2000); await push(-0.5, 0.8, 500); await sleep(2000); await push(0, 0); thumbUp(); rest(); await sleep(700); }],
+  ['seasons', async (X) => { await me(); const P = [[X.C, '10-16', 's-1.6', 'clear', 2.7, '🍂 Every season', 'Spring green, autumn gold'], [X.E, '01-18', 'n+0.8', 'snow', -0.6, '❄️ And winter', 'Snow on the ridge, breath in the air']];
+    for (const [l, md, hr, wx, yaw, t, u] of P) { await goTo(l.m, md, hr, wx, yaw, 0.04); H().walk(true); await cap(t, u); await fade(0, 500); await sleep(4200); } }],
+  ['end', async (X) => { await me(); await goTo(X.Z.m, '01-24', 's-0.9', 'clear', 3.0, 0.08); H().walk(true); await cap('Miles From Home', 'Free, in your browser', true); await fade(0, 900); await sleep(5200); capOff(); await fade(1, 1000); await sleep(400); }]
+];
+async function tour(from) { const h = H(); if (!h?.at || !h.D?.META) throw Error('this film needs a game it can see into. Reload the page; if that does not help, the game has changed and the film needs an update.');
+  const M = h.D.META, L = M.landmarks.map(([m, n]) => ({ m, n })).filter((l) => l.m > 0.5 && l.m < M.total - 0.5), at = (f) => L[Math.min(L.length - 1, Math.floor(L.length * f))], s0 = h.S.s;
+  h.S.mode = 'peaceful'; for (const x of M.shelters || []) h.S.done[x.m] = 1;      // no shelter stops the film, except the one it visits
+  guarded(true); h.walk(true); await sleep(700); const dir = h.S.s >= s0 ? 1 : -1; h.walk(false);      // which way this hike goes
+  const C = at(0.38), sh = (M.shelters || []).filter((x) => !x.off && Math.abs(x.m - C.m) > 1).sort((a, b) => Math.abs(a.m - C.m) - Math.abs(b.m - C.m))[0];
+  const last = M.landmarks[M.landmarks.length - 1], X = { name: TR.byId()[1], dir, A: at(0.22), B: at(0.08), C, D: at(0.55), E: at(0.8), Z: { m: Math.min(last[0], M.total - 0.12), n: last[1] }, sh }; note('tour', JSON.stringify({ dir, A: X.A.n, B: X.B.n, C: X.C.n, D: X.D.n, E: X.E.n, Z: X.Z.n, sh: sh?.n }));
+  await play(TOUR_FILM, from, X); }
+
+// a bird chosen behind the black, without the sheet
+async function pickQuiet(kind) { const via = q('#visitBar [data-h=zoo]') || q('#birdGo'); if (!via) return; via.click(); await until(() => !!q('#beastBox [data-z=' + kind + ']'), 3000); q('#beastBox [data-z=' + kind + ']')?.click(); await until(() => !shown(q('#beastBox')) && isBird(), 6000); await sleep(400); }
+// away from the trail, behind the black: the bird is set down where a longer flight would have brought it, and the land is given time to come.
+// Not farther than the woods are mapped in full (1.4 km): beyond that the land is the picture from the air, and it shows
+async function away(m) { const h = H(), F = h.flight.F, G = h.D; let best = null;
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, x = F.x + Math.sin(a) * m, z = F.z + Math.cos(a) * m, g = h.probe.ground(x, z); if (!Number.isFinite(g)) continue; let d = 0; try { d = G.nearestS(G.latOf(z), G.lonOf(x))[1]; } catch { continue; } if (!best || d > best.d) best = { x, z, g, d, a }; }      // the way that leads farthest from every bend of the trail
+  if (!best || best.d < 500) { note('far', 'no place far enough'); return false; } note('far', Math.round(best.d) + ' m from the trail');
+  F.x = best.x; F.z = best.z; F.y = best.g + 48; F.yaw = best.a + Math.PI; F.hover = false; F.home = false;
+  await sleep(1200); for (let i = 0; i < 40; i++) { const g = h.probe.ground(F.x, F.z); if (F.y < g + 30 || F.y > g + 70) F.y = g + 48; F.rise = 0; await sleep(150); } await sleep(2500); return true; }
+
+/* ---------- starting and ending ---------- */
+const FILMS = { birds: { run: birds, mask: [['trails-last-bird', null], ['trails-fly-tour', '1']] }, tour: { run: tour, sandbox: true, mask: [['trails-last-bird', null], ['trails-fly-tour', '1']] } };
+const say = (t) => { $('say').textContent = t || ''; };
+function ready() { try { const w = W(); if (!w || !w.__booted) return 'Get on the trail first: Continue hiking, then 🎬.'; if (!shown(q('#walk'))) return 'Close what is open in the game first, then 🎬.'; if (H() && H().mode() !== 'hike') return 'Finish what you are doing on the trail first.'; return ''; } catch { return 'The game is still loading.'; } }
+let lock = null;
+async function start(name, from) {
+  if (run) return; const no = ready(); if (no) return say(no); const film = FILMS[name]; say(''); document.body.classList.remove('menu'); run = { name, stop: false }; document.body.classList.add('rolling');
+  veil.style.transitionDuration = '0ms'; veil.style.opacity = 1; try { lock = await navigator.wakeLock?.request('screen'); } catch { lock = null; }
+  const LAST = ['trails-last-bird', 'trails-last-animal'], was = LAST.map((k) => ls.get(k)); let err = null;      // which bird the 🦅 button remembers is put back afterwards
+  try {
+    if (film.sandbox) frozen = new Map(); for (const [k, v] of film.mask) mask.set(k, v); dress(true);
+    if (isBird()) { q('#visitBar [data-h=home]')?.click(); await until(() => !isBird(), 5000); }       // begin as the hiker
+    if (/Stop/.test(q('#walk')?.textContent || '')) q('#walk').click();
+    await sleep(1300); await film.run(from);
+  } catch (e) { if (!(e instanceof Stop)) { err = e; console.error(e); } }
+  // whatever happened: fingers up, the hiker back, the game as it was
+  const ended = run; run = null; thumb.on = false; for (const id of [...live]) { try { pe('pointerup', fin.x, fin.y, D()?.body, id); } catch { /* gone */ } } rest(); capOff();
+  veil.style.transitionDuration = '250ms'; veil.style.opacity = 1; await new Promise((r) => setTimeout(r, 300));
+  if (frozen) { capEl.classList.remove('big'); capEl.firstChild.textContent = 'Putting your game back as it was'; capEl.lastChild.textContent = 'Nothing in the film was kept'; capEl.lastChild.style.display = ''; capEl.style.top = Math.round(innerHeight * 0.4) + 'px'; capEl.classList.add('on');
+    const url = fr.src; await new Promise((r) => { fr.addEventListener('load', r, { once: true }); fr.src = 'about:blank'; setTimeout(r, 1500); }); frozen = null; mask.clear(); await new Promise((r) => { fr.addEventListener('load', r, { once: true }); fr.src = url; setTimeout(r, 30000); }); capEl.classList.remove('on'); }
+  else { try { if (isBird()) { if (now().boost) q('#beastBar [data-fly=boost]')?.click(); q('#visitBar [data-h=home]')?.click(); } } catch { /* the game went elsewhere */ } LAST.forEach((k, i) => { try { was[i] === null ? localStorage.removeItem(k) : localStorage.setItem(k, was[i]); } catch { /* private window */ } }); }
+  mask.clear(); dress(false); try { lock?.release?.(); } catch { /* */ } lock = null;
+  await new Promise((r) => setTimeout(r, 900)); veil.style.transitionDuration = '500ms'; veil.style.opacity = 0; document.body.classList.remove('rolling');
+  if (err) { document.body.classList.add('menu'); say('The film stopped: ' + (err.message || err)); }
+  window.__studio.last = { name: ended?.name, err: err ? String(err.message || err) : '', stopped: !!ended?.stop };
+}
+function stop() { if (run) run.stop = true; }
+let tapT = 0;
+$('block').addEventListener('pointerdown', (e) => { e.preventDefault(); const n = performance.now(); if (n - tapT < 420) stop(); tapT = n; });
+addEventListener('keydown', (e) => { if (e.code === 'Escape') stop(); });
+function paint() { for (const b of document.querySelectorAll('[data-opt]')) b.classList.toggle('on', opt[b.dataset.opt]); }
+paint();
+$('clap').onclick = () => { say(ready()); paint(); document.body.classList.add('menu'); };
+$('menu').onclick = (e) => { const b = e.target.closest('button'); if (!b) { if (e.target === $('menu')) document.body.classList.remove('menu'); return; }
+  if (b.dataset.film) return start(b.dataset.film); if (b.dataset.opt) { const k = b.dataset.opt; opt[k] = !opt[k]; ls.set('film-' + k, opt[k] ? '1' : '0'); return paint(); }
+  if (b.dataset.do === 'close') document.body.classList.remove('menu'); else if (b.dataset.do === 'trail') { document.body.classList.remove('menu'); document.body.classList.add('start'); } else if (b.dataset.do === 'full') full(!document.fullscreenElement); };
+window.__studio = { start, stop, open, now, branch, away, notes, get run() { return run; }, last: null, opt };
+</script>
+</body>
+</html>

@@ -107,7 +107,12 @@ export class BornPerson extends Person {
     this.height = Char.H; this.fitGear(); this.update(0, {});
   }
   update(dt, st = {}) {
-    super.update(dt, st); if (now !== this || this.lent) return; wear(this, dt, st); st.dt = dt; this.carry(st);
+    super.update(dt, st); if (now !== this || this.lent) return; this.jig(dt, st); wear(this, dt, st); st.dt = dt; this.carry(st);
+  }
+  // dancing (dance.js): the poses of the club at home, over the body that stands here
+  jig(dt, st) {
+    const k = this.dk = (this.dk || 0) + ((st.dance ? 1 : 0) - (this.dk || 0)) * Math.min(1, dt * 5); if (st.dance) this.dm = st.dance; if (k < 0.01 || !this.dm) return;
+    const { Act, Club } = A, [a, b, f] = Club.frame(this.dm, st.beat || 0), under = st.over; Act.set(a, b, f, 15); st.over = (M) => { under?.(M); const w = Act.w; Act.w = k; Act.wear(M, dt); Act.w = w; };
   }
   // How a part of this body has moved since it stood still, in the hiker's own space (metres, his ground). Everything carried goes by this, never by the
   // hidden hiker's bones: the body you see rises and sinks a little differently with each step to keep its feet on the ground.

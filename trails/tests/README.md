@@ -35,3 +35,4 @@ Python with playwright and Chrome (software rendering, slow: one trail start tak
 - `roadfit.js` (in the browser, best on the owner's Steam Deck): do the roads at a mile fit the ground and each other. Used: at 119.62, 164.83, 166.3, 484.61, 484.82 and random places on pct and cdt.
 - `weight.mjs` body weight over weeks of hiking, in numbers (no browser): busy days level or lighter, lazy days heavier.
 - `six.py` pictures of the bug net, sharing, tent, cooking, spoon and snow from the live build (`python3 six.py net,share,tent,cook,spoon,snow`).
+- `partners.js` a hiking partner faces the way he walks, also when you wander with the stick (console, `?test`).

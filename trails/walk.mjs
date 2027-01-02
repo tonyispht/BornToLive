@@ -183,7 +183,7 @@ export const walk = (swap) => ({
     t = swap(t, "canGo: () => !camp && !S.fest && (!roam || birdNow()) && (mode", "canGo: () => !camp && !S.fest && !fall && !rescue && !bath && !townWalk && (mode");
     t = swap(t, /if \(!beastNow\(\) && !watchNow\(\) && !roam\) \{/g, 'if (!beastNow() && !watchNow() && nearPath()) {');
     // people and animals are there beside the path too, however you walk
-    t = swap(t, "(mode === 'hike' || mode === 'event') && !roam && !fall", "(mode === 'hike' || mode === 'event') && nearPath() && !fall");
+    t = swap(t, "(mode === 'hike' || mode === 'event') && !roam && !fall", "(mode === 'hike' || mode === 'event') && (nearPath() || roam.free && (roam.d ?? 99) < 45) && !fall");
     t = swap(t, "started && mode === 'hike' && !roam && !trailerOn", "started && mode === 'hike' && nearPath() && !trailerOn");
     // keys: W A S D walk where you look, Space is the auto walk
     t = swap(t, "(e.code === 'KeyW' || e.code === 'Space' || e.code === 'ArrowUp') && !e.repeat", "(e.code === 'Space' || !keysWalk() && !flight.air && (e.code === 'KeyW' || e.code === 'ArrowUp')) && !e.repeat"); t = swap(t, "(e.code === 'KeyS' || e.code === 'ArrowDown') && !e.repeat", "(e.code === 'KeyX' || !keysWalk() && !flight.air && (e.code === 'KeyS' || e.code === 'ArrowDown')) && !e.repeat");

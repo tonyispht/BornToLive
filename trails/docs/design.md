@@ -241,3 +241,5 @@ At a camp of your own `tucked()` is true from the night card until morning (not 
 - **Graphics lost (2027-01-01, AT-49):** `src/lost.js` stops, saves, says so; the next start is one level lower for a week (`trails-gfx-lost`). Listeners on window and document do not survive the start of a hike (early.js): use `<html>`.
 - **Water you can stand in, you can drink (2027-01-01, PCT-13):** lakes and ponds that only the map knows gave 💦 but no 💧. `pond()` in main.js of AT, PCT and CDT (not Florida: salt water).
 - **Towns at a bridge (2027-01-01, PCT-14):** the stop and its road move to the nearer end (`offBridge` in trailui.js of PCT and CDT: Belden, Lake Arrowhead, Banning, Butte, Many Glacier). In the middle of the Belden bridge the road ran down into the river.
+
+- **The clock of a Peaceful Walk (2027-01-01, PCT-15):** standing still, a day takes the chosen minutes (24 by default), also at 4x; 10 seconds in a menu cost 40 game minutes before. `clockHeld()` in main.js holds it while a menu, panel or the loading page is open. A Real Hike keeps its real-time clock.

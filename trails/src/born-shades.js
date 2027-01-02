@@ -3,7 +3,7 @@
 // Asked once per sunrise and once per sunset. The choice (ask, by themselves, all day, never) is kept in `mfh-shades`, apart from hikes and characters: neither ever learns of them.
 const KEY = 'mfh-shades', MODES = ['ask', 'auto', 'on', 'off'], PAIR = 'Shades', STAYS = 20, H = globalThis.__btl, { Char, Stage, S: C } = H.app;
 const get = () => { try { const v = localStorage.getItem(KEY); return MODES.includes(v) ? v : 'ask'; } catch { return 'ask'; } };
-const CSS = `#shadeAsk{position:fixed;left:max(10px,env(safe-area-inset-left));top:calc(204px + env(safe-area-inset-top));z-index:5;box-sizing:border-box;width:min(232px,62vw);padding:9px 10px 10px;border-radius:14px;background:rgba(20,22,24,.86);border:1px solid rgba(255,196,110,.4);color:#fff;font:600 14px/1.3 Figtree,system-ui,sans-serif;pointer-events:auto;animation:shIn .35s}@keyframes shIn{from{opacity:0;transform:translateX(-10px)}}
+export const CARD = `#shadeAsk{position:fixed;left:max(10px,env(safe-area-inset-left));top:calc(204px + env(safe-area-inset-top));z-index:5;box-sizing:border-box;width:min(232px,62vw);padding:9px 10px 10px;border-radius:14px;background:rgba(20,22,24,.86);border:1px solid rgba(255,196,110,.4);color:#fff;font:600 14px/1.3 Figtree,system-ui,sans-serif;pointer-events:auto;animation:shIn .35s}@keyframes shIn{from{opacity:0;transform:translateX(-10px)}}
 #shadeAsk p{margin:0 0 8px}#shadeAsk div{display:flex;gap:7px}#shadeAsk button{flex:1;min-height:44px;padding:0 6px;border-radius:12px;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;font:600 14px Figtree,system-ui,sans-serif}#shadeAsk small{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:6px;background:#0003;font:700 11px Figtree,system-ui,sans-serif}#shadeAsk .yes{border:0;background:#ff7a5c;color:#2a120b}
 @media (orientation:portrait){#shadeAsk{top:27%}}@media (orientation:landscape) and (max-height:520px){#shadeAsk{left:auto;right:calc(64px + env(safe-area-inset-right));top:calc(60px + env(safe-area-inset-top))}}
 body.cmpOn #shadeAsk{margin-top:38px}body:has(.modal:not(.hidden)) #shadeAsk,body.clean #shadeAsk,body.uiedit #shadeAsk,body.catview #shadeAsk{display:none}body.shading #toast{translate:0 var(--shade)}`;
@@ -14,7 +14,7 @@ const bare = () => !/^(Knight helm|Hood|Motocross helmet|Balaclava|Luchador mask
 
 // X: after (the menu row it comes below), sun (the sun's direction), sky() → { night, rain, fog, rise, set }, day() → a name for this morning or evening, toast, join(material)
 export function makeShades(X) {
-  const css = document.createElement('style'); css.textContent = CSS; document.head.append(css);
+  const css = document.createElement('style'); css.textContent = CARD; document.head.append(css);
   const row = document.createElement('div'); row.className = 'opt'; row.innerHTML = '<span>Sunglasses</span><select id="shadeSel"><option value="ask">Ask when the sun is low</option><option value="auto">On by themselves in low sun</option><option value="on">On all day</option><option value="off">Never</option></select>'; X.after?.closest('.opt')?.after(row);
   const sel = row.querySelector('select'); let mode = get(), worn = false, yes = '', said = '', seen = 0, gone = 0, left = 0, card = null, tint = 0, due = 0, low = false;
   sel.value = mode; sel.onchange = () => { mode = sel.value; try { localStorage.setItem(KEY, mode); } catch { /* private window: until the page closes */ } shut(); said = yes = ''; seen = gone = 0; if (mode === 'off') put(false); };

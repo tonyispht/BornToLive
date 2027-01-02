@@ -8,6 +8,7 @@ import { ATM, atmo } from '@at/sky.js';
 import { Fall } from './born-fall.js';
 import { Rain } from './born-rain.js';
 import { Brolly } from './born-brolly.js';
+import { HeadNet } from './born-net.js';
 
 const H = globalThis.__btl, A = H.app, { Idle, Move, Char, Stage, Human, Poses, S } = A;
 const Q4 = THREE.Quaternion, V3 = THREE.Vector3, M4 = THREE.Matrix4, SIDES = ['L', 'R'], ONE = new Q4(), m2 = new M4(), UP = new V3(0, 1, 0);
@@ -127,7 +128,7 @@ export class BornPerson extends Person {
     if (p && p.parent === this.bones.spine3) { const b = this.hangOn(p, 'spine3', 0, p.position), w = off ? F.flat * F.flat * (3 - 2 * F.flat) : 0; if (w > 0) { p.matrix.decompose(T, pq, D); T.lerp(ax.set(0.72, this.footY + 0.04, -0.35), w); pq.slerp(qq.setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0.35)), w); p.matrix.compose(T, pq, D); } this.settle(p, b); }
     else if (p && p.parent === this.bones.hips) this.settle(p, this.hangOn(p, 'hips', 31, p.position));
     if (this.lampOn) this.settle(this.lampOn, this.hangOn(this.lampOn, 'head', 2, this.lampOn.position));
-    this.buckle(); (this.rainwear ??= new Rain(this)).step(st.dt || 0, st); const u = (this.brolly ??= new Brolly(this)); u.step(st.dt || 0, st);
+    this.buckle(); (this.rainwear ??= new Rain(this)).step(st.dt || 0, st); (this.net ??= new HeadNet(this)).step(); const u = (this.brolly ??= new Brolly(this)); u.step(st.dt || 0, st);
     // the hand that holds the umbrella has no pole
     { const h = u.a > 0.05 && u.last; if (this.poles && h !== this.noPole) { for (const [i, q] of SIDES.entries()) if (q === h || q === this.noPole) this.poles.meshes[i].visible = q !== h && !this.stowed; this.noPole = h; } else if (h && this.poles) this.poles.meshes[SIDES.indexOf(h)].visible = false; }
     if (!off && !(st.sit || st.squat || st.swim || st.selfie)) this.grip();

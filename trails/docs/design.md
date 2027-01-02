@@ -243,3 +243,11 @@ At a camp of your own `tucked()` is true from the night card until morning (not 
 - **Towns at a bridge (2027-01-01, PCT-14):** the stop and its road move to the nearer end (`offBridge` in trailui.js of PCT and CDT: Belden, Lake Arrowhead, Banning, Butte, Many Glacier). In the middle of the Belden bridge the road ran down into the river.
 
 - **The clock of a Peaceful Walk (2027-01-01, PCT-15):** standing still, a day takes the chosen minutes (24 by default), also at 4x; 10 seconds in a menu cost 40 game minutes before. `clockHeld()` in main.js holds it while a menu, panel or the loading page is open. A Real Hike keeps its real-time clock.
+
+- **Six wishes from players (2027-01-01; owner: "do them all, I like them all"):**
+  - AT-56 yellow spot in the snow: `yellowSnow()` in main.js, where there is snow on the ground (`uSnow` 0.3 and up). It is one of the `bathMarks`.
+  - AT-43 drying the tent: an hour at a time, from 🎒 or at 🥪; `airing.js` hangs it on a line between the poles beside your seat.
+  - AT-39 cook or cold soak: `S.soak`, switched at the top of every meal list (`soakRow`). Soaked = no fuel, 12 minutes at most, 80% of the lift of a hot meal. Without a stove you always soak; out of fuel or with wet sticks it was not planned and takes longer, as before.
+  - AT-38 bug net: `born-net.js`, only for hikers who carry the head net. The card comes once a day while the bugs are out (`S.buggy`); "Put on" = by itself from then on, "Not now" = three days of peace; 🎒 at any time. Over a hat with a brim, otherwise a plain hat comes with it. Listeners and card as the sunglasses (`CARD` in born-shades.js). `mfh-net` belongs to the device. How bugs work is unchanged.
+  - AT-47 sharing with a partner: `share()` in moments.js. Food goes both ways (`owe`, on the partner). `S.split` = who carries half the shelter or the stove and pot; `splitLb` works it out from the gear you own now and counts only while that partner is with you. Everything comes back when you part.
+  - AT-37 The Spoon Man (`spoonman.js`, A.T. only, miles 1066 to 1104): a real person. Only published facts, no quotes, no selfie (he hides his face from cameras), name never in news or ad pictures. He has not been asked yet: if he says no, take `spoonNext` out. `S.spoon` hangs the spoon on the pack.

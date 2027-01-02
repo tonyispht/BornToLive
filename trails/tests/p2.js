@@ -1,0 +1,5 @@
+async (m)=>{const G=__game,f=__btl.foot,MI=1609.344; await G.at(m,{hour:13,weather:'clear'}); await G.landIn?.(); await G.at(m,{hour:13,weather:'clear'}); G.walk(false); for(let i=0;i<40;i++) G.stepOnly(.05);
+ const side=()=>{const P=f.P,q=G.probe.path(G.env.s); return +Math.hypot(P.x-q.x,P.z-q.z).toFixed(2)}, st=()=>({side:side(), s:+(G.env.s-m*MI).toFixed(1), roam:G.roam?(G.roam.auto?'auto':'free'):0, gait:f.gait().join('/')}), log=[['start',st()]];
+ const q=f.ahead(5),P=f.P; f.face(Math.atan2(P.x-q.x,P.z-q.z)); for(let i=0;i<300&&side()<6;i++){ f.push(1,0); G.stepOnly(.05);} f.push(0,0); for(let i=0;i<20;i++) G.stepOnly(.05); log.push(['off right',st()]);
+ document.querySelector('#stBack').click(); let prev={x:f.P.x,z:f.P.z}, run=[]; for(let i=0;i<260;i++){ G.stepOnly(.05); const d=Math.hypot(f.P.x-prev.x,f.P.z-prev.z); prev={x:f.P.x,z:f.P.z}; run.push(d); if(i%20===19){ log.push([i+1, st(), 'moved', +run.slice(-20).reduce((a,b)=>a+b,0).toFixed(2), 'maxstep', +Math.max(...run.slice(-20)).toFixed(2), 'anim', G.player?.walking??G.player?.state??'' ]); } }
+ return log; }

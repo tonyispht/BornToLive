@@ -14,7 +14,7 @@ const strolling = () => !!foot.camp && foot.camp === active && !!roam && !roam.a
 const campAt = () => (active.wild ? active.site : active.G.position);
 const nearPath = () => !roam || (roam.free && (roam.d ?? 99) < 12);
 { const el = $('stick'), knob = el.firstChild;
-  const zone = (e) => { const w = innerWidth, h = innerHeight, side = w > h && h <= 520, s = getComputedStyle(el), r = el.getBoundingClientRect(); if (s.display === 'none') return false; const cx = r.left + r.width / 2, cy = r.top + r.height / 2; if (e.pointerType === 'mouse') return e.button === 0 && Math.hypot(e.clientX - cx, e.clientY - cy) < r.width / 2; return Math.abs(e.clientX - cx) < w * (side ? 0.2 : 0.31) && e.clientY > cy - (side ? 74 : 96) && e.clientY < r.bottom + 14; };
+  const zone = (e) => { const s = getComputedStyle(el), r = el.getBoundingClientRect(); if (s.display === 'none') return false; const cx = r.left + r.width / 2, cy = r.top + r.height / 2; if (e.pointerType === 'mouse') return e.button === 0 && Math.hypot(e.clientX - cx, e.clientY - cy) < r.width / 2; return Math.hypot(e.clientX - cx, e.clientY - cy) < Math.max(56, r.width * 0.85); };      // only around the stick itself, wherever it has been moved to (owner, 2027-01-02: it came up too high on the screen; it used to be a wide band across the bottom)
   const draw = () => { el.style.left = foot.cx + 'px'; el.style.top = foot.cy + 'px'; };
   const off = () => { foot.id = foot.cand = null; foot.x = foot.y = 0; foot.sp = false; el.className = 'rest'; el.removeAttribute('style'); knob.style.transform = ''; };
   foot.off = () => { if (foot.id !== null || foot.cand) off(); };

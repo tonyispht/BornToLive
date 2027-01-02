@@ -1,7 +1,7 @@
 from base import *
 import sys,base,re
 # at24t.py cliff|hospital|road|rain: goofus's report AT-24, each in the running game
-W=sys.argv[1]; ok0=ok; F='/home/claude/dev/BornToLive/miles/'; mile={'cliff':0.6,'hospital':0.6,'road':float(sys.argv[2]) if len(sys.argv)>2 else 274.6,'rain':81.17}[W]
+W=sys.argv[1]; ok0=ok; F='/home/claude/dev/'+__import__('os').environ.get('B','BornToLive')+'/miles/'; mile={'cliff':0.6,'hospital':0.6,'road':float(sys.argv[2]) if len(sys.argv)>2 else 274.6,'rain':81.17}[W]
 def rt(r):
     u=r.request.url.split('?')[0]
     if u.endswith('8132/AppalachianTrail/'): return r.fulfill(path=F+'index.html',content_type='text/html')

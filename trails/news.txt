@@ -1,3 +1,4 @@
+🥪 The food number on the little bars now shows kilograms when you play in kg, the same weight as in your pack
 🧻 Tap the bathroom button and your hiker finds a private spot, digs, and walks back
 💩 Mornings are less urgent: you wake up with time to go
 👥 Your hiking partners stay in sight when you run into a tree

@@ -36,3 +36,4 @@ Python with playwright and Chrome (software rendering, slow: one trail start tak
 - `weight.mjs` body weight over weeks of hiking, in numbers (no browser): busy days level or lighter, lazy days heavier.
 - `six.py` pictures of the bug net, sharing, tent, cooking, spoon and snow from the live build (`python3 six.py net,share,tent,cook,spoon,snow`).
 - `partners.js` a hiking partner faces the way he walks, also when you wander with the stick (console, `?test`).
+- `foodkg.py <trail> [dev|live]` (PCT-16): the food number on the little status bars is the weight the pack shows, in kg and in lb (17.1 lb = 7.8 kg), on a small phone.
